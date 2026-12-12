@@ -1,377 +1,274 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080817">
-<meta name="description" content="Your personal study space. Focus, learn and build better habits.">
 <title>Study Desk</title>
-
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
 <style>
 :root {
-  color-scheme:dark;
   --bg:#080817;
-  --panel:#10102a;
-  --panel2:#171638;
-  --line:#30256c;
+  --panel:#12112c;
+  --panel2:#19163c;
   --purple:#923cff;
-  --blue:#1764ff;
+  --blue:#315bff;
   --cyan:#20c8ff;
   --text:#f5f2ff;
-  --muted:#a9a2d4;
-  --green:#35d6b0;
-  --shadow:0 15px 45px #0008;
+  --muted:#aaa2d4;
+  --border:#38266f;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
+* {box-sizing:border-box}
+body {
   margin:0;
-  min-height:100vh;
-  background:
-    radial-gradient(ellipse at 70% -15%,#29207855,transparent 50%),
-    radial-gradient(ellipse at 10% 80%,#32106422,transparent 45%),
-    var(--bg);
+  background:radial-gradient(ellipse at top,#24164c,var(--bg) 55%);
   color:var(--text);
-  font:16px/1.5 'Bricolage Grotesque',system-ui,sans-serif;
+  font-family:'Bricolage Grotesque',sans-serif;
+}
+button,input,textarea,select {font:inherit}
+button {
+  cursor:pointer;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px 15px;
+  background:var(--panel2);
+}
+button.primary {
+  background:linear-gradient(120deg,#a12dff,#315bff);
+  border:0;
+  font-weight:700;
+}
+input,textarea,select {
+  background:#0b0b20;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:11px;
 }
 [hidden]{display:none!important}
-button,input,textarea{font:inherit}
-button{color:inherit;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-button:active{transform:scale(.97)}
-button.primary{
-  border:1px solid #a36aff;
-  background:linear-gradient(120deg,#a12dff,#315bff);
+
+#start {
+  max-width:550px;
+  margin:10vh auto;
+  padding:30px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:22px;
+}
+#start h1 {font-size:36px}
+.pick {display:flex;gap:8px;flex-wrap:wrap}
+.pick button.selected {background:#752bd0}
+
+#app {
+  display:grid;
+  grid-template-columns:235px 1fr;
+  min-height:100vh;
+}
+.sidebar {
+  position:sticky;
+  top:0;
+  height:100vh;
+  padding:24px 15px;
+  background:#0d0c22;
+  border-right:1px solid var(--border);
+}
+.brand {
+  text-align:center;
+  font-size:25px;
+  font-weight:800;
+  margin-bottom:30px;
+}
+.brand svg {width:85px;display:block;margin:auto}
+.nav {display:flex;flex-direction:column;gap:8px}
+.nav button {
+  text-align:left;
+  background:transparent;
+  border-color:transparent;
+  color:#c5bce8;
+  padding:13px;
+}
+.nav button.active,.nav button:hover {
+  background:linear-gradient(100deg,#7824df,#174bd0);
   color:white;
-  font-weight:700;
-  box-shadow:0 5px 22px #6e31ff55;
 }
-button.primary:hover{filter:brightness(1.15)}
-input,textarea{
-  color:var(--text);
-  background:#0b0b20;
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:12px;
-  min-width:0;
+.workspace {padding:30px;min-width:0}
+.page {display:none}
+.page.active {display:block}
+h1 {font-size:clamp(28px,4vw,43px);margin:0}
+h2 {margin-top:0}
+.subtitle {color:#a994ff;margin-top:7px}
+.card {
+  background:linear-gradient(135deg,#191238,#10102d 70%,#111d50);
+  border:1px solid #5130a0;
+  border-radius:20px;
+  padding:22px;
+  margin-bottom:20px;
 }
-input::placeholder,textarea::placeholder{color:#827ba9}
-#start{
-  width:min(560px,calc(100% - 32px));
-  margin:8vh auto;
-  padding:35px;
-  border:1px solid var(--line);
-  border-radius:25px;
-  background:linear-gradient(145deg,#171238,#0d0d23);
-  box-shadow:var(--shadow);
+.stats {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px;
+  margin:22px 0;
+}
+.stat {
+  background:linear-gradient(120deg,#171038,#101c50);
+  border:1px solid #49318d;
+  border-radius:17px;
+  padding:15px;
+}
+.stat strong {font-size:25px;display:block}
+.muted {color:var(--muted)}
+.grid2 {display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.timer {
+  text-align:center;
+  background:linear-gradient(130deg,#211044,#101044);
+}
+.time {
+  font-size:75px;
+  font-weight:800;
+  margin:15px;
+}
+.row {display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chat-messages {
+  height:230px;
+  overflow:auto;
   display:flex;
   flex-direction:column;
-  gap:16px;
+  gap:9px;
+  margin:12px 0;
 }
-#start h2{font-size:34px;line-height:1.1;margin:0}
-#start p{color:var(--muted);margin:0}
-#start .lbl{font-weight:700;margin-top:10px}
-#start .msg{color:#ff8fa7;min-height:20px}
-.pick{display:flex;flex-wrap:wrap;gap:9px}
-.pick button{
-  border:1px solid var(--line);
+.bubble {
+  padding:11px;
+  border-radius:12px;
+  max-width:90%;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.me {align-self:flex-end;background:#5832b5}
+.bot {align-self:flex-start;background:#24204a}
+.composer {display:flex;gap:8px}
+.composer textarea {flex:1;min-width:0}
+.upload {
+  border:1px dashed #8054d7;
+  border-radius:15px;
+  padding:20px;
+  text-align:center;
+}
+.upload input {width:100%;margin-top:12px}
+.form-row {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:15px 0;
+}
+.form-row label {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  flex:1;
+  min-width:130px;
+}
+.form-row input,.form-row select {width:100%}
+.types {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.types label {
+  padding:10px;
+  background:#171536;
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+.status {color:#b9a8ff;margin:12px 0;min-height:20px}
+.question {
   background:#11112b;
-  padding:10px 16px;
-  border-radius:30px;
-  color:var(--muted);
+  border:1px solid #49368e;
+  border-radius:13px;
+  padding:15px;
+  margin:12px 0;
 }
-.pick button[aria-pressed="true"]{
-  background:#6825bd66;
-  border-color:#a66aff;
-  color:white;
+.question label {display:block;padding:5px}
+.answer {
+  background:#211744;
+  padding:10px;
+  margin-top:10px;
+  border-left:3px solid var(--purple);
 }
-#start .primary{padding:13px 20px;border-radius:12px;align-self:flex-start}
-
-/* MAIN LAYOUT */
-#app{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}
-.sidebar{
-  position:sticky;top:0;height:100vh;
-  padding:28px 20px;
-  background:linear-gradient(180deg,#11102c,#0b0b20);
-  border-right:1px solid #29205b;
-  display:flex;flex-direction:column;gap:26px;
-  z-index:5;
+.lesson-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
 }
-.brand{display:flex;flex-direction:column;align-items:center;gap:8px}
-.brand svg{width:105px;height:90px;filter:drop-shadow(0 0 13px #833cff99)}
-.brand strong{font-size:25px;letter-spacing:-1px}
-.nav{display:flex;flex-direction:column;gap:9px}
-.nav button{
-  display:flex;align-items:center;gap:14px;
-  padding:13px 15px;border:1px solid transparent;
-  background:transparent;border-radius:14px;
-  color:#b7addf;text-align:left;font-weight:600;
-  transition:.2s;
+.lesson-text {line-height:1.8;white-space:pre-wrap}
+.board {
+  background:#f8f8ff;
+  border-radius:13px;
+  padding:10px;
 }
-.nav button svg{width:21px;height:21px;flex:none}
-.nav button.active,.nav button:hover{
-  background:linear-gradient(100deg,#7824df,#174bd0);
-  color:white;border-color:#8e5cff;
-  box-shadow:0 5px 20px #5024c955;
+.board svg {width:100%;min-height:300px}
+.tasks {display:flex;flex-direction:column;gap:9px}
+.task {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px;
+  background:#171536;
+  border-radius:11px;
 }
-.side-note{
-  margin-top:auto;padding:20px 14px;
-  border:1px solid #39247e;border-radius:20px;
-  background:linear-gradient(145deg,#17113b,#10102b);
-  text-align:center;position:relative;overflow:hidden;
-}
-.side-note:after{
-  content:"";position:absolute;bottom:-40px;left:-20px;
-  width:130%;height:65px;
-  background:linear-gradient(90deg,#6a16db,#165cff,#9d2cff);
-  filter:blur(22px);opacity:.7;
-}
-.side-note .star{font-size:30px}
-.side-note p{color:#c6baff;margin:8px 0 20px;position:relative;z-index:1}
-.workspace{padding:32px clamp(18px,3vw,55px) 50px;min-width:0}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}
-.greeting h1{font-size:clamp(30px,4vw,48px);line-height:1.1;margin:0;letter-spacing:-1.8px}
-.greeting p{font-size:19px;color:#a994ff;margin:7px 0 0}
-.date-chip{
-  border:1px solid #7136dc;border-radius:30px;
-  background:#171039;padding:10px 17px;
-  white-space:nowrap;color:#eee8ff;
-}
-.date-chip span{margin-right:8px}
-.mobile-brand{display:none}
-
-/* DASHBOARD STATS */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:25px}
-.stat{
-  min-height:105px;padding:18px;
-  display:flex;align-items:center;gap:15px;
-  border:1px solid #4430a2;border-radius:21px;
-  background:linear-gradient(125deg,#171038,#101044 75%,#111b60);
-  box-shadow:0 8px 28px #0004;
-}
-.stat:nth-child(2){border-color:#176dc7;background:linear-gradient(120deg,#10233f,#101a50)}
-.stat:nth-child(3){border-color:#7122b9;background:linear-gradient(120deg,#241044,#160c3c)}
-.stat:nth-child(4){border-color:#164bc5;background:linear-gradient(120deg,#101c54,#102d83)}
-.stat-icon{font-size:35px;line-height:1}
-.stat strong{display:block;font-size:27px;line-height:1.1}
-.stat small{color:#b9b1e8;font-size:14px}
-
-/* DASHBOARD CARDS */
-.main-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:22px;margin-bottom:24px}
-.card{
-  min-width:0;padding:24px;
-  border:1px solid #6431c9;border-radius:24px;
-  background:linear-gradient(135deg,#171039,#0c102d 65%,#111c54);
-  box-shadow:var(--shadow);
-  position:relative;overflow:hidden;
-}
-.card h2{font-size:21px;margin:0 0 16px}
-.timer-card{border-color:#8a35f3;background:linear-gradient(130deg,#211044,#0c1032 65%,#122b7a)}
-.timer-head{display:flex;justify-content:space-between;align-items:center}
-.timer-orb{
-  width:76px;height:76px;border-radius:50%;
-  border:8px solid #6535ed;border-right-color:#299bff;
-  display:grid;place-items:center;
-  font-size:25px;color:#a18aff;
-  box-shadow:0 0 22px #6535ed55;
-}
-.time{
-  text-align:center;font-size:clamp(58px,7vw,88px);
-  line-height:1.1;font-weight:800;letter-spacing:-4px;
-  font-variant-numeric:tabular-nums;
-  text-shadow:0 0 30px #7752ff55;
-  margin:8px 0 13px;
-}
-.timer-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.timer-controls button{padding:11px 22px;border-radius:30px;border:1px solid #493c91;background:#17143e}
-.timer-controls button.primary{background:linear-gradient(120deg,#a12dff,#315bff);border-color:#a36aff}
-.modes{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
-.modes button{
-  padding:8px 14px;border-radius:25px;border:1px solid #3a3375;
-  background:#121232;color:#c8c0f4;font-size:13px;
-}
-.modes button[aria-pressed="true"]{background:#6224ad;border-color:#a36aff;color:white}
-.subjects{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px;justify-content:center}
-.subjects button{
-  padding:6px 10px;border-radius:20px;border:1px solid #39316b;
-  background:#11112b;color:#aaa2d2;font-size:12px;
-}
-.subjects button[aria-pressed="true"]{border-color:#a36aff;color:white;background:#6126a966}
-.status{text-align:center;color:var(--muted);font-size:13px;min-height:20px;margin:10px 0}
-.dots{display:flex;justify-content:center;gap:7px;margin-top:12px}
-.dots i{width:9px;height:9px;border:2px solid #9c67ff;border-radius:50%}
-.dots i.on{background:#9c67ff;box-shadow:0 0 9px #9c67ff}
-.count{text-align:center;color:var(--muted);font-size:12px;margin:8px 0 0}
-
-/* AI CHAT */
-.chat-card{border-color:#6e27d7;background:linear-gradient(135deg,#1d1042,#0d102d 60%,#25105d)}
-.chat-title{display:flex;align-items:center;gap:10px}
-.chat-title .spark{font-size:28px;color:#bb74ff}
-.chat-title h2{margin:0}
-.chat-intro{color:#a997ff;margin:12px 0 16px}
-.robot{
-  position:absolute;right:20px;top:45px;font-size:65px;
-  filter:drop-shadow(0 0 18px #4c57ff99);opacity:.85;
-  pointer-events:none;
-}
-.msgs{
-  height:190px;overflow-y:auto;
-  display:flex;flex-direction:column;gap:9px;
-  padding:4px 2px 12px;position:relative;z-index:1;
-}
-.empty{margin:auto 0;max-width:75%;color:#c9c1ee}
-.empty p{font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chips button{
-  border:1px solid #4c3b91;background:#17123b;
-  padding:7px 10px;border-radius:20px;font-size:12px;
-}
-.b{
-  max-width:88%;padding:10px 13px;border-radius:15px;
-  white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;
-}
-.b.me{align-self:flex-end;background:linear-gradient(120deg,#7935ce,#2854d8);border-bottom-right-radius:4px}
-.b.bot{align-self:flex-start;background:#1b1740;border:1px solid #49368e;border-bottom-left-radius:4px}
-.b.err{color:#ff9bad}
-.composer{display:flex;gap:8px;align-items:stretch;position:relative;z-index:1}
-.composer textarea{flex:1;resize:vertical;min-height:48px;max-height:110px;background:#10102e;border-color:#4c2e9a}
-.composer button{border:1px solid #5a3da5;border-radius:12px;padding:10px 13px;background:#17133c}
-.composer button.primary{background:linear-gradient(120deg,#9d28ed,#315bff)}
-.say{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin-top:9px}
-.say input{accent-color:#9254ff}
-.vmsg{font-size:12px;color:var(--muted);margin:5px 0}
-.vmsg:empty{display:none}
-
-/* LOWER CARDS */
-.lower-grid{display:grid;grid-template-columns:1.15fr 1.15fr .9fr;gap:22px}
-.lower-card{min-height:230px}
-.card-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.card-heading h2{margin:0 0 15px}
-.text-link{border:0;background:none;color:#8abaff;font-weight:600;padding:0 0 12px}
-.quick-tasks{display:flex;flex-direction:column;gap:10px}
-.quick-task{display:flex;align-items:center;gap:10px;color:#eee9ff;font-size:14px}
-.quick-task input{accent-color:#9652ff;width:17px;height:17px}
-.quick-task.done span{text-decoration:line-through;color:var(--muted)}
-.habit-preview{display:flex;flex-direction:column;gap:12px}
-.habit-preview-row{display:flex;align-items:center;gap:10px;font-size:14px}
-.habit-preview-row .dots-mini{margin-left:auto;display:flex;gap:5px}
-.dots-mini i{width:11px;height:11px;border-radius:50%;background:#25206a}
-.dots-mini i.on{background:#28aaff;box-shadow:0 0 8px #248aff}
-.trophy-card{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;background:linear-gradient(145deg,#1a1244,#10103b 60%,#351079);
-  border-color:#5324a8;
-}
-.trophy{font-size:45px;filter:drop-shadow(0 0 13px #ffb52c88)}
-.trophy-card h2{margin:10px 0 5px}
-.trophy-card p{color:#b7a9f5;margin:0}
-
-/* DETAIL AREAS */
-.detail{margin-top:24px;scroll-margin-top:20px}
-.detail .card{padding:25px}
-.detail h2{margin-top:0}
-.detail-intro{color:var(--muted);margin-top:-8px}
-.break-box{
-  margin:14px 0;padding:14px;border:1px solid #4b368e;
-  border-radius:14px;background:#171238;
-}
-.break-box button{padding:8px 12px;border-radius:10px;border:1px solid #4b368e;background:#21194b;margin:5px}
-#gc{width:100%;max-width:450px;aspect-ratio:2/1;background:#09091a;border:1px solid var(--line);border-radius:12px;display:block;touch-action:manipulation}
-.task-add{display:flex;gap:8px;margin:15px 0}
-.task-add input:first-child{flex:1}
-.task-add input:nth-child(2){width:85px}
-.task-add button,.habit-add button{padding:10px 15px;border-radius:11px}
-.sumbar{padding:10px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:14px}
-.tasks{display:flex;flex-direction:column;gap:9px;margin-top:14px}
-.task{display:flex;align-items:center;gap:9px;padding:11px;border:1px solid #39316e;background:#151432;border-radius:12px}
-.task input{accent-color:#9a5aff}
-.task .tname{flex:1;overflow-wrap:anywhere}
-.task.done .tname{text-decoration:line-through;color:var(--muted)}
-.task .ttime{color:var(--muted);font-size:12px;white-space:nowrap}
-.task button{border:1px solid #40366f;background:#171538;border-radius:8px;padding:5px 8px}
-.task.over{border-color:#ffad55}
-.habit-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.habit-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
-.habit-stat{background:#151432;border:1px solid #39316e;border-radius:13px;padding:13px}
-.habit-stat strong{display:block;font-size:25px}
-.habit-stat span{font-size:12px;color:var(--muted)}
-.habit-progress{height:6px;background:#30285e;border-radius:10px;margin-top:7px;overflow:hidden}
-.habit-progress span{display:block;height:100%;background:linear-gradient(90deg,#9d42ff,#27baff)}
-.habit-add{display:flex;gap:8px;margin:15px 0}
-.habit-add input{flex:1}
-.habit-grid-wrap{overflow-x:auto;border:1px solid #39316e;border-radius:12px}
-.habit-grid{width:100%;min-width:510px;border-collapse:collapse}
-.habit-grid th,.habit-grid td{padding:10px 7px;text-align:center;border-bottom:1px solid #30285e}
-.habit-grid th{background:#171536;color:var(--muted);font-size:12px}
-.habit-grid th:first-child,.habit-grid td:first-child{text-align:left;min-width:150px}
-.habit-check{appearance:none;width:20px;height:20px;border:2px solid #51458d;border-radius:6px;background:#10102a;cursor:pointer;padding:0}
-.habit-check:checked{background:#32c8b1;border-color:#32c8b1}
-.habit-check:checked:after{content:"✓";display:block;color:#081a16;font-weight:800}
-.habit-delete{border:0;background:transparent;color:var(--muted);padding:5px 8px}
-.habit-empty{padding:20px;color:var(--muted);text-align:center}
-.habit-foot{color:var(--muted);font-size:12px}
-footer{text-align:center;color:#716a9c;font-size:12px;padding:35px 0 10px}
-
-/* RESPONSIVE */
-@media(max-width:1100px){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .lower-grid{grid-template-columns:1fr 1fr}
-  .trophy-card{grid-column:1/-1;min-height:170px}
-}
-@media(max-width:760px){
-  #app{display:block;padding-bottom:78px}
-  .sidebar{
-    position:fixed;top:auto;bottom:0;left:0;right:0;
-    width:100%;height:68px;padding:6px 8px;
-    border-right:0;border-top:1px solid #34236e;
-    background:#0d0c22f5;backdrop-filter:blur(18px);
+.task span {flex:1}
+.task.done span {text-decoration:line-through;color:var(--muted)}
+table {width:100%;border-collapse:collapse;min-width:500px}
+th,td {padding:10px;text-align:center;border-bottom:1px solid var(--border)}
+th:first-child,td:first-child {text-align:left}
+.table-wrap {overflow:auto}
+footer {text-align:center;color:#77709e;padding:30px}
+@media(max-width:850px) {
+  #app {display:block;padding-bottom:75px}
+  .sidebar {
+    position:fixed;
+    top:auto;
+    bottom:0;
+    height:68px;
+    width:100%;
+    padding:5px;
+    z-index:5;
+    border-right:0;
+    border-top:1px solid var(--border);
   }
-  .brand,.side-note{display:none}
-  .nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;height:100%}
-  .nav button{flex-direction:column;justify-content:center;gap:2px;padding:5px 2px;font-size:11px;border-radius:10px}
-  .nav button svg{width:20px;height:20px}
-  .workspace{padding:23px 15px 35px}
-  .topbar{align-items:flex-start}
-  .greeting h1{font-size:30px}
-  .greeting p{font-size:15px}
-  .date-chip{font-size:12px;padding:8px 10px}
-  .main-grid{grid-template-columns:1fr}
-  .lower-grid{grid-template-columns:1fr}
-  .trophy-card{grid-column:auto}
-  .stat{padding:13px;min-height:90px}
-  .stat-icon{font-size:28px}
-  .stat strong{font-size:23px}
-  .card{padding:19px}
-  .robot{font-size:48px;right:14px}
+  .brand {display:none}
+  .nav {
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:2px;
+  }
+  .nav button {
+    text-align:center;
+    padding:8px 2px;
+    font-size:10px;
+  }
+  .workspace {padding:20px 13px}
+  .stats {grid-template-columns:repeat(2,1fr)}
+  .grid2,.lesson-grid {grid-template-columns:1fr}
 }
-@media(max-width:420px){
-  .stats{gap:9px}
-  .stat{gap:8px;padding:11px}
-  .stat-icon{font-size:23px}
-  .stat strong{font-size:20px}
-  .stat small{font-size:11px}
-  .date-chip{max-width:125px;white-space:normal;text-align:center}
-  .task-add{flex-wrap:wrap}
-  .task-add input:first-child{width:100%;flex-basis:100%}
-  .task-add input:nth-child(2){flex:1}
-  .habit-stats{gap:6px}
-  .habit-stat{padding:9px}
-  .habit-stat strong{font-size:20px}
-  .composer{flex-wrap:wrap}
-  .composer textarea{flex-basis:100%}
+@media(max-width:500px) {
+  .types {grid-template-columns:1fr 1fr}
+  .time {font-size:60px}
 }
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+@media print {
+  .sidebar,.no-print,#start {display:none!important}
+  body {background:white;color:black}
+  #app {display:block}
+  .workspace {padding:0}
+  .card,.question {background:white;color:black;box-shadow:none}
+  .answer {background:#eee;color:black}
+  .page:not(#worksheets) {display:none!important}
 }
 </style>
 </head>
@@ -379,853 +276,812 @@ footer{text-align:center;color:#716a9c;font-size:12px;padding:35px 0 10px}
 <body>
 
 <section id="start">
-  <h2>Welcome to Study Desk.</h2>
-  <p>Your personal space to focus, learn and make progress. Let's get your desk ready.</p>
-  <div class="lbl" id="cur-lbl">Which curriculum are you studying?</div>
-  <div class="pick" id="pick" role="group" aria-labelledby="cur-lbl">
-    <button type="button">ICSE</button>
-    <button type="button">CBSE</button>
-    <button type="button">IGCSE</button>
-    <button type="button">International</button>
-    <button type="button">Other</button>
+  <h1>Welcome to Study Desk.</h1>
+  <p class="muted">Your personal space to focus, learn and achieve.</p>
+  <h3>Choose your curriculum</h3>
+  <div class="pick" id="pick">
+    <button data-cur="ICSE">ICSE</button>
+    <button data-cur="CBSE">CBSE</button>
+    <button data-cur="IGCSE">IGCSE</button>
+    <button data-cur="International">International</button>
+    <button data-cur="Other">Other</button>
   </div>
-  <p class="msg" id="msg" aria-live="polite"></p>
-  <button class="primary" id="save" type="button">Start studying</button>
+  <p id="start-status" class="status"></p>
+  <button class="primary" id="start-button">Start studying</button>
 </section>
 
 <div id="app" hidden>
-
 <aside class="sidebar">
   <div class="brand">
-    <!-- Graduation cap logo -->
-    <svg viewBox="0 0 120 100" fill="none" aria-label="Study Desk graduation cap logo">
-      <defs>
-        <linearGradient id="capGradient" x1="10" y1="10" x2="110" y2="90" gradientUnits="userSpaceOnUse">
-          <stop stop-color="#B52CFF"/>
-          <stop offset=".52" stop-color="#654BFF"/>
-          <stop offset="1" stop-color="#16C8FF"/>
-        </linearGradient>
-      </defs>
-      <path d="M10 36L60 13L110 36L60 60L10 36Z" stroke="url(#capGradient)" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M29 46V66C29 77 43 86 60 86C77 86 91 77 91 66V46" stroke="url(#capGradient)" stroke-width="5" stroke-linecap="round"/>
-      <path d="M109 37V68" stroke="#21BFFF" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="109" cy="73" r="5" fill="#21BFFF"/>
-      <path d="M60 34V38" stroke="#BDA3FF" stroke-width="5" stroke-linecap="round"/>
-      <path d="M100 8L103 16L111 19L103 22L100 30L97 22L89 19L97 16L100 8Z" fill="#9A6BFF"/>
+    <svg viewBox="0 0 120 100" fill="none">
+      <path d="M10 36L60 13L110 36L60 60L10 36Z" stroke="#a34cff" stroke-width="5"/>
+      <path d="M29 46V66C29 77 43 86 60 86C77 86 91 77 91 66V46" stroke="#654bff" stroke-width="5"/>
+      <path d="M109 37V68" stroke="#20c8ff" stroke-width="4"/>
     </svg>
-    <strong>Study Desk</strong>
+    Study Desk
   </div>
-
   <nav class="nav">
-    <button class="active" data-target="home">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
-      Home
-    </button>
-    <button data-target="chat-detail">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
-      Chat
-    </button>
-    <button data-target="planner-detail">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 17h7"/></svg>
-      Planner
-    </button>
-    <button data-target="habits-detail">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg>
-      Habits
-    </button>
-    <button id="settings-button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-3l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.5-2.6 1.4-1.1a8 8 0 0 1 0-1.8l-1.4-1.1 1.5-2.6 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h3l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.5 2.6-1.4 1.1a8 8 0 0 1 0 1.8z"/></svg>
-      Settings
-    </button>
+    <button class="active" data-page="home">⌂ Home</button>
+    <button data-page="chat">✧ Study Friend</button>
+    <button data-page="worksheets">▤ Worksheets</button>
+    <button data-page="tutor">▣ AI Tutor</button>
+    <button data-page="planner">▦ Planner</button>
+    <button data-page="habits">♡ Habits</button>
+    <button data-page="settings">⚙ Settings</button>
   </nav>
-
-  <div class="side-note">
-    <div class="star">⭐</div>
-    <p>You've got this!</p>
-  </div>
 </aside>
 
-<div class="workspace" id="home">
-  <div class="topbar">
-    <div class="greeting">
-      <h1 id="greeting">Good evening!</h1>
-      <p>Focus. Learn. Achieve.</p>
-    </div>
-    <div class="date-chip"><span>☀️</span><span id="today-date"></span></div>
-  </div>
+<main class="workspace">
+
+<section class="page active" id="home">
+  <h1 id="greeting">Good evening!</h1>
+  <p class="subtitle" id="date"></p>
 
   <div class="stats">
-    <div class="stat"><div class="stat-icon">📖</div><div><strong id="stat-sessions">0</strong><small>Study Sessions</small></div></div>
-    <div class="stat"><div class="stat-icon">🔵</div><div><strong id="stat-tasks">0</strong><small>Tasks Done</small></div></div>
-    <div class="stat"><div class="stat-icon">🔥</div><div><strong id="stat-streak">0</strong><small>Day Streak</small></div></div>
-    <div class="stat"><div class="stat-icon">⏱️</div><div><strong id="stat-hours">0m</strong><small>Total Study</small></div></div>
+    <div class="stat"><strong id="sessions">0</strong>Sessions</div>
+    <div class="stat"><strong id="completed">0</strong>Tasks done</div>
+    <div class="stat"><strong id="streak">0</strong>Habits today</div>
+    <div class="stat"><strong id="studytime">0m</strong>Study time</div>
   </div>
 
-  <div class="main-grid">
-    <section class="card timer-card" id="focus-detail">
-      <div class="timer-head">
-        <h2>Focus Timer</h2>
-        <div class="timer-orb">ϟ</div>
-      </div>
+  <div class="grid2">
+    <div class="card timer">
+      <h2>◷ Focus Timer</h2>
       <div class="time" id="time">25:00</div>
-      <div class="timer-controls">
-        <button class="primary" id="go">▶ Start</button>
-        <button id="reset">Reset</button>
-        <button id="skip">Skip</button>
+      <div class="row" style="justify-content:center">
+        <button class="primary" id="timer-toggle">▶ Start</button>
+        <button id="timer-reset">↺ Reset</button>
       </div>
-      <div class="modes">
-        <button data-m="focus" aria-pressed="true">Focus 25</button>
-        <button data-m="short" aria-pressed="false">Short Break 5</button>
-        <button data-m="long" aria-pressed="false">Long Break 15</button>
+      <div class="row" style="justify-content:center;margin-top:15px">
+        <button data-mode="focus">Focus 25</button>
+        <button data-mode="short">Break 5</button>
+        <button data-mode="long">Break 15</button>
       </div>
-      <div class="subjects" id="subj"></div>
-      <p class="status" id="status" aria-live="polite">Ready when you are.</p>
-      <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
-      <p class="count" id="count">0 sessions done today</p>
+      <p id="timer-status" class="muted">Ready when you are.</p>
+    </div>
 
-      <div class="break-box" id="break-box" hidden>
-        <strong id="break-title">Break time!</strong>
-        <p id="break-text">Take a little break from studying.</p>
-        <button id="pickEx">Movement break</button>
-        <button id="pickGm">Mini game</button>
-        <button id="pickSk">Skip</button>
-      </div>
-      <div class="break-box" id="move-box" hidden>
-        <strong id="mvname">Shoulder rolls</strong>
-        <p id="mvhint">Move gently and comfortably.</p>
-        <button class="primary" id="mvdone">Done</button>
-        <button id="mvnext">Another</button>
-        <button id="mvskip">Skip</button>
-      </div>
-      <div class="break-box" id="game-box" hidden>
-        <canvas id="gc" width="300" height="150" aria-label="Jump over the obstacles"></canvas>
-        <p id="gscore">Tap or press space to jump</p>
-        <button id="gdone">Done</button>
-      </div>
-    </section>
+    <div class="card">
+      <h2>Today's Tasks</h2>
+      <div id="home-tasks" class="muted">Your tasks will appear here.</div>
+      <button data-go="planner" style="margin-top:15px">Open planner →</button>
+    </div>
+  </div>
 
-    <section class="card chat-card" id="chat-preview">
-      <div class="chat-title"><span class="spark">✦</span><h2>AI Study Assistant</h2></div>
-      <div class="robot">🤖</div>
-      <p class="chat-intro" id="lead">Ask anything. I'm here to help you learn!</p>
-      <div class="msgs" id="msgs" aria-live="polite">
-        <div class="empty" id="empty">
-          <p>Not sure where to start? Try one of these:</p>
-          <div class="chips">
-            <button data-p="I need to study but I can't focus. Help me get started.">Help me focus</button>
-            <button data-p="Explain this simply: ">Explain something</button>
-            <button data-p="Quiz me on: ">Quiz me</button>
+  <div class="card">
+    <h2>Study Desk shortcuts</h2>
+    <div class="row">
+      <button data-go="chat">Ask Study Friend</button>
+      <button data-go="worksheets">Create worksheet</button>
+      <button data-go="tutor">Start AI lesson</button>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="chat">
+  <h1>Study Friend</h1>
+  <p class="subtitle">Your personal AI study companion.</p>
+  <div class="card">
+    <div class="chat-messages" id="messages">
+      <div class="bubble bot">Hey! What are we studying today?</div>
+    </div>
+    <div class="composer">
+      <textarea id="chat-input" rows="2" placeholder="Ask me anything..."></textarea>
+      <button class="primary" id="chat-send">Send</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button id="chat-mic">🎙 Voice input</button>
+      <label><input type="checkbox" id="chat-read"> Read replies aloud</label>
+    </div>
+    <p class="status" id="chat-status"></p>
+  </div>
+</section>
+
+<section class="page" id="worksheets">
+  <h1>Worksheets</h1>
+  <p class="subtitle">Turn your textbook chapters into practice papers.</p>
+  <div class="card">
+    <div class="upload">
+      <h3>📄 Upload a textbook PDF</h3>
+      <p class="muted">Select the chapter PDF you want to practise.</p>
+      <input type="file" id="worksheet-pdf" accept="application/pdf">
+      <p id="worksheet-file-status" class="status">No PDF selected.</p>
+    </div>
+    <div class="form-row">
+      <label>First page<input id="worksheet-start" type="number" min="1" value="1"></label>
+      <label>Last page<input id="worksheet-end" type="number" min="1" placeholder="Last page"></label>
+      <label>Questions
+        <select id="worksheet-count">
+          <option>10</option><option selected>15</option><option>20</option><option>25</option>
+        </select>
+      </label>
+      <label>Difficulty
+        <select id="worksheet-difficulty">
+          <option>Mixed</option><option>Easy</option><option>Medium</option><option>Challenging</option>
+        </select>
+      </label>
+    </div>
+    <h3>Question types</h3>
+    <div class="types">
+      <label><input type="checkbox" value="MCQ" checked> MCQs</label>
+      <label><input type="checkbox" value="Assertion and Reason" checked> Assertion and Reason</label>
+      <label><input type="checkbox" value="Fill in the blanks" checked> Fill in the blanks</label>
+      <label><input type="checkbox" value="True or False" checked> True / False</label>
+      <label><input type="checkbox" value="Short answer" checked> Short answers</label>
+      <label><input type="checkbox" value="Descriptive answer" checked> Descriptive answers</label>
+    </div>
+    <div class="row no-print" style="margin-top:18px">
+      <button class="primary" id="generate-worksheet">Generate worksheet ✦</button>
+      <button id="clear-worksheet">Clear</button>
+    </div>
+    <p id="worksheet-status" class="status"></p>
+    <div id="worksheet-result"></div>
+  </div>
+</section>
+
+<section class="page" id="tutor">
+  <h1>AI Tutor</h1>
+  <p class="subtitle">Your own classroom-style AI teacher.</p>
+  <div class="card">
+    <div class="upload">
+      <h3>🎓 Upload your chapter</h3>
+      <p class="muted">Your tutor will explain the chapter step by step.</p>
+      <input type="file" id="tutor-pdf" accept="application/pdf">
+      <p id="tutor-file-status" class="status">No PDF selected.</p>
+    </div>
+    <div class="form-row">
+      <label>First page<input id="tutor-start" type="number" min="1" value="1"></label>
+      <label>Last page<input id="tutor-end" type="number" min="1" placeholder="Last page"></label>
+      <label>Teaching style
+        <select id="tutor-style">
+          <option>Friendly classroom teacher</option>
+          <option>Slow and detailed</option>
+          <option>Exam-focused revision</option>
+        </select>
+      </label>
+    </div>
+    <button class="primary" id="start-lesson">Start my lesson ✦</button>
+    <p id="tutor-status" class="status"></p>
+    <div id="lesson-area" hidden>
+      <div class="lesson-grid">
+        <div class="card">
+          <p id="lesson-counter" class="muted"></p>
+          <h2 id="lesson-heading"></h2>
+          <div id="lesson-explanation" class="lesson-text"></div>
+          <div class="answer" id="lesson-check"></div>
+          <div class="row" style="margin-top:15px">
+            <button id="lesson-prev">← Previous</button>
+            <button class="primary" id="lesson-next">Next →</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Interactive Whiteboard</h2>
+          <div class="board">
+            <svg id="whiteboard" viewBox="0 0 600 420"></svg>
+          </div>
+          <div class="row no-print" style="margin-top:12px">
+            <button class="primary" id="speak-lesson">▶ Explain aloud</button>
+            <button id="pause-lesson">Pause</button>
+            <button id="stop-lesson">Stop</button>
+          </div>
+          <div class="form-row">
+            <label>Voice
+              <select id="voice-choice"><option value="">Default voice</option></select>
+            </label>
+            <label>Speed
+              <input id="voice-rate" type="range" min=".75" max="1.2" step=".05" value="1">
+            </label>
           </div>
         </div>
       </div>
-      <p class="vmsg" id="vmsg" aria-live="polite"></p>
-      <div class="composer">
-        <textarea id="q" rows="1" placeholder="Type your question..." aria-label="Message to your study friend"></textarea>
-        <button id="mic" type="button" aria-pressed="false">🎙</button>
-        <button class="primary" id="send" type="button">➤</button>
-      </div>
-      <label class="say" id="sayl"><input type="checkbox" id="say"> Read replies aloud</label>
-    </section>
+    </div>
   </div>
+</section>
 
-  <div class="lower-grid">
-    <section class="card lower-card">
-      <div class="card-heading"><h2>Today's Plan</h2><button class="text-link" data-scroll="planner-detail">View All →</button></div>
-      <div class="quick-tasks" id="quick-tasks">
-        <p style="color:var(--muted);font-size:14px">Your tasks will appear here.</p>
-      </div>
-    </section>
-    <section class="card lower-card">
-      <div class="card-heading"><h2>Habit Tracker</h2><button class="text-link" data-scroll="habits-detail">View All →</button></div>
-      <div class="habit-preview" id="habit-preview">
-        <p style="color:var(--muted);font-size:14px">Add habits to start building your routine.</p>
-      </div>
-    </section>
-    <section class="card lower-card trophy-card">
-      <div class="trophy">🏆</div>
-      <h2>You're doing great!</h2>
-      <p>Keep going, you're making real progress!</p>
-    </section>
+<section class="page" id="planner">
+  <h1>Planner</h1>
+  <p class="subtitle">Organise your work and keep track of your progress.</p>
+  <div class="card">
+    <div class="form-row">
+      <label>Task<input id="task-name" placeholder="What do you need to do?"></label>
+      <label>Minutes<input id="task-minutes" type="number" min="1" value="30"></label>
+    </div>
+    <button class="primary" id="add-task">Add task</button>
+    <p class="status" id="task-status"></p>
+    <div class="tasks" id="task-list"></div>
   </div>
+</section>
 
-  <section class="detail" id="chat-detail">
-    <div class="card">
-      <h2>Study Friend</h2>
-      <p class="detail-intro">Your AI-powered study companion. Ask questions, get explanations and test yourself.</p>
-      <p>Use the chat box in the AI Study Assistant card above. Your conversation will stay available while this page is open.</p>
+<section class="page" id="habits">
+  <h1>Habits</h1>
+  <p class="subtitle">Build consistency, one day at a time.</p>
+  <div class="card">
+    <div class="form-row">
+      <label>New habit<input id="habit-name" placeholder="e.g. Revise for 20 minutes"></label>
     </div>
-  </section>
-
-  <section class="detail" id="planner-detail">
-    <div class="card">
-      <h2>Today's Checklist</h2>
-      <p class="detail-intro">Break your study plan into manageable tasks.</p>
-      <div class="sumbar" id="sumbar">Add tasks below to plan your session</div>
-      <div class="task-add">
-        <input id="tname" placeholder="Task, e.g. Maths worksheet" aria-label="Task name">
-        <input id="tmins" type="number" min="1" max="1440" placeholder="min" aria-label="Minutes">
-        <button class="primary" id="tadd" type="button">Add</button>
-      </div>
-      <div class="tasks" id="tasks"></div>
+    <button class="primary" id="add-habit">Add habit</button>
+    <div class="table-wrap" style="margin-top:20px">
+      <table>
+        <thead id="habit-head"></thead>
+        <tbody id="habit-body"></tbody>
+      </table>
     </div>
-  </section>
+    <p class="status" id="habit-status"></p>
+  </div>
+</section>
 
-  <section class="detail" id="habits-detail">
-    <div class="card">
-      <div class="habit-top">
-        <div><h2>Your Habits, Your Momentum</h2><p class="detail-intro">Small wins add up. Tick each day you complete a habit.</p></div>
-        <span id="habit-week" class="status"></span>
-      </div>
-      <div class="habit-stats">
-        <div class="habit-stat"><strong id="habit-today">0/0</strong><span>Done today</span></div>
-        <div class="habit-stat"><strong id="habit-percent">0%</strong><span>This week's progress</span><div class="habit-progress"><span id="habit-bar" style="width:0%"></span></div></div>
-        <div class="habit-stat"><strong id="habit-streak">0</strong><span>Day streak</span></div>
-      </div>
-      <form class="habit-add" id="habit-form">
-        <input id="habit-input" maxlength="70" placeholder="Add a habit, e.g. Read 10 pages" aria-label="New habit" required>
-        <button class="primary" type="submit">+ Add habit</button>
-      </form>
-      <div class="habit-grid-wrap">
-        <table class="habit-grid">
-          <thead><tr><th>Habit</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead>
-          <tbody id="habit-rows"></tbody>
-        </table>
-      </div>
-      <p class="habit-foot">Your checkmarks are saved in this browser on this device.</p>
-    </div>
-  </section>
+<section class="page" id="settings">
+  <h1>Settings</h1>
+  <p class="subtitle">Your Study Desk preferences.</p>
+  <div class="card">
+    <h2>Curriculum</h2>
+    <p id="curriculum-display"></p>
+    <button id="change-curriculum">Change curriculum</button>
+    <p class="muted" style="margin-top:20px">
+      Your planner and habits are stored locally in your browser.
+      PDF text is extracted in your browser and sent to your Cloudflare Worker for Gemini processing.
+    </p>
+  </div>
+</section>
 
-  <footer>Study Desk · Focus. Learn. Achieve.</footer>
-</div>
+<footer>Made for focused learning · Study Desk</footer>
+</main>
 </div>
 
 <script>
 'use strict';
 
-const $ = id => document.getElementById(id);
-
-const MODES = {
-  focus:['Focus',25],
-  short:['Short break',5],
-  long:['Long break',15]
-};
-const CURS = ['ICSE','CBSE','IGCSE','International','Other'];
-const SUBJ = {
-  ICSE:['English','Maths','Physics','Chemistry','Biology','History & Civics','Geography'],
-  CBSE:['English','Maths','Science','Social Science','Hindi'],
-  IGCSE:['English','Maths','Physics','Chemistry','Biology','Business','Computer Science'],
-  International:['English','Maths','Sciences','Humanities','Languages'],
-  Other:['English','Maths','Science','Humanities','Languages']
+const API='https://study-friend-api.adymenon11.workers.dev';
+const $=id=>document.getElementById(id);
+const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+const load=(key,fallback)=>{
+  try {
+    const value=localStorage.getItem(key);
+    return value===null?fallback:JSON.parse(value);
+  } catch {return fallback}
 };
 
-let prof = {cur:''};
-let subject = '';
-let pick = '';
+let curriculum=load('study-desk-profile',null)?.cur||null;
+let selected=curriculum;
 
-try {
-  prof = {...prof,...JSON.parse(localStorage.getItem('study-desk-profile') || '{}')};
-} catch(e) {}
-if (!CURS.includes(prof.cur)) prof.cur = '';
-pick = prof.cur;
-
-const fmt = s =>
-  String(Math.floor(Math.abs(s)/60)).padStart(2,'0')+':'+
-  String(Math.abs(s)%60).padStart(2,'0');
-
-function saveProfile(){
-  try{localStorage.setItem('study-desk-profile',JSON.stringify(prof))}catch(e){}
-}
-
-function paintPick(){
-  document.querySelectorAll('#pick button').forEach(b=>
-    b.setAttribute('aria-pressed',String(b.textContent===pick))
-  );
-}
-
-function paintSubj(){
-  const box=$('subj');
-  box.textContent='';
-  (SUBJ[prof.cur]||SUBJ.Other).forEach(n=>{
-    const b=document.createElement('button');
-    b.type='button';b.textContent=n;
-    b.setAttribute('aria-pressed',String(n===subject));
-    b.onclick=()=>{subject=subject===n?'':n;paintSubj()};
-    box.append(b);
-  });
-}
-
-function applyProfile(){
-  $('lead').textContent=prof.cur&&prof.cur!=='Other'
-    ?'Ask me anything about your '+prof.cur+' topics!'
-    :'Ask anything. I am here to help you learn!';
-  $('save').textContent=prof.cur?'Save changes':'Start studying';
-  paintSubj();
-}
+document.querySelectorAll('[data-cur]').forEach(button=>{
+  if(button.dataset.cur===selected)button.classList.add('selected');
+  button.onclick=()=>{
+    selected=button.dataset.cur;
+    document.querySelectorAll('[data-cur]').forEach(b=>b.classList.toggle('selected',b===button));
+  };
+});
 
 function enter(){
   $('start').hidden=true;
   $('app').hidden=false;
-  updateDate();
-  paintStats();
+  $('curriculum-display').textContent='Current curriculum: '+curriculum;
+  showPage('home');
+  updateHome();
 }
+$('start-button').onclick=()=>{
+  if(!selected){$('start-status').textContent='Choose your curriculum first.';return}
+  curriculum=selected;
+  save('study-desk-profile',{cur:curriculum});
+  enter();
+};
+if(curriculum)enter();
 
-document.querySelectorAll('#pick button').forEach(b=>{
-  b.onclick=()=>{pick=b.textContent;paintPick();$('msg').textContent=''};
-});
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showPage(b.dataset.go));
 
-$('save').onclick=()=>{
-  if(!pick){$('msg').textContent='Choose your curriculum to continue.';return}
-  prof={cur:pick};subject='';
-  saveProfile();applyProfile();$('msg').textContent='';enter();
+$('change-curriculum').onclick=()=>{
+  $('app').hidden=true;
+  $('start').hidden=false;
 };
 
-$('settings-button').onclick=()=>{
-  pick=prof.cur;paintPick();
-  $('app').hidden=true;$('start').hidden=false;
-};
+/* HOME */
+const now=new Date();
+$('greeting').textContent=now.getHours()<12?'Good morning!':now.getHours()<17?'Good afternoon!':'Good evening!';
+$('date').textContent=now.toDateString();
 
-/* DATE AND NAVIGATION */
-function updateDate(){
-  const now=new Date();
-  const hour=now.getHours();
-  $('greeting').textContent=hour<12?'Good morning!':hour<17?'Good afternoon!':'Good evening!';
-  $('today-date').textContent='Today · '+now.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+/* TIMER */
+const modeLengths={focus:25,short:5,long:15};
+let mode='focus',seconds=1500,timerEnd=null,timerInterval=null;
+let sessions=load('study-desk-sessions',0);
+let studySeconds=load('study-desk-study-seconds',0);
+
+function displayTimer(){
+  $('time').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+  $('timer-toggle').textContent=timerEnd?'Ⅱ Pause':'▶ Start';
 }
-document.querySelectorAll('.nav button[data-target]').forEach(b=>{
-  b.onclick=()=>{
-    document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    const target=$(b.dataset.target);
-    if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
-  };
-});
-document.querySelectorAll('[data-scroll]').forEach(b=>{
-  b.onclick=()=>$(b.dataset.scroll).scrollIntoView({behavior:'smooth',block:'start'});
-});
-
-/* FOCUS TIMER */
-let mode='focus',total=1500,left=1500,endAt=null,tick=null;
-let done=0,cycle=0,moves=0,studySeconds=0;
-let audioCtx=null;
-
-function renderTimer(){
-  $('time').textContent=fmt(left);
-  $('go').textContent=endAt?'Ⅱ Pause':'▶ Start';
-  document.querySelectorAll('.modes button').forEach(b=>
-    b.setAttribute('aria-pressed',String(b.dataset.m===mode))
-  );
-  [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i<cycle));
-  $('count').textContent=done+(done===1?' session':' sessions')+' done today';
-  document.title=(endAt?fmt(left)+' | ':'')+'Study Desk';
+function setMode(value){
+  clearInterval(timerInterval);
+  timerInterval=null;
+  timerEnd=null;
+  mode=value;
+  seconds=modeLengths[value]*60;
+  displayTimer();
 }
-
-function setMode(m){
-  clearInterval(tick);tick=null;endAt=null;
-  mode=m;total=left=MODES[m][1]*60;
-  $('break-box').hidden=true;
-  $('move-box').hidden=true;
-  $('game-box').hidden=true;
-  stopGame();
-  renderTimer();
-}
-
-function beep(){
-  try{
-    if(!audioCtx)return;
-    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
-    o.connect(g);g.connect(audioCtx.destination);
-    o.frequency.value=880;
-    g.gain.setValueAtTime(.18,audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.8);
-    o.start();o.stop(audioCtx.currentTime+.8);
-  }catch(e){}
-}
-
-function finishTimer(){
-  const wasFocus=mode==='focus';
-  beep();
-  let next;
-  if(wasFocus){
-    done++;cycle++;
-    next=cycle>=4?'long':'short';
-    $('status').textContent='Focus session complete! Take a '+MODES[next][1]+' minute break.';
-  }else{
-    if(mode==='long')cycle=0;
-    next='focus';
-    $('status').textContent='Break over. Ready for another focus session?';
-  }
-  setMode(next);
-  if(wasFocus)$('break-box').hidden=false;
-  paintStats();
-}
-
-function updateTimer(){
-  if(!endAt)return;
-  left=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+function tick(){
+  seconds=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));
   if(mode==='focus'){
-    studySeconds=Math.max(0,studySeconds+1);
-    saveStudyTime();
+    studySeconds++;
+    save('study-desk-study-seconds',studySeconds);
   }
-  if(left===0)finishTimer();
-  else renderTimer();
+  displayTimer();
+  if(seconds===0){
+    clearInterval(timerInterval);
+    timerInterval=null;
+    timerEnd=null;
+    if(mode==='focus'){
+      sessions++;
+      save('study-desk-sessions',sessions);
+      setMode(sessions%4===0?'long':'short');
+    }else setMode('focus');
+    $('timer-status').textContent='Session finished. Great work!';
+    updateHome();
+  }
 }
-
-$('go').onclick=()=>{
-  if(endAt){
-    updateTimer();
-    if(endAt){
-      clearInterval(tick);tick=null;endAt=null;
-      $('status').textContent='Paused.';renderTimer();
-    }
+$('timer-toggle').onclick=()=>{
+  if(timerEnd){
+    clearInterval(timerInterval);
+    timerInterval=null;
+    timerEnd=null;
+    $('timer-status').textContent='Paused.';
   }else{
-    try{
-      audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
-      if(audioCtx.state==='suspended')audioCtx.resume();
-    }catch(e){}
-    endAt=Date.now()+left*1000;
-    tick=setInterval(updateTimer,1000);
-    $('status').textContent=mode==='focus'?'Stay on one task until the timer ends.':'Take a break from your screen.';
-    renderTimer();
+    timerEnd=Date.now()+seconds*1000;
+    timerInterval=setInterval(tick,1000);
+    $('timer-status').textContent='Stay focused!';
   }
+  displayTimer();
 };
-$('reset').onclick=()=>{setMode(mode);$('status').textContent='Ready when you are.'};
-$('skip').onclick=()=>{setMode(mode==='focus'?'short':'focus');$('status').textContent='Ready when you are.'};
-document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>{
-  setMode(b.dataset.m);$('status').textContent='Ready when you are.';
-});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateTimer()});
+$('timer-reset').onclick=()=>setMode(mode);
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+displayTimer();
 
-/* STUDY TIME SAVING */
-let savedStudy=0;
-try{savedStudy=Number(localStorage.getItem('study-desk-study-seconds'))||0}catch(e){}
-function saveStudyTime(){
-  try{localStorage.setItem('study-desk-study-seconds',String(savedStudy+studySeconds))}catch(e){}
-  if(studySeconds%30===0)paintStats();
-}
-function totalStudyTime(){
-  let s=savedStudy+studySeconds;
-  try{s=Number(localStorage.getItem('study-desk-study-seconds'))||s}catch(e){}
-  return s;
-}
-
-/* GEMINI STUDY FRIEND */
-const FRIEND=
-"You are a warm, upbeat study friend for a student. Talk like a supportive friend, not a teacher. Help them start, stay focused and understand things. Break tasks into small steps and explain ideas simply. Give hints before full homework answers. Keep replies short and conversational, under 120 words, plain text with no lists or headings. You are an AI and never pretend to be a person. If the student sounds really down, overwhelmed or unsafe, encourage them to talk to a trusted adult or friend.";
-
-let turns=[],busy=false;
-
-function bubble(cls,text){
-  const d=document.createElement('div');
-  d.className='b '+cls;d.textContent=text;
-  $('msgs').append(d);$('msgs').scrollTop=$('msgs').scrollHeight;
-  return d;
-}
-function ctxNote(){
-  return(subject?'studying '+subject+'; ':'')+
-    (mode==='focus'?'focus session':'break')+
-    (endAt?' running, ':' not running, ')+fmt(left)+' left';
-}
-async function ask(){
-  const q=$('q'),text=q.value.trim();
-  if(!text||busy)return;
-  busy=true;$('send').disabled=true;q.value='';
-  $('empty')?.remove();
-  const me=bubble('me',text);
-  turns.push({role:'user',content:text});
-  const out=bubble('bot','Thinking…');
+/* STUDY FRIEND */
+let turns=[];
+async function sendChat(){
+  const input=$('chat-input');
+  const message=input.value.trim();
+  if(!message)return;
+  input.value='';
+  addMessage('me',message);
+  turns.push({role:'user',content:message});
+  const bubble=addMessage('bot','Thinking...');
+  $('chat-send').disabled=true;
   try{
-    const res=await fetch('https://study-friend-api.adymenon11.workers.dev/api/chat',{
+    const response=await fetch(API+'/api/chat',{
       method:'POST',
-      headers:{'content-type':'application/json'},
+      headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
-        messages:turns.slice(-11),
-        curriculum:prof.cur,
-        note:ctxNote()
+        messages:turns.slice(-10),
+        curriculum,
+        note:'Explain at school level.'
       })
     });
-    const data=await res.json();
-    const answer=data.reply||data.text;
-    if(!res.ok||!answer)throw new Error(data.error||'Chat request failed');
-    out.textContent=answer;
-    turns.push({role:'assistant',content:answer});
-    if($('say').checked)speak(answer);
-  }catch(e){
-    turns.pop();me.remove();
-    out.className='b bot err';
-    out.textContent='Something went wrong: '+e.message;
-    q.value=text;console.error('Study Friend error:',e);
+    const data=await response.json();
+    if(!response.ok)throw Error(data.error||'Request failed');
+    const reply=data.reply||data.text;
+    if(!reply)throw Error('No reply received.');
+    bubble.textContent=reply;
+    turns.push({role:'assistant',content:reply});
+    if($('chat-read').checked)speak(reply);
+  }catch(error){
+    bubble.textContent='Could not connect: '+error.message;
+  }finally{
+    $('chat-send').disabled=false;
   }
-  busy=false;$('send').disabled=false;q.focus();
 }
-$('send').onclick=ask;
-$('q').onkeydown=e=>{
-  if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(pointer:fine)').matches){
-    e.preventDefault();ask();
-  }
+function addMessage(type,text){
+  const div=document.createElement('div');
+  div.className='bubble '+type;
+  div.textContent=text;
+  $('messages').append(div);
+  $('messages').scrollTop=$('messages').scrollHeight;
+  return div;
+}
+$('chat-send').onclick=sendChat;
+$('chat-input').onkeydown=e=>{
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}
 };
-document.querySelectorAll('.chips button').forEach(b=>{
-  b.onclick=()=>{
-    $('q').value=b.dataset.p;
-    $('q').focus();
-    $('q').setSelectionRange($('q').value.length,$('q').value.length);
-  };
-});
+const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('chat-mic').onclick=()=>{
+  if(!Recognition){$('chat-status').textContent='Voice input is not supported in this browser.';return}
+  const rec=new Recognition();
+  rec.lang='en-IN';
+  rec.onresult=e=>$('chat-input').value=e.results[0][0].transcript;
+  rec.onerror=()=>$('chat-status').textContent='Microphone permission may be needed.';
+  rec.start();
+  $('chat-status').textContent='Listening...';
+};
 
-/* VOICE INPUT AND READ ALOUD */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-const TTS='speechSynthesis'in window;
-if(!TTS)$('sayl').hidden=true;
-function speak(t){
-  if(!TTS)return;
+/* SPEECH */
+function speak(text){
+  if(!('speechSynthesis'in window))return;
+  speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang='en-IN';
+  utterance.rate=Number($('voice-rate').value||1);
+  const voice=$('voice-choice').value;
+  const selectedVoice=speechSynthesis.getVoices().find(v=>v.name===voice);
+  if(selectedVoice)utterance.voice=selectedVoice;
+  speechSynthesis.speak(utterance);
+}
+function populateVoices(){
+  if(!('speechSynthesis'in window))return;
+  const select=$('voice-choice');
+  const previous=select.value;
+  select.innerHTML='<option value="">Default voice</option>';
+  speechSynthesis.getVoices().forEach(v=>{
+    const option=document.createElement('option');
+    option.value=v.name;
+    option.textContent=v.name+' ('+v.lang+')';
+    select.append(option);
+  });
+  select.value=previous;
+}
+if('speechSynthesis'in window){
+  populateVoices();
+  speechSynthesis.onvoiceschanged=populateVoices;
+}
+
+/* PDF EXTRACTION */
+if(window.pdfjsLib){
+  pdfjsLib.GlobalWorkerOptions.workerSrc=
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+async function extractPdf(file,startId,endId,statusId){
+  if(!file)throw Error('Choose a PDF first.');
+  if(file.size>35*1024*1024)throw Error('PDF is too large. Use a smaller file.');
+  if(!window.pdfjsLib)throw Error('PDF reader did not load. Refresh the page.');
+  $(statusId).textContent='Reading PDF...';
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  const start=Math.max(1,Number($(startId).value)||1);
+  const end=Math.min(pdf.numPages,Math.max(start,Number($(endId).value)||pdf.numPages));
+  if(start>pdf.numPages)throw Error('First page exceeds the PDF page count.');
+  let parts=[];
+  for(let i=start;i<=end;i++){
+    const page=await pdf.getPage(i);
+    const content=await page.getTextContent();
+    parts.push('[Page '+i+'] '+content.items.map(x=>x.str).join(' '));
+  }
+  const text=parts.join('\n').slice(0,42000);
+  if(text.trim().length<100)throw Error('No selectable text found. This may be a scanned PDF.');
+  $(statusId).textContent='PDF ready. '+(end-start+1)+' pages extracted.';
+  return text;
+}
+
+let worksheetText='',tutorText='';
+$('worksheet-pdf').onchange=async()=>{
+  worksheetText='';
   try{
-    speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(t);
-    u.lang=navigator.language||'en-US';
-    speechSynthesis.speak(u);
-  }catch(e){}
-}
-$('say').onchange=()=>{if(TTS&&!$('say').checked)speechSynthesis.cancel()};
-let rec=null,listening=false;
-function noVoice(){
-  $('vmsg').textContent="Voice input isn't available here. Use your keyboard microphone or type your message.";
-  $('q').focus();
-}
-$('mic').onclick=()=>{
-  if(listening){rec.stop();return}
-  if(busy)return;
-  if(!SR){noVoice();return}
-  if(TTS)speechSynthesis.cancel();
-  $('vmsg').textContent='';
-  let heard='',failed=false;
-  const wd=setTimeout(()=>{if(!listening){failed=true;noVoice()}},5000);
-  rec=new SR();rec.lang=navigator.language||'en-US';rec.interimResults=true;
-  rec.onstart=()=>{
-    clearTimeout(wd);listening=true;
-    $('mic').setAttribute('aria-pressed','true');$('mic').textContent='Listening…';
-  };
-  rec.onresult=e=>{
-    heard=Array.from(e.results).map(r=>r[0].transcript).join('');
-    $('q').value=heard;
-  };
-  rec.onerror=e=>{
-    clearTimeout(wd);failed=true;
-    $('vmsg').textContent=['not-allowed','service-not-allowed','audio-capture'].includes(e.error)
-      ?"Voice permission isn't available. You can type instead."
-      :"Voice input didn't work. You can type instead.";
-  };
-  rec.onend=()=>{
-    clearTimeout(wd);listening=false;
-    $('mic').setAttribute('aria-pressed','false');$('mic').textContent='🎙';
-    if(heard.trim()){if(TTS)$('say').checked=true;ask()}
-    else if(!failed)$('vmsg').textContent="I didn't hear anything. Try again.";
-  };
-  try{rec.start()}catch(e){clearTimeout(wd);noVoice()}
+    worksheetText=await extractPdf($('worksheet-pdf').files[0],'worksheet-start','worksheet-end','worksheet-file-status');
+  }catch(e){$('worksheet-file-status').textContent=e.message}
+};
+$('tutor-pdf').onchange=async()=>{
+  tutorText='';
+  try{
+    tutorText=await extractPdf($('tutor-pdf').files[0],'tutor-start','tutor-end','tutor-file-status');
+  }catch(e){$('tutor-file-status').textContent=e.message}
 };
 
-/* BREAK MOVEMENTS */
-const MOVES=[
-  ['Shoulder rolls','Make slow, comfortable circles.'],
-  ['Gentle stretching','Reach up and stretch comfortably.'],
-  ['Walk around','Take a short screen break.'],
-  ['Deep breathing','Breathe slowly and comfortably.'],
-  ['Wrist stretches','Gently stretch your wrists.'],
-  ['Look away','Rest your eyes by looking into the distance.'],
-  ['Freestyle dance','Move to a song you enjoy.']
-];
-let mv=0;
-function showMove(){
-  mv=Math.floor(Math.random()*MOVES.length);
-  $('mvname').textContent=MOVES[mv][0];
-  $('mvhint').textContent=MOVES[mv][1];
-  $('move-box').hidden=false;
+async function apiPost(path,data){
+  const response=await fetch(API+path,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(data)
+  });
+  const result=await response.json();
+  if(!response.ok)throw Error(result.error||'Request failed.');
+  return result.result||result;
 }
-$('pickEx').onclick=()=>{$('break-box').hidden=true;showMove()};
-$('pickGm').onclick=()=>{$('break-box').hidden=true;showGame()};
-$('pickSk').onclick=()=>{$('break-box').hidden=true};
-$('mvnext').onclick=()=>{
-  mv=(mv+1+Math.floor(Math.random()*(MOVES.length-1)))%MOVES.length;
-  $('mvname').textContent=MOVES[mv][0];$('mvhint').textContent=MOVES[mv][1];
-};
-$('mvdone').onclick=()=>{
-  moves++;$('move-box').hidden=true;
-  $('status').textContent='Nice work! Enjoy the rest of your break.';
-  renderTimer();
-};
-$('mvskip').onclick=()=>$('move-box').hidden=true;
+function parseData(value){
+  if(typeof value!=='string')return value;
+  return JSON.parse(value.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,''));
+}
 
-/* MINI GAME */
-let gctx=null,gRun=false,gRaf=null,gY=110,gV=0,gGround=true;
-let obs=[],gScore=0,gBest=0,gSpeed=3.2;
-try{gBest=Number(localStorage.getItem('study-desk-best'))||0}catch(e){}
-function showGame(){
-  $('game-box').hidden=false;
-  gctx=gctx||$('gc').getContext('2d');
-  gY=110;gV=0;gGround=true;obs=[];gScore=0;gSpeed=3.2;gRun=true;
-  $('gscore').textContent='Score 0 · Best '+gBest;
-  $('gc').onpointerdown=gJump;
-  addEventListener('keydown',gKey);
-  gLoop();
-}
-function gJump(){
-  if(gGround&&gRun){gV=-7.2;gGround=false}
-}
-function gKey(e){
-  if(e.code==='Space'&&!$('game-box').hidden){e.preventDefault();gJump()}
-}
-function endGame(){
-  gRun=false;removeEventListener('keydown',gKey);
-  if(gScore>gBest){
-    gBest=Math.floor(gScore);
-    try{localStorage.setItem('study-desk-best',String(gBest))}catch(e){}
-  }
-  $('gscore').textContent='Game over · Score '+Math.floor(gScore)+' · Best '+gBest+'. Tap to try again.';
-  $('gc').onpointerdown=showGame;
-}
-function gLoop(){
-  if(!gRun)return;
-  gV+=.42;gY+=gV;
-  if(gY>110){gY=110;gV=0;gGround=true}
-  if(Math.random()<.02)obs.push({x:300,w:14+Math.random()*10});
-  obs.forEach(o=>o.x-=gSpeed);
-  if(obs.length&&obs[0].x< -20)obs.shift();
-  gScore+=.06;gSpeed=Math.min(6.5,3.2+gScore/40);
-  const hit=obs.some(o=>o.x<58&&o.x+o.w>28&&gY>92);
-  gctx.clearRect(0,0,300,150);
-  gctx.fillStyle='#39316e';gctx.fillRect(0,132,300,2);
-  gctx.fillStyle='#a78bfa';obs.forEach(o=>gctx.fillRect(o.x,106,o.w,26));
-  gctx.fillStyle='#f5f2ff';gctx.fillRect(28,gY,26,26);
-  $('gscore').textContent='Score '+Math.floor(gScore)+' · Best '+gBest;
-  if(hit){endGame();return}
-  gRaf=requestAnimationFrame(gLoop);
-}
-function stopGame(){
-  gRun=false;
-  if(gRaf)cancelAnimationFrame(gRaf);
-  removeEventListener('keydown',gKey);
-}
-$('gdone').onclick=()=>{
-  stopGame();$('game-box').hidden=true;
+/* WORKSHEETS */
+$('generate-worksheet').onclick=async()=>{
+  if(!worksheetText){$('worksheet-status').textContent='Upload a PDF first.';return}
+  const types=[...document.querySelectorAll('#worksheets input[type=checkbox]:checked')].map(x=>x.value);
+  if(!types.length){$('worksheet-status').textContent='Select at least one question type.';return}
+  const button=$('generate-worksheet');
+  button.disabled=true;
+  $('worksheet-status').textContent='Creating your worksheet...';
+  $('worksheet-result').textContent='';
+  try{
+    const data=parseData(await apiPost('/api/worksheet',{
+      text:worksheetText,
+      curriculum,
+      types,
+      count:Number($('worksheet-count').value),
+      difficulty:$('worksheet-difficulty').value
+    }));
+    renderWorksheet(data);
+    $('worksheet-status').textContent='Your worksheet is ready!';
+  }catch(e){$('worksheet-status').textContent=e.message}
+  finally{button.disabled=false}
+};
+function renderWorksheet(data){
+  const root=$('worksheet-result');
+  root.textContent='';
+  const heading=document.createElement('h2');
+  heading.textContent=data.title||'Practice Worksheet';
+  root.append(heading);
+  (data.sections||[]).forEach(section=>{
+    const title=document.createElement('h3');
+    title.textContent=section.type||'Questions';
+    root.append(title);
+    (section.questions||[]).forEach((q,index)=>{
+      const box=document.createElement('div');
+      box.className='question';
+      const h=document.createElement('h4');
+      h.textContent=(index+1)+'. '+q.question;
+      box.append(h);
+      if(Array.isArray(q.options)){
+        q.options.forEach(option=>{
+          const label=document.createElement('label');
+          const radio=document.createElement('input');
+          radio.type='radio';
+          radio.name='question-'+Math.random();
+          label.append(radio,document.createTextNode(option));
+          box.append(label);
+        });
+      }else{
+        const area=document.createElement('textarea');
+        area.rows=3;
+        area.placeholder='Write your answer...';
+        area.style.width='100%';
+        box.append(area);
+      }
+      const answer=document.createElement('div');
+      answer.className='answer';
+      answer.hidden=true;
+      answer.textContent='Answer: '+(q.answer||'')+(q.explanation?' | '+q.explanation:'');
+      const reveal=document.createElement('button');
+      reveal.textContent='Reveal answer';
+      reveal.onclick=()=>{
+        answer.hidden=!answer.hidden;
+        reveal.textContent=answer.hidden?'Reveal answer':'Hide answer';
+      };
+      box.append(reveal,answer);
+      root.append(box);
+    });
+  });
+  const print=document.createElement('button');
+  print.className='primary no-print';
+  print.textContent='Print / Save as PDF';
+  print.onclick=()=>window.print();
+  root.prepend(print);
+};
+$('clear-worksheet').onclick=()=>{
+  worksheetText='';
+  $('worksheet-pdf').value='';
+  $('worksheet-result').textContent='';
+  $('worksheet-status').textContent='';
+  $('worksheet-file-status').textContent='No PDF selected.';
 };
 
-/* CHECKLIST */
-let tasks=[],tTimerId=null,tTick=null,tEndAt=null,tLeft=0,tRang=false;
-try{
-  tasks=JSON.parse(localStorage.getItem('study-desk-tasks')||'[]');
-  if(!Array.isArray(tasks))tasks=[];
-}catch(e){tasks=[]}
-function saveTasks(){
-  try{localStorage.setItem('study-desk-tasks',JSON.stringify(tasks))}catch(e){}
+/* AI TUTOR */
+let lessons=[],lessonIndex=0;
+$('start-lesson').onclick=async()=>{
+  if(!tutorText){$('tutor-status').textContent='Upload a PDF first.';return}
+  const button=$('start-lesson');
+  button.disabled=true;
+  $('tutor-status').textContent='Your tutor is preparing your lesson...';
+  try{
+    const data=parseData(await apiPost('/api/tutor',{
+      text:tutorText,
+      curriculum,
+      style:$('tutor-style').value
+    }));
+    lessons=data.lessons||[];
+    if(!lessons.length)throw Error('No lessons returned. Try fewer PDF pages.');
+    lessonIndex=0;
+    $('lesson-area').hidden=false;
+    renderLesson();
+  }catch(e){$('tutor-status').textContent=e.message}
+  finally{button.disabled=false}
+};
+
+function renderLesson(){
+  const lesson=lessons[lessonIndex];
+  $('lesson-counter').textContent='LESSON '+(lessonIndex+1)+' OF '+lessons.length;
+  $('lesson-heading').textContent=lesson.heading||'Lesson';
+  $('lesson-explanation').textContent=lesson.explanation||'';
+  $('lesson-check').textContent=lesson.checkQuestion?'Quick check: '+lesson.checkQuestion:'';
+  $('lesson-prev').disabled=lessonIndex===0;
+  $('lesson-next').textContent=lessonIndex===lessons.length-1?'Complete ✓':'Next →';
+  drawBoard(lesson.board||{});
 }
+$('lesson-prev').onclick=()=>{
+  if(lessonIndex>0){lessonIndex--;renderLesson()}
+};
+$('lesson-next').onclick=()=>{
+  if(lessonIndex<lessons.length-1){lessonIndex++;renderLesson()}
+  else $('tutor-status').textContent='Lesson complete! Revisit any section whenever you like.';
+};
+function drawBoard(board){
+  const svg=$('whiteboard');
+  svg.textContent='';
+  const nodes=(board.nodes||[]).slice(0,7);
+  const positions=[
+    [300,65],[500,150],[465,335],[135,335],[100,150],[300,365],[300,205]
+  ];
+  const ns='http://www.w3.org/2000/svg';
+  const make=(tag,attrs)=>{
+    const el=document.createElementNS(ns,tag);
+    Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+    return el;
+  };
+  (board.edges||[]).forEach(edge=>{
+    const a=positions[Math.min(6,Math.max(0,Number(edge.from)||0))];
+    const b=positions[Math.min(6,Math.max(0,Number(edge.to)||0))];
+    svg.append(make('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#8b80ad','stroke-width':3}));
+  });
+  nodes.forEach((node,index)=>{
+    const [x,y]=positions[index];
+    const center=index===0;
+    svg.append(make('rect',{
+      x:x-(center?95:75),y:y-29,width:center?190:150,height:58,rx:13,
+      fill:center?'#7042d8':'#e4e5ff',
+      stroke:center?'#45218f':'#8a8fc0','stroke-width':2
+    }));
+    const text=make('text',{
+      x,y:y+5,'text-anchor':'middle',
+      fill:center?'white':'#28234b',
+      'font-size':center?17:14,'font-weight':700
+    });
+    text.textContent=String(node.label||node).slice(0,40);
+    svg.append(text);
+  });
+}
+$('speak-lesson').onclick=()=>{
+  const l=lessons[lessonIndex];
+  speak((l.heading||'')+'. '+(l.explanation||'')+'. '+(l.checkQuestion||''));
+};
+$('pause-lesson').onclick=()=>{
+  if(speechSynthesis.speaking)speechSynthesis.pause();
+  else speechSynthesis.resume();
+};
+$('stop-lesson').onclick=()=>speechSynthesis.cancel();
+
+/* PLANNER */
+let tasks=load('study-desk-tasks',[]);
+if(!Array.isArray(tasks))tasks=[];
 function paintTasks(){
-  const box=$('tasks');box.textContent='';
-  const remaining=tasks.filter(t=>!t.done);
-  const mins=remaining.reduce((a,t)=>a+(Number(t.mins)||0),0);
-  $('sumbar').textContent=tasks.length
-    ?mins+' min left across '+remaining.length+' of '+tasks.length+' tasks'
-    :'Add tasks below to plan your session';
-  tasks.forEach(t=>{
-    const running=t.id===tTimerId;
+  const root=$('task-list');
+  root.textContent='';
+  tasks.forEach((task,index)=>{
     const row=document.createElement('div');
-    row.className='task'+(t.done?' done':'')+(running&&tLeft<0?' over':'');
-    const cb=document.createElement('input');
-    cb.type='checkbox';cb.checked=!!t.done;
-    cb.onchange=()=>{
-      t.done=cb.checked;
-      if(t.done&&running)stopTaskTimer();
-      saveTasks();paintTasks();paintStats();
+    row.className='task'+(task.done?' done':'');
+    const checkbox=document.createElement('input');
+    checkbox.type='checkbox';
+    checkbox.checked=!!task.done;
+    checkbox.onchange=()=>{
+      task.done=checkbox.checked;
+      save('study-desk-tasks',tasks);
+      paintTasks();
     };
     const name=document.createElement('span');
-    name.className='tname';name.textContent=t.name;
-    const time=document.createElement('span');
-    time.className='ttime';
-    time.textContent=running?(tLeft<0?'+'+fmt(-tLeft):fmt(tLeft)):t.mins+'m';
-    const go=document.createElement('button');
-    go.textContent=running?'Stop':'Start';go.disabled=!!t.done;
-    go.onclick=()=>running?stopTaskTimer():startTaskTimer(t);
-    const del=document.createElement('button');
-    del.textContent='×';del.setAttribute('aria-label','Delete '+t.name);
-    del.onclick=()=>{
-      if(running)stopTaskTimer();
-      tasks=tasks.filter(x=>x!==t);saveTasks();paintTasks();paintStats();
+    name.textContent=task.name;
+    const time=document.createElement('small');
+    time.textContent=(task.minutes||30)+' min';
+    const remove=document.createElement('button');
+    remove.textContent='×';
+    remove.onclick=()=>{
+      tasks.splice(index,1);
+      save('study-desk-tasks',tasks);
+      paintTasks();
     };
-    row.append(cb,name,time,go,del);box.append(row);
+    row.append(checkbox,name,time,remove);
+    root.append(row);
   });
-  paintQuickTasks();
+  updateHome();
 }
-function paintQuickTasks(){
-  const box=$('quick-tasks');box.textContent='';
-  const show=tasks.slice(0,4);
-  if(!show.length){
-    const p=document.createElement('p');p.style.color='var(--muted)';
-    p.style.fontSize='14px';p.textContent='Your tasks will appear here.';
-    box.append(p);return;
-  }
-  show.forEach(t=>{
-    const label=document.createElement('label');
-    label.className='quick-task'+(t.done?' done':'');
-    const cb=document.createElement('input');
-    cb.type='checkbox';cb.checked=!!t.done;
-    cb.onchange=()=>{t.done=cb.checked;saveTasks();paintTasks();paintStats()};
-    const span=document.createElement('span');span.textContent=t.name;
-    label.append(cb,span);box.append(label);
-  });
-}
-function startTaskTimer(t){
-  stopTaskTimer();tTimerId=t.id;tEndAt=Date.now()+t.mins*60000;tRang=false;
-  const update=()=>{
-    tLeft=Math.round((tEndAt-Date.now())/1000);
-    if(tLeft<=0&&!tRang){tRang=true;beep()}
-    paintTasks();
-  };
-  tTick=setInterval(update,1000);update();
-}
-function stopTaskTimer(){
-  clearInterval(tTick);tTick=null;tTimerId=null;tEndAt=null;paintTasks();
-}
-$('tadd').onclick=()=>{
-  const n=$('tname').value.trim(),m=parseInt($('tmins').value,10);
-  if(!n){$('tname').focus();return}
+$('add-task').onclick=()=>{
+  const name=$('task-name').value.trim();
+  if(!name)return;
   tasks.push({
-    id:Date.now()+'-'+Math.random().toString(36).slice(2,6),
-    name:n,mins:m>0?Math.min(m,1440):15,done:false
+    name,
+    minutes:Math.max(1,Number($('task-minutes').value)||30),
+    done:false
   });
-  $('tname').value='';$('tmins').value='';
-  saveTasks();paintTasks();paintStats();$('tname').focus();
-};
-$('tname').onkeydown=e=>{
-  if(e.key==='Enter'){e.preventDefault();$('tadd').click()}
+  $('task-name').value='';
+  save('study-desk-tasks',tasks);
+  paintTasks();
 };
 
-/* HABIT TRACKER */
-const HABIT_KEY='study-desk-habits-v1';
-let habits=[];
-try{
-  habits=JSON.parse(localStorage.getItem(HABIT_KEY)||'[]');
-  if(!Array.isArray(habits))habits=[];
-}catch(e){habits=[]}
-const habitSave=()=>{
-  try{localStorage.setItem(HABIT_KEY,JSON.stringify(habits))}catch(e){}
-};
-const habitDate=d=>d.getFullYear()+'-'+
-  String(d.getMonth()+1).padStart(2,'0')+'-'+
-  String(d.getDate()).padStart(2,'0');
-function habitMonday(){
-  const d=new Date();d.setHours(0,0,0,0);
-  d.setDate(d.getDate()-(d.getDay()+6)%7);return d;
-}
-function renderHabits(){
-  const monday=habitMonday();
+/* HABITS */
+let habits=load('study-desk-habits-v1',[]);
+if(!Array.isArray(habits))habits=[];
+const keyDate=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+
+function paintHabits(){
+  const monday=new Date();
+  monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
   const days=Array.from({length:7},(_,i)=>{
-    const d=new Date(monday);d.setDate(d.getDate()+i);return d;
+    const d=new Date(monday);
+    d.setDate(d.getDate()+i);
+    return d;
   });
-  $('habit-week').textContent=days[0].toLocaleDateString(undefined,{month:'short',day:'numeric'})+
-    ' – '+days[6].toLocaleDateString(undefined,{month:'short',day:'numeric'});
-  const rows=$('habit-rows');rows.textContent='';
-  if(!habits.length){
-    const tr=document.createElement('tr'),td=document.createElement('td');
-    td.colSpan=8;td.className='habit-empty';
-    td.textContent='Add your first habit above to start your week.';
-    tr.append(td);rows.append(tr);
-  }
-  habits.forEach((h,idx)=>{
-    const tr=document.createElement('tr'),name=document.createElement('td');
-    const label=document.createElement('span');
-    label.textContent=h.name;
-    const del=document.createElement('button');
-    del.className='habit-delete';del.type='button';del.textContent='×';
-    del.setAttribute('aria-label','Remove '+h.name);
-    del.onclick=()=>{habits.splice(idx,1);habitSave();renderHabits();paintStats()};
-    name.append(label,del);tr.append(name);
-    days.forEach(d=>{
-      const td=document.createElement('td'),key=habitDate(d);
+  const head=document.createElement('tr');
+  const first=document.createElement('th');
+  first.textContent='Habit';
+  head.append(first);
+  days.forEach(day=>{
+    const th=document.createElement('th');
+    th.textContent=day.toLocaleDateString(undefined,{weekday:'short'});
+    head.append(th);
+  });
+  $('habit-head').replaceChildren(head);
+  $('habit-body').textContent='';
+  habits.forEach((habit,index)=>{
+    const row=document.createElement('tr');
+    const name=document.createElement('td');
+    name.textContent=habit.name;
+    const remove=document.createElement('button');
+    remove.textContent='×';
+    remove.onclick=()=>{
+      habits.splice(index,1);
+      save('study-desk-habits-v1',habits);
+      paintHabits();
+    };
+    name.append(remove);
+    row.append(name);
+    days.forEach(day=>{
+      const td=document.createElement('td');
       const cb=document.createElement('input');
-      cb.type='checkbox';cb.className='habit-check';
-      cb.checked=!!h.done?.[key];
-      cb.setAttribute('aria-label',h.name+' on '+d.toLocaleDateString());
+      cb.type='checkbox';
+      cb.checked=!!habit.done?.[keyDate(day)];
       cb.onchange=()=>{
-        h.done=h.done||{};
-        if(cb.checked)h.done[key]=true;else delete h.done[key];
-        habitSave();renderHabits();paintStats();
+        habit.done=habit.done||{};
+        if(cb.checked)habit.done[keyDate(day)]=true;
+        else delete habit.done[keyDate(day)];
+        save('study-desk-habits-v1',habits);
+        paintHabits();
       };
-      td.append(cb);tr.append(td);
+      td.append(cb);
+      row.append(td);
     });
-    rows.append(tr);
+    $('habit-body').append(row);
   });
-  const total=habits.length*7;
-  const doneCount=habits.reduce((n,h)=>n+days.filter(d=>h.done?.[habitDate(d)]).length,0);
-  const today=habitDate(new Date());
-  const todayDone=habits.filter(h=>h.done?.[today]).length;
-  $('habit-today').textContent=todayDone+'/'+habits.length;
-  const pct=total?Math.round(doneCount/total*100):0;
-  $('habit-percent').textContent=pct+'%';$('habit-bar').style.width=pct+'%';
-  let streak=0,d=new Date();d.setHours(0,0,0,0);
-  while(streak<365&&habits.length){
-    const key=habitDate(d);
-    if(!habits.some(h=>h.done?.[key]))break;
-    streak++;d.setDate(d.getDate()-1);
-  }
-  $('habit-streak').textContent=streak;
-  paintHabitPreview(days);
+  $('habit-status').textContent=habits.length+' habits tracked.';
+  updateHome();
 }
-function paintHabitPreview(days){
-  const box=$('habit-preview');box.textContent='';
-  if(!habits.length){
-    const p=document.createElement('p');p.style.color='var(--muted)';
-    p.style.fontSize='14px';p.textContent='Add habits to start building your routine.';
-    box.append(p);return;
-  }
-  habits.slice(0,4).forEach(h=>{
-    const row=document.createElement('div');row.className='habit-preview-row';
-    const tick=document.createElement('span');
-    tick.textContent=h.done?.[habitDate(new Date())]?'☑':'◯';
-    tick.style.color='#4daeff';
-    const name=document.createElement('span');name.textContent=h.name;
-    const dots=document.createElement('span');dots.className='dots-mini';
-    days.forEach(d=>{
-      const i=document.createElement('i');
-      if(h.done?.[habitDate(d)])i.className='on';
-      dots.append(i);
-    });
-    row.append(tick,name,dots);box.append(row);
-  });
-}
-$('habit-form').onsubmit=e=>{
-  e.preventDefault();
-  const input=$('habit-input'),name=input.value.trim();
+$('add-habit').onclick=()=>{
+  const name=$('habit-name').value.trim();
   if(!name)return;
   if(habits.some(h=>h.name.toLowerCase()===name.toLowerCase())){
-    input.setCustomValidity('That habit already exists.');
-    input.reportValidity();input.setCustomValidity('');return;
+    $('habit-status').textContent='That habit already exists.';
+    return;
   }
   habits.push({name,done:{}});
-  habitSave();input.value='';renderHabits();input.focus();paintStats();
+  save('study-desk-habits-v1',habits);
+  $('habit-name').value='';
+  paintHabits();
 };
 
-/* DASHBOARD STATS */
-function paintStats(){
-  $('stat-sessions').textContent=done;
-  $('stat-tasks').textContent=tasks.filter(t=>t.done).length;
-  $('stat-streak').textContent=$('habit-streak').textContent||'0';
-  const seconds=totalStudyTime();
-  $('stat-hours').textContent=seconds>=3600
-    ?(seconds/3600).toFixed(1)+'h'
-    :Math.floor(seconds/60)+'m';
+/* HOME STATISTICS */
+function updateHome(){
+  $('sessions').textContent=sessions;
+  $('completed').textContent=tasks.filter(t=>t.done).length;
+  const today=keyDate(new Date());
+  $('streak').textContent=habits.filter(h=>h.done?.[today]).length;
+  const total=studySeconds;
+  $('studytime').textContent=total>=3600?(total/3600).toFixed(1)+'h':Math.floor(total/60)+'m';
+  $('home-tasks').textContent=tasks.length?
+    tasks.slice(0,5).map(t=>(t.done?'✓ ':'○ ')+t.name).join(' · '):
+    'Your tasks will appear here.';
 }
-
-/* STARTUP */
-paintPick();
-applyProfile();
-renderTimer();
 paintTasks();
-renderHabits();
-updateDate();
-if(prof.cur)enter();
+paintHabits();
+updateHome();
 
 if('serviceWorker'in navigator){
   window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('./sw.js').catch(err=>
-      console.warn('Service worker registration failed:',err)
-    );
+    navigator.serviceWorker.register('./sw.js').catch(console.warn);
   });
 }
 </script>
