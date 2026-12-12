@@ -1,524 +1,1894 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090914">
+<meta name="description" content="Your personal study space. Focus, learn and build better habits.">
 <title>Study Desk</title>
+
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1C2255">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#F1F4FA;--surface:#fff;--ink:#1C2255;--muted:#5B6390;--line:#D5DBEE;--hl:#FFE066;--hl-break:#A9EFD3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12152B;--surface:#1B1F3D;--ink:#ECEEFF;--muted:#A3AAD6;--line:#2C3160;--hl:rgba(255,214,64,.32);--hl-break:rgba(110,225,185,.3)}}
-:root[data-theme="dark"]{--bg:#12152B;--surface:#1B1F3D;--ink:#ECEEFF;--muted:#A3AAD6;--line:#2C3160;--hl:rgba(255,214,64,.32);--hl-break:rgba(110,225,185,.3)}
-*{box-sizing:border-box}
-html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.5 'Bricolage Grotesque',system-ui,-apple-system,sans-serif}
-[hidden]{display:none!important}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 6px}
-h1{font-size:22px;font-weight:800;margin:0;letter-spacing:-.01em}
-.mini{font-variant-numeric:tabular-nums;font-weight:600;background:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
-body[data-tab="focus"] #mini{visibility:hidden}
-.tabs{display:flex;gap:8px;padding:8px 20px 0}
-.tabs button{flex:1;padding:9px 6px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-weight:600;font-size:14px}
-.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-main{flex:1;min-height:0;display:flex;flex-direction:column}
-.panel{flex:1;min-height:0;display:flex;flex-direction:column;padding:16px 20px 20px;width:100%;max-width:640px;margin:0 auto}
-#focus{align-items:center;justify-content:center;text-align:center;gap:18px;overflow:auto}
-.modes{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.modes button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:none}
-.modes button[aria-pressed="true"]{border-color:var(--ink);font-weight:600}
-.time{position:relative;isolation:isolate;display:inline-block;font-size:clamp(64px,24vw,128px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;padding:0 .08em}
-.time::before{content:"";position:absolute;z-index:-1;left:0;bottom:.12em;height:.42em;width:calc(100% * var(--left,1));background:var(--hl);border-radius:.08em;transform:skewX(-6deg);transition:width .25s linear}
-body[data-mode="break"] .time::before{background:var(--hl-break)}
-.status{margin:0;color:var(--muted);min-height:1.5em}
-.controls{display:flex;gap:10px}
-.controls button{padding:12px 20px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
-.dots{display:flex;gap:8px}
-.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink)}
-.dots i.on{background:var(--ink)}
-.count{margin:0;color:var(--muted);font-size:14px}
-.msgs{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-bottom:12px}
-.empty{margin:auto 0}
-.empty p{font-size:20px;font-weight:600;margin:0 0 14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
-.b{max-width:88%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
-.b.me{align-self:flex-end;background:var(--ink);color:var(--bg);border-bottom-right-radius:4px}
-.b.bot{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px}
-.b.err{color:var(--muted)}
-.composer{display:flex;gap:8px;align-items:flex-end}
-.composer textarea{flex:1;resize:none;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.composer button{padding:12px 18px;border-radius:12px;border:0}
-.composer button:disabled{opacity:.5}
-button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
-#start{overflow:auto;gap:14px}
-#start h2{font-size:26px;font-weight:800;line-height:1.2;margin:0;letter-spacing:-.01em}
-#start p{margin:0;color:var(--muted)}
-#start .lbl{font-weight:600;color:var(--ink);margin-top:6px}
-#start .hint{font-size:14px}
-#start .msg{color:var(--ink);font-weight:600;min-height:1.5em}
-#start input{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;width:100%}
-#start .primary{align-self:flex-start;padding:12px 22px;border-radius:12px;border:0}
-.pick{display:flex;flex-wrap:wrap;gap:8px}
-.pick button{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
-.pick button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
-#start{padding-top:max(32px,8vh)}
-#app{flex:1;min-height:0;display:flex;flex-direction:column}
-.hr{display:flex;gap:8px}
-.subj{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.subj button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:none;font-size:14px}
-.subj button[aria-pressed="true"]{border-color:var(--ink);font-weight:600;background:var(--surface)}
-.composer #mic{background:var(--surface);border:1px solid var(--line)}
-.composer #mic[aria-pressed="true"]{background:var(--hl);border-color:var(--ink)}
-.vmsg{margin:0 0 8px;font-size:14px;color:var(--ink)}
-.vmsg:empty{display:none}
-.say{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin-top:8px}
-.move{width:100%;max-width:420px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
-.reps{font-size:44px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(transparent 58%,var(--hl) 58%)}
-.mv{display:flex;flex-direction:column}
-.mv b{font-size:18px}
-.mv span{color:var(--muted);font-size:14px}
-.mvb{grid-column:1/-1;display:flex;gap:8px;margin-top:8px}
-.mvb button{padding:10px 16px;border-radius:12px;border:1px solid var(--line)}
-.mvb button:not(.primary){background:none}
-.mvb button.primary{border-color:var(--ink)}
-.mvn{grid-column:1/-1;margin:4px 0 0;font-size:13px;color:var(--muted)}
-.move.stack{display:flex;flex-direction:column;gap:10px;text-align:center}
-.move.stack .mvb{justify-content:center;flex-wrap:wrap}
-#gc{width:100%;aspect-ratio:2/1;background:var(--bg);border-radius:10px;display:block;touch-action:manipulation}
-.sumbar{position:sticky;top:0;background:var(--bg);padding:6px 0 10px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);margin-bottom:10px}
-.addrow{display:flex;gap:6px;margin-bottom:12px}
-.addrow input{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
-.addrow input:first-child{flex:1}
-.addrow input:last-of-type{width:64px}
-.addrow button{border-radius:10px;border:0;padding:9px 14px}
-.tasks{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
-.task{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.task.done .tname{text-decoration:line-through;color:var(--muted)}
-.task.over{border-color:#E08A3C}
-.task input[type=checkbox]{width:20px;height:20px;flex:none}
-.task .tname{flex:1;text-align:left;overflow-wrap:anywhere}
-.task .ttime{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;flex:none}
-.task button{flex:none;background:none;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:13px}
+:root {
+  color-scheme: dark;
+  --bg:#090914;
+  --surface:#141426;
+  --surface2:#1B1A30;
+  --ink:#F3F0FF;
+  --muted:#A5A0C4;
+  --line:#302B50;
+  --purple:#8B5CF6;
+  --purple2:#6037BC;
+  --green:#42D6B0;
+  --danger:#E77D91;
+  --shadow:0 15px 40px rgba(0,0,0,.25);
+}
 
-/* Study Desk visual polish */
-:root{--shadow:0 12px 32px rgba(28,34,85,.07)}
-header{padding:18px 20px 8px}
-h1{letter-spacing:-.035em}
-.tabs{gap:9px;padding-top:10px}
-.tabs button{transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
-.tabs button:hover,.controls button:hover,.chips button:hover,.pick button:hover{transform:translateY(-1px)}
-.panel{border-radius:22px}
-#app{padding-bottom:12px}
-.controls button,.composer button,.addrow button{box-shadow:0 4px 12px rgba(28,34,85,.06)}
-button.primary{box-shadow:0 6px 16px rgba(28,34,85,.12)}
-.panel:not(#focus){background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);margin-top:14px;width:calc(100% - 24px);max-width:720px;border-radius:20px}
-#tutor,#list,#habits{padding:20px}
-.habit-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.habit-top h2{margin:0 0 5px;color:var(--ink);font-size:22px;letter-spacing:-.02em}
-.habit-top p{margin:0;color:var(--muted);font-size:14px}
-.habit-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
-.habit-stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:13px;min-width:0}
-.habit-stat strong{display:block;font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums}
-.habit-stat span{font-size:12px;color:var(--muted)}
-.habit-add{display:flex;gap:8px;margin:14px 0}
-.habit-add input{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
-.habit-add button{border-radius:12px;border:0;padding:10px 14px;white-space:nowrap}
-.habit-grid-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
-.habit-grid{width:100%;border-collapse:separate;border-spacing:0;min-width:510px}
-.habit-grid th,.habit-grid td{padding:10px 8px;text-align:center;border-bottom:1px solid var(--line)}
-.habit-grid th{background:var(--bg);font-size:12px;color:var(--muted)}
-.habit-grid th:first-child,.habit-grid td:first-child{text-align:left;min-width:150px}
-.habit-grid tr:last-child td{border-bottom:0}
-.habit-name{font-weight:650;color:var(--ink);overflow-wrap:anywhere}
-.habit-delete{border:0;background:transparent;color:var(--muted);padding:5px 8px;border-radius:7px}
-.habit-check{appearance:none;width:22px;height:22px;border:2px solid var(--line);border-radius:7px;display:inline-grid;place-items:center;cursor:pointer;background:var(--surface);vertical-align:middle}
-.habit-check:checked{background:var(--hl-break);border-color:#55b99b}
-.habit-check:checked:after{content:"✓";font-size:15px;font-weight:800;color:var(--ink)}
-.habit-foot{font-size:12px;color:var(--muted);margin-top:12px}
-.habit-progress{height:7px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:7px}
-.habit-progress span{display:block;height:100%;background:var(--hl-break);border-radius:99px;transition:width .2s}
-.habit-empty{padding:18px;color:var(--muted);text-align:center}
-@media(max-width:520px){header{padding-left:14px;padding-right:14px}.tabs{padding-left:12px;padding-right:12px;gap:6px}.tabs button{font-size:12px}.panel:not(#focus){width:calc(100% - 16px);padding:16px}#focus{padding-left:14px;padding-right:14px}.habit-stats{gap:6px}.habit-stat{padding:10px}.habit-stat strong{font-size:20px}.habit-add{flex-wrap:wrap}.habit-add button{width:100%}}
+* { box-sizing:border-box; }
 
-@media (prefers-reduced-motion:reduce){.time::before{transition:none}button{transition:none!important}}
+html {
+  min-height:100%;
+  scroll-behavior:smooth;
+}
+
+body {
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  background:
+    radial-gradient(ellipse at 50% -15%,rgba(112,67,220,.2),transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  font:16px/1.5 'Bricolage Grotesque',system-ui,sans-serif;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+
+[hidden] { display:none!important; }
+
+button,input,textarea { font:inherit; }
+button { color:inherit; cursor:pointer; }
+button:disabled { opacity:.5; cursor:not-allowed; }
+
+:focus-visible {
+  outline:3px solid #A78BFA;
+  outline-offset:3px;
+}
+
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px 20px 12px;
+}
+
+h1 {
+  font-size:26px;
+  font-weight:800;
+  letter-spacing:-.06em;
+  margin:0;
+  background:linear-gradient(100deg,#fff,#B9A4FF);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.hr { display:flex; gap:8px; }
+
+.mini {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:7px 13px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+
+body[data-tab="focus"] #mini { visibility:hidden; }
+
+.tabs {
+  display:flex;
+  gap:8px;
+  padding:10px 16px 8px;
+  width:100%;
+  max-width:760px;
+  margin:auto;
+}
+
+.tabs button {
+  flex:1;
+  min-width:0;
+  padding:11px 5px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:var(--surface);
+  color:var(--muted);
+  font-size:14px;
+  font-weight:600;
+  transition:.2s ease;
+}
+
+.tabs button[aria-selected="true"] {
+  background:linear-gradient(135deg,#8052E5,#6037BC);
+  border-color:#9672F0;
+  color:white;
+  box-shadow:0 5px 20px rgba(112,67,220,.25);
+}
+
+main {
+  flex:1;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+}
+
+.panel {
+  width:100%;
+  max-width:720px;
+  margin:0 auto;
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+}
+
+#app {
+  flex:1;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+}
+
+#focus {
+  flex:1;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:20px;
+  overflow:auto;
+}
+
+.status {
+  margin:0;
+  color:var(--muted);
+  min-height:1.5em;
+}
+
+.subj,.modes {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.subj button,.modes button {
+  padding:8px 13px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--muted);
+  font-size:14px;
+}
+
+.subj button[aria-pressed="true"],
+.modes button[aria-pressed="true"] {
+  background:rgba(139,92,246,.17);
+  border-color:var(--purple);
+  color:#D2C4FF;
+}
+
+.time {
+  position:relative;
+  isolation:isolate;
+  display:inline-block;
+  font-size:clamp(76px,25vw,140px);
+  line-height:1.1;
+  font-weight:800;
+  letter-spacing:-.07em;
+  font-variant-numeric:tabular-nums;
+  padding:0 .08em;
+  text-shadow:0 0 45px rgba(139,92,246,.12);
+}
+
+.time::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:0;
+  bottom:.12em;
+  height:.4em;
+  width:calc(100% * var(--left,1));
+  background:linear-gradient(90deg,#7042D4,#A78BFA);
+  opacity:.8;
+  border-radius:8px;
+  transform:skewX(-6deg);
+  transition:width .25s linear;
+}
+
+body[data-mode="break"] .time::before {
+  background:linear-gradient(90deg,#159C83,#42D6B0);
+}
+
+.controls {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.controls button {
+  min-width:95px;
+  padding:12px 19px;
+  border-radius:13px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  font-weight:600;
+}
+
+button.primary {
+  background:linear-gradient(135deg,#8052E5,#6037BC);
+  border:1px solid #9672F0;
+  color:white;
+  box-shadow:0 7px 22px rgba(112,67,220,.22);
+  font-weight:700;
+}
+
+button.primary:hover {
+  filter:brightness(1.12);
+  transform:translateY(-2px);
+}
+
+button:not(:disabled):active { transform:scale(.97); }
+
+.dots { display:flex; gap:9px; }
+
+.dots i {
+  width:12px;
+  height:12px;
+  border:2px solid var(--purple);
+  border-radius:50%;
+}
+
+.dots i.on {
+  background:var(--purple);
+  box-shadow:0 0 12px rgba(139,92,246,.5);
+}
+
+.count { margin:0; color:var(--muted); font-size:13px; }
+
+.move {
+  width:100%;
+  max-width:420px;
+  background:var(--surface2);
+  border:1px solid #343054;
+  border-radius:18px;
+  padding:16px;
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:10px 15px;
+  align-items:center;
+  text-align:left;
+}
+
+.reps {
+  font-size:44px;
+  font-weight:800;
+  line-height:1;
+  color:#C6B4FF;
+}
+
+.mv { display:flex; flex-direction:column; }
+.mv b { font-size:18px; }
+.mv span { color:var(--muted); font-size:14px; }
+
+.mvb {
+  grid-column:1/-1;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:8px;
+}
+
+.mvb button {
+  padding:10px 14px;
+  border-radius:11px;
+  border:1px solid var(--line);
+  background:#202039;
+}
+
+.mvn {
+  grid-column:1/-1;
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.move.stack {
+  display:flex;
+  flex-direction:column;
+  text-align:center;
+}
+
+.move.stack .mvb { justify-content:center; }
+
+#gc {
+  width:100%;
+  aspect-ratio:2/1;
+  background:#0C0C19;
+  border:1px solid var(--line);
+  border-radius:12px;
+  display:block;
+  touch-action:manipulation;
+}
+
+#tutor,#list,#habits {
+  flex:1;
+  background:linear-gradient(145deg,#17172C,#111120);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  border-radius:20px;
+  margin:12px auto 18px;
+  width:calc(100% - 24px);
+  overflow:hidden;
+}
+
+.msgs {
+  flex:1;
+  min-height:180px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding-bottom:15px;
+}
+
+.empty { margin:auto 0; }
+.empty p { font-size:20px; font-weight:600; margin:0 0 16px; }
+
+.chips { display:flex; flex-wrap:wrap; gap:8px; }
+
+.chips button {
+  padding:9px 13px;
+  border-radius:999px;
+  background:var(--surface2);
+  border:1px solid var(--line);
+  font-size:14px;
+}
+
+.b {
+  max-width:88%;
+  padding:11px 14px;
+  border-radius:17px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.b.me {
+  align-self:flex-end;
+  background:linear-gradient(135deg,#7545D8,#5834A9);
+  color:white;
+  border-bottom-right-radius:4px;
+}
+
+.b.bot {
+  align-self:flex-start;
+  background:#1B1A30;
+  border:1px solid #353052;
+  border-bottom-left-radius:4px;
+}
+
+.b.err { color:var(--danger); }
+
+.composer { display:flex; gap:8px; align-items:flex-end; }
+
+.composer textarea {
+  flex:1;
+  min-width:0;
+  resize:none;
+  color:var(--ink);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:11px 12px;
+}
+
+.composer button {
+  padding:12px 14px;
+  border-radius:12px;
+  border:0;
+}
+
+#mic {
+  background:var(--surface2);
+  border:1px solid var(--line);
+}
+
+#mic[aria-pressed="true"] {
+  background:rgba(139,92,246,.3);
+  border-color:var(--purple);
+}
+
+.say {
+  display:flex;
+  gap:8px;
+  align-items:center;
+  color:var(--muted);
+  font-size:14px;
+  margin-top:10px;
+}
+
+.vmsg { color:var(--muted); font-size:13px; }
+.vmsg:empty { display:none; }
+
+.sumbar {
+  position:sticky;
+  top:0;
+  background:#17172C;
+  padding:8px 0 13px;
+  font-weight:600;
+  color:var(--muted);
+  border-bottom:1px solid var(--line);
+  margin-bottom:13px;
+}
+
+.addrow,.habit-add { display:flex; gap:8px; margin-bottom:14px; }
+
+.addrow input,.habit-add input,#start input {
+  min-width:0;
+  color:var(--ink);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:11px 12px;
+}
+
+.addrow input:first-child { flex:1; }
+.addrow input:last-of-type { width:70px; }
+
+.addrow button,.habit-add button {
+  border-radius:12px;
+  border:0;
+  padding:10px 15px;
+}
+
+.tasks {
+  flex:1;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+
+.task {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  background:var(--surface2);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:11px;
+}
+
+.task.done .tname {
+  text-decoration:line-through;
+  color:var(--muted);
+}
+
+.task.over { border-color:#E08A3C; }
+.task input[type=checkbox] { width:19px; height:19px; flex:none; accent-color:var(--purple); }
+.task .tname { flex:1; overflow-wrap:anywhere; }
+.task .ttime { color:var(--muted); font-size:13px; white-space:nowrap; }
+
+.task button {
+  background:transparent;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:5px 8px;
+}
+
+.habit-top {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+}
+
+.habit-top h2 { margin:0 0 5px; font-size:22px; }
+.habit-top p { margin:0; color:var(--muted); font-size:14px; }
+
+.habit-stats {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:9px;
+  margin:15px 0;
+}
+
+.habit-stat {
+  background:var(--surface2);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:11px;
+  min-width:0;
+}
+
+.habit-stat strong {
+  display:block;
+  font-size:23px;
+  font-variant-numeric:tabular-nums;
+}
+
+.habit-stat span { font-size:12px; color:var(--muted); }
+
+.habit-progress {
+  height:6px;
+  background:var(--line);
+  border-radius:99px;
+  overflow:hidden;
+  margin-top:7px;
+}
+
+.habit-progress span {
+  display:block;
+  height:100%;
+  background:var(--green);
+}
+
+.habit-add input { flex:1; }
+
+.habit-grid-wrap {
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:13px;
+}
+
+.habit-grid {
+  width:100%;
+  min-width:510px;
+  border-collapse:separate;
+  border-spacing:0;
+}
+
+.habit-grid th,.habit-grid td {
+  padding:10px 7px;
+  text-align:center;
+  border-bottom:1px solid var(--line);
+}
+
+.habit-grid th {
+  background:var(--surface2);
+  color:var(--muted);
+  font-size:12px;
+}
+
+.habit-grid th:first-child,.habit-grid td:first-child {
+  text-align:left;
+  min-width:140px;
+}
+
+.habit-grid tr:last-child td { border-bottom:0; }
+
+.habit-check {
+  appearance:none;
+  width:21px;
+  height:21px;
+  border:2px solid var(--line);
+  border-radius:7px;
+  background:var(--surface);
+  vertical-align:middle;
+  cursor:pointer;
+}
+
+.habit-check:checked {
+  background:var(--green);
+  border-color:var(--green);
+}
+
+.habit-check:checked:after {
+  content:"✓";
+  display:block;
+  text-align:center;
+  color:#081A16;
+  font-weight:800;
+}
+
+.habit-name { font-weight:600; overflow-wrap:anywhere; }
+
+.habit-delete {
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  padding:5px 8px;
+}
+
+.habit-foot { color:var(--muted); font-size:12px; }
+
+.habit-empty { padding:20px; color:var(--muted); text-align:center; }
+
+#start {
+  flex:1;
+  justify-content:center;
+  gap:15px;
+  padding:30px 22px;
+}
+
+#start h2 {
+  font-size:32px;
+  font-weight:800;
+  line-height:1.15;
+  letter-spacing:-.04em;
+  margin:0;
+  background:linear-gradient(100deg,#fff,#B9A4FF);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+#start p { color:var(--muted); margin:0; }
+
+#start .lbl { font-weight:700; color:var(--ink); margin-top:10px; }
+
+#start .hint { font-size:14px; }
+
+#start .msg { color:var(--danger); min-height:1.5em; }
+
+.pick { display:flex; flex-wrap:wrap; gap:9px; }
+
+.pick button {
+  padding:11px 16px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--muted);
+}
+
+.pick button[aria-pressed="true"] {
+  background:rgba(139,92,246,.2);
+  border-color:var(--purple);
+  color:#D2C4FF;
+}
+
+#start .primary {
+  align-self:flex-start;
+  padding:13px 23px;
+  border-radius:12px;
+}
+
+@media(max-width:520px) {
+  header { padding:17px 14px 9px; }
+  h1 { font-size:23px; }
+  .tabs { padding:9px 10px 6px; gap:5px; }
+  .tabs button { font-size:12px; padding:10px 3px; }
+  #focus { padding:16px 12px; gap:17px; }
+  #tutor,#list,#habits { width:calc(100% - 14px); padding:15px; }
+  .habit-stats { gap:6px; }
+  .habit-stat { padding:9px; }
+  .habit-stat strong { font-size:20px; }
+  .habit-add { flex-wrap:wrap; }
+  .habit-add button { width:100%; }
+  .composer { gap:5px; }
+  .composer button { padding:11px 10px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important;
+  }
+}
 </style>
 </head>
+
 <body data-tab="focus" data-mode="focus">
+
 <section id="start" class="panel">
-    <h2>Welcome to Study Desk</h2>
-    <p>Tell us a bit about you so your study friend and your focus sessions fit your syllabus.</p>
-    <div class="lbl" id="cur-lbl">Which curriculum are you in?</div>
-    <div class="pick" id="pick" role="group" aria-labelledby="cur-lbl">
-      <button>ICSE</button><button>CBSE</button><button>IGCSE</button><button>International</button><button>Other</button>
-    </div>
-    <p class="msg" id="msg" aria-live="polite"></p>
-    <button class="primary" id="save">Start studying</button>
-  </section>
+  <h2>Welcome to Study Desk.</h2>
+  <p>Your personal space to focus, learn and make progress. Let's get your desk ready.</p>
+
+  <div class="lbl" id="cur-lbl">Which curriculum are you studying?</div>
+
+  <div class="pick" id="pick" role="group" aria-labelledby="cur-lbl">
+    <button type="button">ICSE</button>
+    <button type="button">CBSE</button>
+    <button type="button">IGCSE</button>
+    <button type="button">International</button>
+    <button type="button">Other</button>
+  </div>
+
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <button class="primary" id="save" type="button">Start studying</button>
+</section>
+
 <div id="app" hidden>
-<header><h1>Study Desk</h1><span class="hr"><button class="mini" id="mini" aria-label="Back to timer">25:00</button><button class="mini" id="me" aria-label="Change curriculum"></button></span></header>
+
+<header>
+  <h1>Study Desk</h1>
+  <span class="hr">
+    <button class="mini" id="mini" aria-label="Back to timer">25:00</button>
+    <button class="mini" id="me" aria-label="Change curriculum"></button>
+  </span>
+</header>
+
 <div class="tabs" role="tablist">
   <button role="tab" id="tab-focus" aria-selected="true">Focus</button>
   <button role="tab" id="tab-tutor" aria-selected="false">Study friend</button>
   <button role="tab" id="tab-list" aria-selected="false">Checklist</button>
   <button role="tab" id="tab-habits" aria-selected="false">Habits</button>
 </div>
+
 <main>
-  
-  <section id="focus" class="panel">
-    <p class="status">What are you studying?</p>
-    <div class="subj" id="subj" role="group" aria-label="Subject"></div>
-    <div class="modes" role="group" aria-label="Timer mode">
-      <button data-m="focus">Focus 25</button><button data-m="short">Short break 5</button><button data-m="long">Long break 15</button>
+
+<section id="focus" class="panel">
+  <p class="status">What are you studying?</p>
+  <div class="subj" id="subj" role="group" aria-label="Subject"></div>
+
+  <div class="modes" role="group" aria-label="Timer mode">
+    <button data-m="focus" aria-pressed="true">Focus 25</button>
+    <button data-m="short" aria-pressed="false">Short break 5</button>
+    <button data-m="long" aria-pressed="false">Long break 15</button>
+  </div>
+
+  <div><span class="time" id="time">25:00</span></div>
+  <p class="status" id="status" aria-live="polite">Ready when you are.</p>
+
+  <div class="move" id="move" hidden>
+    <div class="reps" id="reps">5</div>
+    <div class="mv">
+      <b id="mvname">Shoulder rolls</b>
+      <span id="mvhint">Move gently and comfortably.</span>
     </div>
-    <div><span class="time" id="time">25:00</span></div>
-    <p class="status" id="status" aria-live="polite">Ready when you are.</p>
-    <div class="move" id="move" hidden>
-      <div class="reps" id="reps">5</div>
-      <div class="mv"><b id="mvname">push-ups</b><span id="mvhint">Wall push-ups work too.</span></div>
-      <div class="mvb"><button class="primary" id="mvdone">Done</button><button id="mvnext">Another</button><button id="mvskip">Skip</button></div>
-      <p class="mvn">Skip anything that doesn't feel right.</p>
+    <div class="mvb">
+      <button class="primary" id="mvdone">Done</button>
+      <button id="mvnext">Another</button>
+      <button id="mvskip">Skip</button>
     </div>
-    <div class="move stack" id="choice" hidden>
-      <div class="mv"><b>Break time!</b><span>Pick something fun</span></div>
-      <div class="mvb"><button class="primary" id="pickEx">Exercise</button><button id="pickGm">Mini game</button><button id="pickSk">Skip</button></div>
+    <p class="mvn">Choose only movements that feel comfortable.</p>
+  </div>
+
+  <div class="move stack" id="choice" hidden>
+    <div class="mv">
+      <b>Break time!</b>
+      <span>Take a little break from studying.</span>
     </div>
-    <div class="move stack" id="game" hidden>
-      <canvas id="gc" width="300" height="150" aria-label="Jump over the obstacles"></canvas>
-      <p class="mvn" id="gscore">Tap or press space to jump</p>
-      <div class="mvb"><button class="primary" id="gdone">Done</button></div>
+    <div class="mvb">
+      <button class="primary" id="pickEx">Movement break</button>
+      <button id="pickGm">Mini game</button>
+      <button id="pickSk">Skip</button>
     </div>
-    <div class="controls">
-      <button class="primary" id="go">Start</button><button id="reset">Reset</button><button id="skip">Skip</button>
+  </div>
+
+  <div class="move stack" id="game" hidden>
+    <canvas id="gc" width="300" height="150" aria-label="Jump over the obstacles"></canvas>
+    <p class="mvn" id="gscore">Tap or press space to jump</p>
+    <div class="mvb">
+      <button class="primary" id="gdone">Done</button>
     </div>
-    <div class="dots" id="dots" aria-label="Focus sessions before the long break"><i></i><i></i><i></i><i></i></div>
-    <p class="count" id="count"></p>
-  </section>
-  <section id="tutor" class="panel" hidden>
-    <div class="msgs" id="msgs" aria-live="polite">
-      <div class="empty" id="empty">
-        <p id="lead">Hey! What are you working on? I can explain things, quiz you, or just keep you company while you study.</p>
-        <div class="chips">
-          <button data-p="I need to study but I can't focus. ">Help me focus</button>
-          <button data-p="Explain this simply: ">Explain something</button>
-          <button data-p="Quiz me on: ">Quiz me</button>
-          
-        </div>
+  </div>
+
+  <div class="controls">
+    <button class="primary" id="go">Start</button>
+    <button id="reset">Reset</button>
+    <button id="skip">Skip</button>
+  </div>
+
+  <div class="dots" id="dots" aria-label="Focus sessions before the long break">
+    <i></i><i></i><i></i><i></i>
+  </div>
+  <p class="count" id="count"></p>
+</section>
+
+<section id="tutor" class="panel" hidden>
+  <div class="msgs" id="msgs" aria-live="polite">
+    <div class="empty" id="empty">
+      <p id="lead">Hey! What are you working on? I can explain topics, quiz you, or help you get started.</p>
+      <div class="chips">
+        <button data-p="I need to study but I can't focus. Help me get started. ">Help me focus</button>
+        <button data-p="Explain this simply: ">Explain something</button>
+        <button data-p="Quiz me on: ">Quiz me</button>
       </div>
     </div>
-    <p class="vmsg" id="vmsg" aria-live="polite"></p>
-    <div class="composer">
-      <textarea id="q" rows="2" placeholder="Say hi, or ask anything" aria-label="Message to your study friend"></textarea>
-      <button id="mic" aria-pressed="false">Talk</button>
-      <button class="primary" id="send">Send</button>
-    </div>
-    <label class="say" id="sayl"><input type="checkbox" id="say"> Read replies aloud</label>
-  </section>
-  <section id="list" class="panel" hidden>
-    <div class="sumbar" id="sumbar">Add tasks below to plan your session</div>
-    <div class="addrow">
-      <input id="tname" placeholder="Task, e.g. Maths worksheet" aria-label="Task name">
-      <input id="tmins" type="number" min="1" inputmode="numeric" placeholder="min" aria-label="Minutes">
-      <button class="primary" id="tadd">Add</button>
-    </div>
-    <div class="tasks" id="tasks"></div>
-  </section>
+  </div>
 
-  <section id="habits" class="panel" hidden>
-    <div class="habit-top"><div><h2>Your habits, your momentum</h2><p>Small wins add up. Tick each day you complete a habit.</p></div><span class="status" id="habit-week"></span></div>
-    <div class="habit-stats">
-      <div class="habit-stat"><strong id="habit-today">0/0</strong><span>Done today</span></div>
-      <div class="habit-stat"><strong id="habit-percent">0%</strong><span>This week's progress</span><div class="habit-progress"><span id="habit-bar" style="width:0%"></span></div></div>
-      <div class="habit-stat"><strong id="habit-streak">0</strong><span>Day streak</span></div>
+  <p class="vmsg" id="vmsg" aria-live="polite"></p>
+
+  <div class="composer">
+    <textarea id="q" rows="2" placeholder="Ask your study friend anything..." aria-label="Message to your study friend"></textarea>
+    <button id="mic" type="button" aria-pressed="false">Talk</button>
+    <button class="primary" id="send" type="button">Send</button>
+  </div>
+
+  <label class="say" id="sayl">
+    <input type="checkbox" id="say"> Read replies aloud
+  </label>
+</section>
+
+<section id="list" class="panel" hidden>
+  <div class="sumbar" id="sumbar">Add tasks below to plan your session</div>
+
+  <div class="addrow">
+    <input id="tname" placeholder="Task, e.g. Maths worksheet" aria-label="Task name">
+    <input id="tmins" type="number" min="1" max="1440" inputmode="numeric" placeholder="min" aria-label="Minutes">
+    <button class="primary" id="tadd" type="button">Add</button>
+  </div>
+
+  <div class="tasks" id="tasks"></div>
+</section>
+
+<section id="habits" class="panel" hidden>
+  <div class="habit-top">
+    <div>
+      <h2>Your habits, your momentum</h2>
+      <p>Small wins add up. Tick each day you complete a habit.</p>
     </div>
-    <form class="habit-add" id="habit-form"><input id="habit-input" maxlength="70" placeholder="Add a habit, e.g. Read 10 pages" aria-label="New habit" required><button class="primary" type="submit">+ Add habit</button></form>
-    <div class="habit-grid-wrap"><table class="habit-grid"><thead><tr><th>Habit</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead><tbody id="habit-rows"></tbody></table></div>
-    <p class="habit-foot">Your checkmarks are saved in this browser on this device. Start with a few habits and keep it realistic.</p>
-  </section>
-  
+    <span class="status" id="habit-week"></span>
+  </div>
+
+  <div class="habit-stats">
+    <div class="habit-stat">
+      <strong id="habit-today">0/0</strong>
+      <span>Done today</span>
+    </div>
+    <div class="habit-stat">
+      <strong id="habit-percent">0%</strong>
+      <span>This week's progress</span>
+      <div class="habit-progress"><span id="habit-bar" style="width:0%"></span></div>
+    </div>
+    <div class="habit-stat">
+      <strong id="habit-streak">0</strong>
+      <span>Day streak</span>
+    </div>
+  </div>
+
+  <form class="habit-add" id="habit-form">
+    <input id="habit-input" maxlength="70" placeholder="Add a habit, e.g. Read 10 pages" aria-label="New habit" required>
+    <button class="primary" type="submit">+ Add habit</button>
+  </form>
+
+  <div class="habit-grid-wrap">
+    <table class="habit-grid">
+      <thead>
+        <tr>
+          <th>Habit</th>
+          <th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th>
+          <th>Fri</th><th>Sat</th><th>Sun</th>
+        </tr>
+      </thead>
+      <tbody id="habit-rows"></tbody>
+    </table>
+  </div>
+
+  <p class="habit-foot">Your checkmarks are saved in this browser on this device.</p>
+</section>
+
 </main>
 </div>
+
 <script>
-const $=id=>document.getElementById(id);
-const MODES={focus:['Focus',25],short:['Short break',5],long:['Long break',15]};
-let mode='focus',total=1500,left=1500,endAt=null,tick=null,done=0,cycle=0,ctx=null;
-const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+'use strict';
 
-function render(){
-  const t=fmt(left);
-  $('time').textContent=t;$('mini').textContent=t;
-  document.body.dataset.mode=mode==='focus'?'focus':'break';
-  document.documentElement.style.setProperty('--left',left/total);
-  $('go').textContent=endAt?'Pause':'Start';
-  document.title=(endAt?t+' ':'')+'Study Desk';
-  document.querySelectorAll('.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
-  [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i<cycle));
-  $('count').textContent=done+(done===1?' session':' sessions')+' done today'+(moves?', '+moves+(moves===1?' move break':' move breaks'):'');
-}
-function setMode(m){clearInterval(tick);tick=null;endAt=null;mode=m;total=left=MODES[m][1]*60;hideBreakUI();render()}
-function beep(){try{if(!ctx)return;const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=880;g.gain.setValueAtTime(.2,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.9);o.start();o.stop(ctx.currentTime+.9)}catch(e){}}
-function finish(){
-  const wasFocus=mode==='focus';
-  beep();
-  let next,msg;
-  if(mode==='focus'){done++;cycle++;next=cycle>=4?'long':'short';msg='Focus session done. Take a '+MODES[next][1]+' minute break and move a little.'}
-  else{if(mode==='long')cycle=0;next='focus';msg='Break over. Ready for the next focus session?'}
-  setMode(next);$('status').textContent=msg;
-  if(wasFocus)showChoice();
-}
-function update(){
-  if(!endAt)return;
-  left=Math.max(0,Math.ceil((endAt-Date.now())/1000));
-  left===0?finish():render();
-}
-$('go').onclick=()=>{
-  if(endAt){
-    update();
-    if(endAt){clearInterval(tick);tick=null;endAt=null;$('status').textContent='Paused.';render()}
-  }else{
-    try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
-    endAt=Date.now()+left*1000;tick=setInterval(update,250);
-    $('status').textContent=mode==='focus'?'Stay on one task until the timer ends.':'Step away from the screen.';
-    render();
-  }
+const $ = id => document.getElementById(id);
+
+const MODES = {
+  focus:['Focus',25],
+  short:['Short break',5],
+  long:['Long break',15]
 };
-$('reset').onclick=()=>{setMode(mode);$('status').textContent='Ready when you are.'};
-$('skip').onclick=()=>{setMode(mode==='focus'?'short':'focus');$('status').textContent='Ready when you are.'};
-document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>{setMode(b.dataset.m);$('status').textContent='Ready when you are.'});
-document.addEventListener('visibilitychange',update);
 
-function show(t){
-  document.body.dataset.tab=t;
-  ['focus','tutor','list','habits'].forEach(n=>{$(n).hidden=n!==t;$('tab-'+n).setAttribute('aria-selected',n===t)});
-}
-$('tab-focus').onclick=$('mini').onclick=()=>show('focus');
-$('tab-tutor').onclick=()=>show('tutor');
-$('tab-list').onclick=()=>show('list');
-$('tab-habits').onclick=()=>show('habits');
+const CURS = ['ICSE','CBSE','IGCSE','International','Other'];
 
-const FRIEND="You are a warm, upbeat study friend for a student. Talk like a supportive friend, not a teacher. Help them start, stay focused and understand things: break tasks into small steps, suggest short focus sessions, and explain ideas simply and step by step, giving hints before full homework answers. You can also just chat and listen. Keep replies short and conversational, under 120 words, plain text with no lists or headings, because replies may be read aloud. You are an AI and never pretend to be a person. If the student sounds really down, overwhelmed or unsafe, be kind and encourage them to talk to a trusted adult or friend.";
-let turns=[],busy=false;
-function bubble(cls,text){const d=document.createElement('div');d.className='b '+cls;d.textContent=text;$('msgs').append(d);$('msgs').scrollTop=1e9;return d}
-async function ask(){
-  const q=$('q'),text=q.value.trim();
-  if(!text||busy)return;
-  busy=true;$('send').disabled=true;q.value='';
-  $('empty')?.remove();
-  const me=bubble('me',text);turns.push({role:'user',content:text});
-  const out=bubble('bot','Thinking…');
-  try{
-    const res=await fetch('https://study-friend-api.adymenon11.workers.dev/api/chat',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:turns.slice(-11),curriculum:prof.cur,note:ctxNote()})});
-    const data=await res.json();
-    const answer=data.reply||data.text;
-    if(!res.ok||!answer)throw new Error(data.error||'Chat request failed');
-    out.textContent=answer;turns.push({role:'assistant',content:answer});if($('say').checked)speak(answer);
-  }catch(e){
-    turns.pop();me.remove();
-    out.className='b bot err';
-   console.error('Study Friend error:', e);
-out.textContent = 'Error: ' + e.message;
-    q.value=text;
-  }
-  busy=false;$('send').disabled=false;q.focus();
-}
-document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{const q=$('q');q.value=b.dataset.p;q.focus();q.setSelectionRange(q.value.length,q.value.length)});
-$('send').onclick=ask;
-$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(pointer:fine)').matches){e.preventDefault();ask()}};
-const MOVES=[['5','push-ups','Wall push-ups work too.'],['10','jumping jacks','Keep it light.'],['10','squats','Chest up, knees over toes.'],['20s','plank','Knees down is fine.'],['10','shoulder rolls','Big slow circles, forward then back.'],['5','deep breaths','In through the nose, out slowly.'],['10','calf raises','Hold a wall if you need to.'],['30s','stretch','Reach up high, then toward your toes.'],['10','arm circles','Start small, then go big.'],['5','lunges each side','Slow and steady.'],['30s','freestyle dance','Nobody is watching.'],['10s','victory pose','Hands up, big smile.']];
-let mv=0,moves=0;
-function paintMove(){const m=MOVES[mv];$('reps').textContent=m[0];$('mvname').textContent=m[1];$('mvhint').textContent=m[2]}
-function showMove(){mv=Math.floor(Math.random()*MOVES.length);paintMove();$('move').hidden=false}
-$('mvnext').onclick=()=>{mv=(mv+1+Math.floor(Math.random()*(MOVES.length-1)))%MOVES.length;paintMove()};
-$('mvdone').onclick=()=>{moves++;$('move').hidden=true;$('status').textContent='Nice work! Enjoy the rest of your break.';render()};
-$('mvskip').onclick=()=>{$('move').hidden=true};
-function hideBreakUI(){$('move').hidden=true;$('choice').hidden=true;if(!$('game').hidden){gRun=false;cancelAnimationFrame(gRaf);removeEventListener('keydown',gKey)}$('game').hidden=true}
-function showChoice(){$('choice').hidden=false}
-$('pickEx').onclick=()=>{$('choice').hidden=true;showMove()};
-$('pickGm').onclick=()=>{$('choice').hidden=true;showGame()};
-$('pickSk').onclick=()=>{$('choice').hidden=true};
-
-let gctx,gRun=false,gRaf=null,gY,gV,gOnGround,obs,gScore,gBest=0,gSpeed,gInk,gLine;
-try{gBest=+localStorage.getItem('study-desk-best')||0}catch(e){}
-function showGame(){
-  $('game').hidden=false;
-  gctx=gctx||$('gc').getContext('2d');
-  gInk=getComputedStyle(document.body).getPropertyValue('--ink').trim();
-  gLine=getComputedStyle(document.body).getPropertyValue('--line').trim();
-  gY=110;gV=0;gOnGround=true;obs=[];gScore=0;gSpeed=3.2;gRun=true;
-  $('gscore').textContent='Score 0 · Best '+gBest;
-  addEventListener('keydown',gKey);$('gc').onpointerdown=gJump;
-  gLoop();
-}
-function gJump(){if(gOnGround&&gRun){gV=-7.2;gOnGround=false}}
-function gKey(e){if(e.code==='Space'){e.preventDefault();gJump()}}
-function endGame(){
-  gRun=false;removeEventListener('keydown',gKey);
-  if(gScore>gBest){gBest=Math.floor(gScore);try{localStorage.setItem('study-desk-best',gBest)}catch(e){}}
-  $('gscore').textContent='Game over — score '+Math.floor(gScore)+' · best '+gBest+'. Tap to try again.';
-  $('gc').onpointerdown=()=>showGame();
-}
-function gLoop(){
-  if(!gRun)return;
-  gV+=0.42;gY+=gV;if(gY>110){gY=110;gV=0;gOnGround=true}
-  if(Math.random()<0.02)obs.push({x:300,w:14+Math.random()*10});
-  obs.forEach(o=>o.x-=gSpeed);
-  if(obs.length&&obs[0].x<-20)obs.shift();
-  gScore+=0.06;gSpeed=Math.min(6.5,3.2+gScore/40);
-  const hit=obs.some(o=>o.x<58&&o.x+o.w>28&&gY>92);
-  gctx.clearRect(0,0,300,150);
-  gctx.fillStyle=gLine;gctx.fillRect(0,132,300,2);
-  gctx.fillStyle='#E08A3C';obs.forEach(o=>gctx.fillRect(o.x,132-26,o.w,26));
-  gctx.fillStyle=gInk;gctx.fillRect(28,gY,26,26);
-  $('gscore').textContent='Score '+Math.floor(gScore)+' · best '+gBest;
-  if(hit){endGame();return}
-  gRaf=requestAnimationFrame(gLoop);
-}
-$('gdone').onclick=hideBreakUI;
-
-let tasks=[],tTimerId=null,tEndAt=null,tTick=null,tLeft=0,tRang=false;
-try{tasks=JSON.parse(localStorage.getItem('study-desk-tasks')||'[]')}catch(e){}
-function saveTasks(){try{localStorage.setItem('study-desk-tasks',JSON.stringify(tasks))}catch(e){}}
-function paintTasks(){
-  const box=$('tasks');box.textContent='';
-  const left=tasks.filter(t=>!t.done).reduce((a,t)=>a+t.mins,0),open=tasks.filter(t=>!t.done).length;
-  $('sumbar').textContent=tasks.length?left+' min left across '+open+' of '+tasks.length+' task'+(tasks.length===1?'':'s'):'Add tasks below to plan your session';
-  tasks.forEach(t=>{
-    const running=t.id===tTimerId,over=running&&tLeft<0;
-    const row=document.createElement('div');row.className='task'+(t.done?' done':'')+(over?' over':'');
-    const cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;
-    cb.onchange=()=>{t.done=cb.checked;if(t.done&&running)stopTaskTimer();saveTasks();paintTasks()};
-    const name=document.createElement('span');name.className='tname';name.textContent=t.name;
-    const time=document.createElement('span');time.className='ttime';time.textContent=running?(tLeft<0?'+'+fmt(-tLeft):fmt(tLeft)):t.mins+'m';
-    const go=document.createElement('button');go.textContent=running?'Stop':'Start';go.disabled=t.done;
-    go.onclick=()=>running?stopTaskTimer():startTaskTimer(t);
-    const del=document.createElement('button');del.textContent='✕';del.setAttribute('aria-label','Delete '+t.name);
-    del.onclick=()=>{if(running)stopTaskTimer();tasks=tasks.filter(x=>x!==t);saveTasks();paintTasks()};
-    row.append(cb,name,time,go,del);box.append(row);
-  });
-}
-function startTaskTimer(t){
-  stopTaskTimer();tTimerId=t.id;tEndAt=Date.now()+t.mins*60000;tRang=false;
-  const tick2=()=>{tLeft=Math.round((tEndAt-Date.now())/1000);if(tLeft<=0&&!tRang){tRang=true;beep()}paintTasks()};
-  tTick=setInterval(tick2,1000);tick2();
-}
-function stopTaskTimer(){clearInterval(tTick);tTick=null;tTimerId=null;paintTasks()}
-$('tadd').onclick=()=>{
-  const n=$('tname').value.trim(),m=parseInt($('tmins').value,10);
-  if(!n)return;
-  tasks.push({id:Date.now()+'-'+Math.random().toString(36).slice(2,6),name:n,mins:m>0?m:15,done:false});
-  $('tname').value='';$('tmins').value='';saveTasks();paintTasks();$('tname').focus();
+const SUBJ = {
+  ICSE:['English','Maths','Physics','Chemistry','Biology','History & Civics','Geography'],
+  CBSE:['English','Maths','Science','Social Science','Hindi'],
+  IGCSE:['English','Maths','Physics','Chemistry','Biology','Business','Computer Science'],
+  International:['English','Maths','Sciences','Humanities','Languages'],
+  Other:['English','Maths','Science','Humanities','Languages']
 };
-$('tname').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('tadd').click()}};
 
+let prof = {cur:''};
+let subject = '';
+let pick = '';
 
+try {
+  prof = {...prof,...JSON.parse(localStorage.getItem('study-desk-profile') || '{}')};
+} catch(e) {}
 
-/* Weekly habit tracker */
-const HABIT_KEY='study-desk-habits-v1';
-let habits=[];
-try{habits=JSON.parse(localStorage.getItem(HABIT_KEY)||'[]')}catch(e){habits=[]}
-if(!Array.isArray(habits))habits=[];
-const habitSave=()=>{try{localStorage.setItem(HABIT_KEY,JSON.stringify(habits))}catch(e){}};
-const habitDate=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
-const habitMonday=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d};
-function renderHabits(){
- const monday=habitMonday(),days=Array.from({length:7},(_,i)=>{const d=new Date(monday);d.setDate(d.getDate()+i);return d});
- $('habit-week').textContent=days[0].toLocaleDateString(undefined,{month:'short',day:'numeric'})+' – '+days[6].toLocaleDateString(undefined,{month:'short',day:'numeric'});
- const rows=$('habit-rows');rows.textContent='';
- if(!habits.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=8;td.className='habit-empty';td.textContent='Add your first habit above to start your week.';tr.append(td);rows.append(tr)}
- habits.forEach((h,idx)=>{
-  const tr=document.createElement('tr'),name=document.createElement('td');
-  const label=document.createElement('span');label.className='habit-name';label.textContent=h.name;
-  const del=document.createElement('button');del.className='habit-delete';del.type='button';del.textContent='×';del.setAttribute('aria-label','Remove '+h.name);
-  del.onclick=()=>{habits.splice(idx,1);habitSave();renderHabits()};
-  name.append(label,del);tr.append(name);
-  days.forEach(d=>{const td=document.createElement('td'),key=habitDate(d),cb=document.createElement('input');cb.type='checkbox';cb.className='habit-check';cb.checked=!!h.done?.[key];cb.setAttribute('aria-label',h.name+' on '+d.toLocaleDateString());cb.onchange=()=>{h.done=h.done||{};if(cb.checked)h.done[key]=true;else delete h.done[key];habitSave();renderHabits()};td.append(cb);tr.append(td)});
-  rows.append(tr);
- });
- const total=habits.length*7,doneCount=habits.reduce((n,h)=>n+days.filter(d=>h.done?.[habitDate(d)]).length,0);
- const today=habitDate(new Date()),todayDone=habits.filter(h=>h.done?.[today]).length;
- $('habit-today').textContent=todayDone+'/'+habits.length;
- const pct=total?Math.round(doneCount/total*100):0;
- $('habit-percent').textContent=pct+'%';$('habit-bar').style.width=pct+'%';
- let streak=0,d=new Date();d.setHours(0,0,0,0);
- while(streak<365&&habits.length){const key=habitDate(d);if(!habits.some(h=>h.done?.[key]))break;streak++;d.setDate(d.getDate()-1)}
- $('habit-streak').textContent=streak;
+if (!CURS.includes(prof.cur)) prof.cur = '';
+pick = prof.cur;
+
+const fmt = s =>
+  String(Math.floor(s/60)).padStart(2,'0') + ':' +
+  String(s%60).padStart(2,'0');
+
+function saveProfile() {
+  try {
+    localStorage.setItem('study-desk-profile',JSON.stringify(prof));
+  } catch(e) {}
 }
-$('habit-form').onsubmit=e=>{e.preventDefault();const input=$('habit-input'),name=input.value.trim();if(!name)return;if(habits.some(h=>h.name.toLowerCase()===name.toLowerCase())){input.setCustomValidity('That habit already exists.');input.reportValidity();input.setCustomValidity('');return}habits.push({name,done:{}});habitSave();input.value='';renderHabits();input.focus()};
-renderHabits();
 
-const CURS=['ICSE','CBSE','IGCSE','International','Other'];
-const SUBJ={ICSE:['English','Maths','Physics','Chemistry','Biology','History & Civics','Geography'],CBSE:['English','Maths','Science','Social Science','Hindi'],IGCSE:['English','Maths','Physics','Chemistry','Biology','Business','Computer Science'],International:['English','Maths','Sciences','Humanities','Languages'],Other:['English','Maths','Science','Humanities','Languages']};
-let prof={cur:''},subject='',pick='';
-try{prof={...prof,...JSON.parse(localStorage.getItem('study-desk-profile')||'{}')}}catch(e){}
-if(!CURS.includes(prof.cur))prof.cur='';
-pick=prof.cur;
-function paintPick(){document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===pick))}
-function paintSubj(){
-  const box=$('subj');box.textContent='';
-  (SUBJ[prof.cur]||SUBJ.Other).forEach(n=>{
-    const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',n===subject);
-    b.onclick=()=>{subject=subject===n?'':n;paintSubj()};
+function paintPick() {
+  document.querySelectorAll('#pick button').forEach(b =>
+    b.setAttribute('aria-pressed',String(b.textContent === pick))
+  );
+}
+
+function paintSubj() {
+  const box = $('subj');
+  box.textContent = '';
+
+  (SUBJ[prof.cur] || SUBJ.Other).forEach(n => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = n;
+    b.setAttribute('aria-pressed',String(n === subject));
+
+    b.onclick = () => {
+      subject = subject === n ? '' : n;
+      paintSubj();
+    };
+
     box.append(b);
   });
 }
-function applyProfile(){
-  const l=$('lead');
-  if(l)l.textContent=prof.cur&&prof.cur!=='Other'?"Hey! What are you working on? I can explain your "+prof.cur+" topics, quiz you, or just keep you company while you study.":"Hey! What are you working on? I can explain things, quiz you, or just keep you company while you study.";
-  $('save').textContent=prof.cur?'Save':'Start studying';
-  $('me').textContent=prof.cur;paintSubj();
+
+function applyProfile() {
+  $('lead').textContent = prof.cur && prof.cur !== 'Other'
+    ? 'Hey! What are you working on? I can explain your '+prof.cur+' topics, quiz you, or help you study.'
+    : 'Hey! What are you working on? I can explain things, quiz you, or help you study.';
+
+  $('save').textContent = prof.cur ? 'Save changes' : 'Start studying';
+  $('me').textContent = prof.cur;
+  paintSubj();
 }
-function enter(){$('start').hidden=true;$('app').hidden=false;show('focus')}
-function ctxNote(){return (subject?'studying '+subject+'; ':'')+(mode==='focus'?'focus session':'break')+(endAt?' running, ':' not running, ')+fmt(left)+' left'}
-document.querySelectorAll('#pick button').forEach(b=>b.onclick=()=>{pick=b.textContent;paintPick();$('msg').textContent=''});
-$('me').onclick=()=>{$('app').hidden=true;$('start').hidden=false};
-$('save').onclick=()=>{
-  if(!pick){$('msg').textContent='Choose your curriculum to continue.';return}
-  prof={cur:pick};subject='';
-  try{localStorage.setItem('study-desk-profile',JSON.stringify(prof))}catch(e){}
-  $('msg').textContent='';applyProfile();enter();
+
+function enter() {
+  $('start').hidden = true;
+  $('app').hidden = false;
+  show('focus');
+}
+
+document.querySelectorAll('#pick button').forEach(b => {
+  b.onclick = () => {
+    pick = b.textContent;
+    paintPick();
+    $('msg').textContent = '';
+  };
+});
+
+$('save').onclick = () => {
+  if (!pick) {
+    $('msg').textContent = 'Choose your curriculum to continue.';
+    return;
+  }
+
+  prof = {cur:pick};
+  subject = '';
+  saveProfile();
+  applyProfile();
+  $('msg').textContent = '';
+  enter();
 };
 
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition,TTS='speechSynthesis' in window;
-if(!TTS)$('sayl').hidden=true;
-function unlock(){try{speechSynthesis.speak(new SpeechSynthesisUtterance(''))}catch(e){}}
-function speak(t){if(!TTS)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=navigator.language||'en-US';speechSynthesis.speak(u)}catch(e){}}
-$('say').onchange=()=>{if(!TTS)return;$('say').checked?unlock():speechSynthesis.cancel()};
-function noVoice(){$('vmsg').textContent="Voice input isn't available in this view. Tap the microphone on your keyboard to dictate, then press Send.";$('q').focus()}
-let rec=null,listening=false;
-$('mic').onclick=()=>{
-  if(listening){rec.stop();return}
-  if(busy)return;
-  if(!SR){noVoice();return}
-  if(TTS){speechSynthesis.cancel();unlock()}
-  $('vmsg').textContent='';
-  let heard='',failed=false;
-  const wd=setTimeout(()=>{if(!listening){failed=true;noVoice()}},5000);
-  rec=new SR();rec.lang=navigator.language||'en-US';rec.interimResults=true;
-  rec.onstart=()=>{clearTimeout(wd);listening=true;$('vmsg').textContent='';$('mic').setAttribute('aria-pressed','true');$('mic').textContent='Listening…'};
-  rec.onresult=e=>{heard=Array.from(e.results).map(r=>r[0].transcript).join('');$('q').value=heard};
-  rec.onerror=e=>{
-    clearTimeout(wd);failed=true;
-    if(['not-allowed','service-not-allowed','audio-capture'].includes(e.error))noVoice();
-    else $('vmsg').textContent=e.error==='no-speech'?"I didn't catch that. Tap Talk and try again.":e.error==='network'?"Voice needs an internet connection.":"Voice didn't work. Type your message instead.";
-  };
-  rec.onend=()=>{
-    clearTimeout(wd);listening=false;$('mic').setAttribute('aria-pressed','false');$('mic').textContent='Talk';
-    if(heard.trim()){$('say').checked=TTS;ask()}
-    else if(!failed)$('vmsg').textContent="I didn't hear anything. Tap Talk and try again.";
-  };
-  try{rec.start()}catch(x){clearTimeout(wd);noVoice()}
+$('me').onclick = () => {
+  pick = prof.cur;
+  paintPick();
+  $('app').hidden = true;
+  $('start').hidden = false;
 };
 
-paintPick();applyProfile();render();paintTasks();
-if(prof.cur)enter();
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+function show(t) {
+  document.body.dataset.tab = t;
+
+  ['focus','tutor','list','habits'].forEach(n => {
+    $(n).hidden = n !== t;
+    $('tab-'+n).setAttribute('aria-selected',String(n === t));
+  });
+
+  if (t === 'habits') renderHabits();
+}
+
+$('tab-focus').onclick = $('mini').onclick = () => show('focus');
+$('tab-tutor').onclick = () => show('tutor');
+$('tab-list').onclick = () => show('list');
+$('tab-habits').onclick = () => show('habits');
+
+/* FOCUS TIMER */
+
+let mode = 'focus';
+let total = 1500;
+let left = 1500;
+let endAt = null;
+let tick = null;
+let done = 0;
+let cycle = 0;
+let ctx = null;
+let moves = 0;
+
+function render() {
+  const t = fmt(left);
+
+  $('time').textContent = t;
+  $('mini').textContent = t;
+
+  document.body.dataset.mode = mode === 'focus' ? 'focus' : 'break';
+  document.documentElement.style.setProperty('--left',left/total);
+
+  $('go').textContent = endAt ? 'Pause' : 'Start';
+  document.title = (endAt ? t+' | ' : '')+'Study Desk';
+
+  document.querySelectorAll('.modes button').forEach(b => {
+    b.setAttribute('aria-pressed',String(b.dataset.m === mode));
+  });
+
+  [...$('dots').children].forEach((d,i) => {
+    d.classList.toggle('on',i < cycle);
+  });
+
+  $('count').textContent =
+    done+(done === 1 ? ' session' : ' sessions')+' done today'+
+    (moves ? ', '+moves+(moves === 1 ? ' movement break' : ' movement breaks') : '');
+}
+
+function hideBreakUI() {
+  $('move').hidden = true;
+  $('choice').hidden = true;
+
+  if (!$('game').hidden) {
+    gRun = false;
+    cancelAnimationFrame(gRaf);
+    removeEventListener('keydown',gKey);
+  }
+
+  $('game').hidden = true;
+}
+
+function setMode(m) {
+  clearInterval(tick);
+  tick = null;
+  endAt = null;
+  mode = m;
+  total = left = MODES[m][1]*60;
+  hideBreakUI();
+  render();
+}
+
+function beep() {
+  try {
+    if (!ctx) return;
+
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+
+    o.connect(g);
+    g.connect(ctx.destination);
+
+    o.frequency.value = 880;
+    g.gain.setValueAtTime(.2,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.9);
+
+    o.start();
+    o.stop(ctx.currentTime+.9);
+  } catch(e) {}
+}
+
+function finish() {
+  const wasFocus = mode === 'focus';
+  beep();
+
+  let next, msg;
+
+  if (wasFocus) {
+    done++;
+    cycle++;
+    next = cycle >= 4 ? 'long' : 'short';
+    msg = 'Focus session complete! Take a '+MODES[next][1]+' minute break.';
+  } else {
+    if (mode === 'long') cycle = 0;
+    next = 'focus';
+    msg = 'Break over. Ready for another focus session?';
+  }
+
+  setMode(next);
+  $('status').textContent = msg;
+
+  if (wasFocus) showChoice();
+}
+
+function update() {
+  if (!endAt) return;
+
+  left = Math.max(0,Math.ceil((endAt-Date.now())/1000));
+
+  if (left === 0) finish();
+  else render();
+}
+
+$('go').onclick = () => {
+  if (endAt) {
+    update();
+
+    if (endAt) {
+      clearInterval(tick);
+      tick = null;
+      endAt = null;
+      $('status').textContent = 'Paused.';
+      render();
+    }
+  } else {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+    } catch(e) {}
+
+    endAt = Date.now()+left*1000;
+    tick = setInterval(update,250);
+
+    $('status').textContent =
+      mode === 'focus'
+        ? 'Stay on one task until the timer ends.'
+        : 'Take a break from your screen.';
+
+    render();
+  }
+};
+
+$('reset').onclick = () => {
+  setMode(mode);
+  $('status').textContent = 'Ready when you are.';
+};
+
+$('skip').onclick = () => {
+  setMode(mode === 'focus' ? 'short' : 'focus');
+  $('status').textContent = 'Ready when you are.';
+};
+
+document.querySelectorAll('.modes button').forEach(b => {
+  b.onclick = () => {
+    setMode(b.dataset.m);
+    $('status').textContent = 'Ready when you are.';
+  };
+});
+
+document.addEventListener('visibilitychange',update);
+
+/* STUDY FRIEND: GEMINI WORKER */
+
+const FRIEND =
+"You are a warm, upbeat study friend for a student. Talk like a supportive friend, not a teacher. Help them start, stay focused and understand things. Break tasks into small steps and explain ideas simply. Give hints before full homework answers. Keep replies short and conversational, under 120 words, plain text with no lists or headings. You are an AI and never pretend to be a person. If the student sounds really down, overwhelmed or unsafe, encourage them to talk to a trusted adult or friend.";
+
+let turns = [];
+let busy = false;
+
+function bubble(cls,text) {
+  const d = document.createElement('div');
+  d.className = 'b '+cls;
+  d.textContent = text;
+  $('msgs').append(d);
+  $('msgs').scrollTop = $('msgs').scrollHeight;
+  return d;
+}
+
+function ctxNote() {
+  return (subject ? 'studying '+subject+'; ' : '')+
+    (mode === 'focus' ? 'focus session' : 'break')+
+    (endAt ? ' running, ' : ' not running, ')+fmt(left)+' left';
+}
+
+async function ask() {
+  const q = $('q');
+  const text = q.value.trim();
+
+  if (!text || busy) return;
+
+  busy = true;
+  $('send').disabled = true;
+  q.value = '';
+
+  $('empty')?.remove();
+
+  const me = bubble('me',text);
+  turns.push({role:'user',content:text});
+
+  const out = bubble('bot','Thinking…');
+
+  try {
+    const res = await fetch(
+      'https://study-friend-api.adymenon11.workers.dev/api/chat',
+      {
+        method:'POST',
+        headers:{'content-type':'application/json'},
+        body:JSON.stringify({
+          messages:turns.slice(-11),
+          curriculum:prof.cur,
+          note:ctxNote()
+        })
+      }
+    );
+
+    const data = await res.json();
+    const answer = data.reply || data.text;
+
+    if (!res.ok || !answer) {
+      throw new Error(data.error || 'Chat request failed');
+    }
+
+    out.textContent = answer;
+    turns.push({role:'assistant',content:answer});
+
+    if ($('say').checked) speak(answer);
+
+  } catch(e) {
+    turns.pop();
+    me.remove();
+    out.className = 'b bot err';
+    out.textContent = 'Something went wrong: '+e.message;
+    q.value = text;
+    console.error('Study Friend error:',e);
+  }
+
+  busy = false;
+  $('send').disabled = false;
+  q.focus();
+}
+
+$('send').onclick = ask;
+
+$('q').onkeydown = e => {
+  if (e.key === 'Enter' && !e.shiftKey && matchMedia('(pointer:fine)').matches) {
+    e.preventDefault();
+    ask();
+  }
+};
+
+document.querySelectorAll('.chips button').forEach(b => {
+  b.onclick = () => {
+    const q = $('q');
+    q.value = b.dataset.p;
+    q.focus();
+    q.setSelectionRange(q.value.length,q.value.length);
+  };
+});
+
+/* VOICE INPUT AND READ ALOUD */
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const TTS = 'speechSynthesis' in window;
+
+if (!TTS) $('sayl').hidden = true;
+
+function speak(t) {
+  if (!TTS) return;
+
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = navigator.language || 'en-US';
+    speechSynthesis.speak(u);
+  } catch(e) {}
+}
+
+$('say').onchange = () => {
+  if (!TTS) return;
+  if (!$('say').checked) speechSynthesis.cancel();
+};
+
+let rec = null;
+let listening = false;
+
+function noVoice() {
+  $('vmsg').textContent =
+    "Voice input isn't available here. Use your keyboard microphone or type your message.";
+  $('q').focus();
+}
+
+$('mic').onclick = () => {
+  if (listening) {
+    rec.stop();
+    return;
+  }
+
+  if (busy) return;
+
+  if (!SR) {
+    noVoice();
+    return;
+  }
+
+  if (TTS) speechSynthesis.cancel();
+
+  $('vmsg').textContent = '';
+
+  let heard = '';
+  let failed = false;
+
+  const wd = setTimeout(() => {
+    if (!listening) {
+      failed = true;
+      noVoice();
+    }
+  },5000);
+
+  rec = new SR();
+  rec.lang = navigator.language || 'en-US';
+  rec.interimResults = true;
+
+  rec.onstart = () => {
+    clearTimeout(wd);
+    listening = true;
+    $('mic').setAttribute('aria-pressed','true');
+    $('mic').textContent = 'Listening…';
+  };
+
+  rec.onresult = e => {
+    heard = Array.from(e.results).map(r => r[0].transcript).join('');
+    $('q').value = heard;
+  };
+
+  rec.onerror = e => {
+    clearTimeout(wd);
+    failed = true;
+
+    if (['not-allowed','service-not-allowed','audio-capture'].includes(e.error)) {
+      noVoice();
+    } else {
+      $('vmsg').textContent =
+        e.error === 'no-speech'
+          ? "I didn't catch that. Try again."
+          : "Voice input didn't work. You can type instead.";
+    }
+  };
+
+  rec.onend = () => {
+    clearTimeout(wd);
+    listening = false;
+    $('mic').setAttribute('aria-pressed','false');
+    $('mic').textContent = 'Talk';
+
+    if (heard.trim()) {
+      if (TTS) $('say').checked = true;
+      ask();
+    } else if (!failed) {
+      $('vmsg').textContent = "I didn't hear anything. Try again.";
+    }
+  };
+
+  try {
+    rec.start();
+  } catch(e) {
+    clearTimeout(wd);
+    noVoice();
+  }
+};
+
+/* BREAK MOVEMENTS */
+
+const MOVES = [
+  ['20s','Shoulder rolls','Slow, comfortable circles.'],
+  ['20s','Gentle stretching','Reach up and stretch comfortably.'],
+  ['20s','Walk around','Take a short screen break.'],
+  ['20s','Deep breathing','Breathe slowly and comfortably.'],
+  ['20s','Wrist stretches','Gently stretch your wrists.'],
+  ['20s','Look away','Rest your eyes by looking into the distance.'],
+  ['20s','Freestyle dance','Move to a song you enjoy.']
+];
+
+let mv = 0;
+
+function paintMove() {
+  const m = MOVES[mv];
+  $('reps').textContent = m[0];
+  $('mvname').textContent = m[1];
+  $('mvhint').textContent = m[2];
+}
+
+function showMove() {
+  mv = Math.floor(Math.random()*MOVES.length);
+  paintMove();
+  $('move').hidden = false;
+}
+
+function showChoice() {
+  $('choice').hidden = false;
+}
+
+$('mvnext').onclick = () => {
+  mv = (mv+1+Math.floor(Math.random()*(MOVES.length-1)))%MOVES.length;
+  paintMove();
+};
+
+$('mvdone').onclick = () => {
+  moves++;
+  $('move').hidden = true;
+  $('status').textContent = 'Nice work! Enjoy the rest of your break.';
+  render();
+};
+
+$('mvskip').onclick = () => {
+  $('move').hidden = true;
+};
+
+$('pickEx').onclick = () => {
+  $('choice').hidden = true;
+  showMove();
+};
+
+$('pickGm').onclick = () => {
+  $('choice').hidden = true;
+  showGame();
+};
+
+$('pickSk').onclick = () => {
+  $('choice').hidden = true;
+};
+
+/* MINI GAME */
+
+let gctx;
+let gRun = false;
+let gRaf = null;
+let gY = 110;
+let gV = 0;
+let gOnGround = true;
+let obs = [];
+let gScore = 0;
+let gBest = 0;
+let gSpeed = 3.2;
+let gInk = '#F3F0FF';
+let gLine = '#302B50';
+
+try {
+  gBest = +localStorage.getItem('study-desk-best') || 0;
+} catch(e) {}
+
+function showGame() {
+  $('game').hidden = false;
+
+  gctx = gctx || $('gc').getContext('2d');
+  gInk = getComputedStyle(document.body).getPropertyValue('--ink').trim();
+  gLine = getComputedStyle(document.body).getPropertyValue('--line').trim();
+
+  gY = 110;
+  gV = 0;
+  gOnGround = true;
+  obs = [];
+  gScore = 0;
+  gSpeed = 3.2;
+  gRun = true;
+
+  $('gscore').textContent = 'Score 0 · Best '+gBest;
+
+  addEventListener('keydown',gKey);
+  $('gc').onpointerdown = gJump;
+
+  gLoop();
+}
+
+function gJump() {
+  if (gOnGround && gRun) {
+    gV = -7.2;
+    gOnGround = false;
+  }
+}
+
+function gKey(e) {
+  if (e.code === 'Space' && !$('game').hidden) {
+    e.preventDefault();
+    gJump();
+  }
+}
+
+function endGame() {
+  gRun = false;
+  removeEventListener('keydown',gKey);
+
+  if (gScore > gBest) {
+    gBest = Math.floor(gScore);
+    try {
+      localStorage.setItem('study-desk-best',gBest);
+    } catch(e) {}
+  }
+
+  $('gscore').textContent =
+    'Game over · Score '+Math.floor(gScore)+' · Best '+gBest+'. Tap to try again.';
+
+  $('gc').onpointerdown = showGame;
+}
+
+function gLoop() {
+  if (!gRun) return;
+
+  gV += .42;
+  gY += gV;
+
+  if (gY > 110) {
+    gY = 110;
+    gV = 0;
+    gOnGround = true;
+  }
+
+  if (Math.random() < .02) {
+    obs.push({x:300,w:14+Math.random()*10});
+  }
+
+  obs.forEach(o => o.x -= gSpeed);
+
+  if (obs.length && obs[0].x < -20) obs.shift();
+
+  gScore += .06;
+  gSpeed = Math.min(6.5,3.2+gScore/40);
+
+  const hit = obs.some(o => o.x < 58 && o.x+o.w > 28 && gY > 92);
+
+  gctx.clearRect(0,0,300,150);
+
+  gctx.fillStyle = gLine;
+  gctx.fillRect(0,132,300,2);
+
+  gctx.fillStyle = '#A78BFA';
+  obs.forEach(o => gctx.fillRect(o.x,106,o.w,26));
+
+  gctx.fillStyle = gInk;
+  gctx.fillRect(28,gY,26,26);
+
+  $('gscore').textContent =
+    'Score '+Math.floor(gScore)+' · Best '+gBest;
+
+  if (hit) {
+    endGame();
+    return;
+  }
+
+  gRaf = requestAnimationFrame(gLoop);
+}
+
+function stopGame() {
+  gRun = false;
+  cancelAnimationFrame(gRaf);
+  removeEventListener('keydown',gKey);
+  $('game').hidden = true;
+  $('choice').hidden = true;
+  $('move').hidden = true;
+}
+
+$('gdone').onclick = stopGame;
+
+/* CHECKLIST */
+
+let tasks = [];
+let tTimerId = null;
+let tEndAt = null;
+let tTick = null;
+let tLeft = 0;
+let tRang = false;
+
+try {
+  tasks = JSON.parse(localStorage.getItem('study-desk-tasks') || '[]');
+  if (!Array.isArray(tasks)) tasks = [];
+} catch(e) {
+  tasks = [];
+}
+
+function saveTasks() {
+  try {
+    localStorage.setItem('study-desk-tasks',JSON.stringify(tasks));
+  } catch(e) {}
+}
+
+function paintTasks() {
+  const box = $('tasks');
+  box.textContent = '';
+
+  const remaining = tasks.filter(t => !t.done);
+  const mins = remaining.reduce((a,t) => a+(Number(t.mins)||0),0);
+
+  $('sumbar').textContent = tasks.length
+    ? mins+' min left across '+remaining.length+' of '+tasks.length+' tasks'
+    : 'Add tasks below to plan your session';
+
+  tasks.forEach(t => {
+    const running = t.id === tTimerId;
+    const over = running && tLeft < 0;
+
+    const row = document.createElement('div');
+    row.className = 'task'+(t.done ? ' done' : '')+(over ? ' over' : '');
+
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = !!t.done;
+
+    cb.onchange = () => {
+      t.done = cb.checked;
+      if (t.done && running) stopTaskTimer();
+      saveTasks();
+      paintTasks();
+    };
+
+    const name = document.createElement('span');
+    name.className = 'tname';
+    name.textContent = t.name;
+
+    const time = document.createElement('span');
+    time.className = 'ttime';
+    time.textContent = running
+      ? (tLeft < 0 ? '+'+fmt(-tLeft) : fmt(tLeft))
+      : t.mins+'m';
+
+    const go = document.createElement('button');
+    go.textContent = running ? 'Stop' : 'Start';
+    go.disabled = !!t.done;
+    go.onclick = () => running ? stopTaskTimer() : startTaskTimer(t);
+
+    const del = document.createElement('button');
+    del.textContent = '×';
+    del.setAttribute('aria-label','Delete '+t.name);
+
+    del.onclick = () => {
+      if (running) stopTaskTimer();
+      tasks = tasks.filter(x => x !== t);
+      saveTasks();
+      paintTasks();
+    };
+
+    row.append(cb,name,time,go,del);
+    box.append(row);
+  });
+}
+
+function startTaskTimer(t) {
+  stopTaskTimer();
+
+  tTimerId = t.id;
+  tEndAt = Date.now()+t.mins*60000;
+  tRang = false;
+
+  const tick2 = () => {
+    tLeft = Math.round((tEndAt-Date.now())/1000);
+
+    if (tLeft <= 0 && !tRang) {
+      tRang = true;
+      beep();
+    }
+
+    paintTasks();
+  };
+
+  tTick = setInterval(tick2,1000);
+  tick2();
+}
+
+function stopTaskTimer() {
+  clearInterval(tTick);
+  tTick = null;
+  tTimerId = null;
+  tEndAt = null;
+  paintTasks();
+}
+
+$('tadd').onclick = () => {
+  const n = $('tname').value.trim();
+  const m = parseInt($('tmins').value,10);
+
+  if (!n) {
+    $('tname').focus();
+    return;
+  }
+
+  tasks.push({
+    id:Date.now()+'-'+Math.random().toString(36).slice(2,6),
+    name:n,
+    mins:m > 0 ? Math.min(m,1440) : 15,
+    done:false
+  });
+
+  $('tname').value = '';
+  $('tmins').value = '';
+
+  saveTasks();
+  paintTasks();
+  $('tname').focus();
+};
+
+$('tname').onkeydown = e => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    $('tadd').click();
+  }
+};
+
+/* WEEKLY HABIT TRACKER */
+
+const HABIT_KEY = 'study-desk-habits-v1';
+let habits = [];
+
+try {
+  habits = JSON.parse(localStorage.getItem(HABIT_KEY) || '[]');
+  if (!Array.isArray(habits)) habits = [];
+} catch(e) {
+  habits = [];
+}
+
+const habitSave = () => {
+  try {
+    localStorage.setItem(HABIT_KEY,JSON.stringify(habits));
+  } catch(e) {}
+};
+
+const habitDate = d => {
+  const x = new Date(d);
+  return x.getFullYear()+'-'+
+    String(x.getMonth()+1).padStart(2,'0')+'-'+
+    String(x.getDate()).padStart(2,'0');
+};
+
+const habitMonday = () => {
+  const d = new Date();
+  d.setHours(0,0,0,0);
+  d.setDate(d.getDate()-(d.getDay()+6)%7);
+  return d;
+};
+
+function renderHabits() {
+  const monday = habitMonday();
+
+  const days = Array.from({length:7},(_,i) => {
+    const d = new Date(monday);
+    d.setDate(d.getDate()+i);
+    return d;
+  });
+
+  $('habit-week').textContent =
+    days[0].toLocaleDateString(undefined,{month:'short',day:'numeric'})+
+    ' – '+
+    days[6].toLocaleDateString(undefined,{month:'short',day:'numeric'});
+
+  const rows = $('habit-rows');
+  rows.textContent = '';
+
+  if (!habits.length) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+
+    td.colSpan = 8;
+    td.className = 'habit-empty';
+    td.textContent = 'Add your first habit above to start your week.';
+
+    tr.append(td);
+    rows.append(tr);
+  }
+
+  habits.forEach((h,idx) => {
+    const tr = document.createElement('tr');
+    const name = document.createElement('td');
+
+    const label = document.createElement('span');
+    label.className = 'habit-name';
+    label.textContent = h.name;
+
+    const del = document.createElement('button');
+    del.className = 'habit-delete';
+    del.type = 'button';
+    del.textContent = '×';
+    del.setAttribute('aria-label','Remove '+h.name);
+
+    del.onclick = () => {
+      habits.splice(idx,1);
+      habitSave();
+      renderHabits();
+    };
+
+    name.append(label,del);
+    tr.append(name);
+
+    days.forEach(d => {
+      const td = document.createElement('td');
+      const key = habitDate(d);
+      const cb = document.createElement('input');
+
+      cb.type = 'checkbox';
+      cb.className = 'habit-check';
+      cb.checked = !!h.done?.[key];
+      cb.setAttribute('aria-label',h.name+' on '+d.toLocaleDateString());
+
+      cb.onchange = () => {
+        h.done = h.done || {};
+
+        if (cb.checked) h.done[key] = true;
+        else delete h.done[key];
+
+        habitSave();
+        renderHabits();
+      };
+
+      td.append(cb);
+      tr.append(td);
+    });
+
+    rows.append(tr);
+  });
+
+  const total = habits.length*7;
+
+  const doneCount = habits.reduce((n,h) =>
+    n+days.filter(d => h.done?.[habitDate(d)]).length,0
+  );
+
+  const today = habitDate(new Date());
+  const todayDone = habits.filter(h => h.done?.[today]).length;
+
+  $('habit-today').textContent = todayDone+'/'+habits.length;
+
+  const pct = total ? Math.round(doneCount/total*100) : 0;
+
+  $('habit-percent').textContent = pct+'%';
+  $('habit-bar').style.width = pct+'%';
+
+  let streak = 0;
+  const d = new Date();
+  d.setHours(0,0,0,0);
+
+  while (streak < 365 && habits.length) {
+    const key = habitDate(d);
+
+    if (!habits.some(h => h.done?.[key])) break;
+
+    streak++;
+    d.setDate(d.getDate()-1);
+  }
+
+  $('habit-streak').textContent = streak;
+}
+
+$('habit-form').onsubmit = e => {
+  e.preventDefault();
+
+  const input = $('habit-input');
+  const name = input.value.trim();
+
+  if (!name) return;
+
+  if (habits.some(h => h.name.toLowerCase() === name.toLowerCase())) {
+    input.setCustomValidity('That habit already exists.');
+    input.reportValidity();
+    input.setCustomValidity('');
+    return;
+  }
+
+  habits.push({name,done:{}});
+  habitSave();
+
+  input.value = '';
+  renderHabits();
+  input.focus();
+};
+
+/* INITIALISE APP */
+
+paintPick();
+applyProfile();
+render();
+paintTasks();
+renderHabits();
+
+if (prof.cur) enter();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load',() => {
+    navigator.serviceWorker.register('./sw.js').catch(err => {
+      console.warn('Service worker registration failed:',err);
+    });
+  });
+}
 </script>
+
 </body>
 </html>
