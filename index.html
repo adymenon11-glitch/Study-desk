@@ -1,4 +1,5 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -6,7 +7,6 @@
 <meta name="theme-color" content="#080817">
 <title>Study Desk</title>
 <link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
@@ -22,253 +22,173 @@
   --muted:#aaa2d4;
   --border:#38266f;
 }
-* {box-sizing:border-box}
-body {
+*{box-sizing:border-box}
+body{
   margin:0;
   background:radial-gradient(ellipse at top,#24164c,var(--bg) 55%);
   color:var(--text);
   font-family:'Bricolage Grotesque',sans-serif;
 }
-button,input,textarea,select {font:inherit}
-button {
-  cursor:pointer;
-  color:white;
+button,input,textarea,select{font:inherit}
+button{
+  cursor:pointer;color:white;
   border:1px solid var(--border);
-  border-radius:12px;
-  padding:10px 15px;
+  border-radius:12px;padding:10px 15px;
   background:var(--panel2);
 }
-button:disabled {opacity:.5;cursor:not-allowed}
-button.primary {
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{
   background:linear-gradient(120deg,#a12dff,#315bff);
-  border:0;
-  font-weight:700;
+  border:0;font-weight:700;
 }
-input,textarea,select {
-  background:#0b0b20;
-  color:white;
+input,textarea,select{
+  background:#0b0b20;color:white;
   border:1px solid var(--border);
-  border-radius:10px;
-  padding:11px;
+  border-radius:10px;padding:11px;
+  max-width:100%;
 }
 [hidden]{display:none!important}
-
-#start {
-  max-width:550px;
-  margin:10vh auto;
-  padding:30px;
-  background:var(--panel);
-  border:1px solid var(--border);
+#start{
+  max-width:550px;margin:10vh auto;padding:30px;
+  background:var(--panel);border:1px solid var(--border);
   border-radius:22px;
 }
-#start h1 {font-size:36px}
-.pick {display:flex;gap:8px;flex-wrap:wrap}
-.pick button.selected {background:#752bd0}
-
-#app {
-  display:grid;
-  grid-template-columns:235px 1fr;
-  min-height:100vh;
+#start h1{font-size:36px}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.pick button.selected{background:#752bd0}
+#app{display:grid;grid-template-columns:235px 1fr;min-height:100vh}
+.sidebar{
+  position:sticky;top:0;height:100vh;padding:24px 15px;
+  background:#0d0c22;border-right:1px solid var(--border);
 }
-.sidebar {
-  position:sticky;
-  top:0;
-  height:100vh;
-  padding:24px 15px;
-  background:#0d0c22;
-  border-right:1px solid var(--border);
+.brand{text-align:center;font-size:25px;font-weight:800;margin-bottom:30px}
+.brand svg{width:85px;display:block;margin:auto}
+.nav{display:flex;flex-direction:column;gap:8px}
+.nav button{
+  text-align:left;background:transparent;border-color:transparent;
+  color:#c5bce8;padding:13px;
 }
-.brand {
-  text-align:center;
-  font-size:25px;
-  font-weight:800;
-  margin-bottom:30px;
+.nav button.active,.nav button:hover{
+  background:linear-gradient(100deg,#7824df,#174bd0);color:white;
 }
-.brand svg {width:85px;display:block;margin:auto}
-.nav {display:flex;flex-direction:column;gap:8px}
-.nav button {
-  text-align:left;
-  background:transparent;
-  border-color:transparent;
-  color:#c5bce8;
-  padding:13px;
-}
-.nav button.active,.nav button:hover {
-  background:linear-gradient(100deg,#7824df,#174bd0);
-  color:white;
-}
-.workspace {padding:30px;min-width:0}
-.page {display:none}
-.page.active {display:block}
-h1 {font-size:clamp(28px,4vw,43px);margin:0}
-h2 {margin-top:0}
-.subtitle {color:#a994ff;margin-top:7px}
-.card {
+.workspace{padding:30px;min-width:0}
+.page{display:none}
+.page.active{display:block}
+h1{font-size:clamp(28px,4vw,43px);margin:0}
+h2{margin-top:0}
+.subtitle{color:#a994ff;margin-top:7px}
+.card{
   background:linear-gradient(135deg,#191238,#10102d 70%,#111d50);
-  border:1px solid #5130a0;
-  border-radius:20px;
-  padding:22px;
-  margin-bottom:20px;
+  border:1px solid #5130a0;border-radius:20px;
+  padding:22px;margin-bottom:20px;
 }
-.stats {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:13px;
-  margin:22px 0;
-}
-.stat {
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:22px 0}
+.stat{
   background:linear-gradient(120deg,#171038,#101c50);
-  border:1px solid #49318d;
-  border-radius:17px;
-  padding:15px;
+  border:1px solid #49318d;border-radius:17px;padding:15px;
 }
-.stat strong {font-size:25px;display:block}
-.muted {color:var(--muted)}
-.grid2 {display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.timer {
-  text-align:center;
-  background:linear-gradient(130deg,#211044,#101044);
+.stat strong{font-size:25px;display:block}
+.muted{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.timer{text-align:center;background:linear-gradient(130deg,#211044,#101044)}
+.time{font-size:75px;font-weight:800;margin:15px}
+.chat-messages{
+  height:300px;overflow:auto;display:flex;flex-direction:column;
+  gap:9px;margin:12px 0;
 }
-.time {
-  font-size:75px;
-  font-weight:800;
-  margin:15px;
+.bubble{
+  padding:11px;border-radius:12px;max-width:90%;
+  white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;
 }
-.row {display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.chat-messages {
-  height:230px;
-  overflow:auto;
-  display:flex;
-  flex-direction:column;
-  gap:9px;
-  margin:12px 0;
+.me{align-self:flex-end;background:#5832b5}
+.bot{align-self:flex-start;background:#24204a}
+.composer{display:flex;gap:8px}
+.composer textarea{flex:1;min-width:0}
+.upload{
+  border:1px dashed #8054d7;border-radius:15px;
+  padding:20px;text-align:center;
 }
-.bubble {
-  padding:11px;
-  border-radius:12px;
-  max-width:90%;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
+.upload input{width:100%;margin-top:12px}
+.form-row{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}
+.form-row label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:130px}
+.form-row input,.form-row select{width:100%}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.types label{
+  padding:10px;background:#171536;
+  border:1px solid var(--border);border-radius:10px;
 }
-.me {align-self:flex-end;background:#5832b5}
-.bot {align-self:flex-start;background:#24204a}
-.composer {display:flex;gap:8px}
-.composer textarea {flex:1;min-width:0}
-.upload {
-  border:1px dashed #8054d7;
-  border-radius:15px;
-  padding:20px;
-  text-align:center;
+.status{color:#b9a8ff;margin:12px 0;min-height:20px}
+.question{
+  background:#11112b;border:1px solid #49368e;
+  border-radius:13px;padding:15px;margin:12px 0;
 }
-.upload input {width:100%;margin-top:12px}
-.form-row {
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin:15px 0;
-}
-.form-row label {
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-  flex:1;
-  min-width:130px;
-}
-.form-row input,.form-row select {width:100%}
-.types {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-}
-.types label {
-  padding:10px;
-  background:#171536;
-  border:1px solid var(--border);
-  border-radius:10px;
-}
-.status {color:#b9a8ff;margin:12px 0;min-height:20px}
-.question {
-  background:#11112b;
-  border:1px solid #49368e;
-  border-radius:13px;
-  padding:15px;
-  margin:12px 0;
-}
-.question label {display:block;padding:5px}
-.answer {
-  background:#211744;
-  padding:10px;
-  margin-top:10px;
+.question label{display:block;padding:5px}
+.answer{
+  background:#211744;padding:10px;margin-top:10px;
   border-left:3px solid var(--purple);
 }
-.lesson-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:18px;
-}
-.lesson-text {line-height:1.8;white-space:pre-wrap}
-.board {
-  background:#f8f8ff;
+.lesson-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.lesson-text{line-height:1.8;white-space:pre-wrap}
+.board{background:#f8f8ff;border-radius:13px;padding:10px}
+.board svg{width:100%;min-height:300px}
+.tasks{display:flex;flex-direction:column;gap:12px}
+.task{
+  padding:15px;background:#171536;border:1px solid #392b70;
   border-radius:13px;
-  padding:10px;
 }
-.board svg {width:100%;min-height:300px}
-.tasks {display:flex;flex-direction:column;gap:9px}
-.task {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:12px;
-  background:#171536;
-  border-radius:11px;
+.task-top{display:flex;align-items:center;gap:10px}
+.task-top span{flex:1}
+.task.done .task-name{text-decoration:line-through;color:var(--muted)}
+.task-timer{margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.task-clock{font-size:20px;font-weight:800;color:#c6a5ff;min-width:65px}
+.habit-grid{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{padding:10px;text-align:center;border-bottom:1px solid var(--border)}
+th:first-child,td:first-child{text-align:left}
+.lesson-list{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.lesson-list button.selected{background:#752bd0}
+.visual-map{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;margin-top:15px;
 }
-.task span {flex:1}
-.task.done span {text-decoration:line-through;color:var(--muted)}
-table {width:100%;border-collapse:collapse;min-width:500px}
-th,td {padding:10px;text-align:center;border-bottom:1px solid var(--border)}
-th:first-child,td:first-child {text-align:left}
-.table-wrap {overflow:auto}
-footer {text-align:center;color:#77709e;padding:30px}
-@media(max-width:850px) {
-  #app {display:block;padding-bottom:75px}
-  .sidebar {
-    position:fixed;
-    top:auto;
-    bottom:0;
-    height:68px;
-    width:100%;
-    padding:5px;
-    z-index:5;
-    border-right:0;
+.visual-node{
+  background:#eeeaff;color:#211744;padding:15px;
+  border-radius:13px;text-align:center;font-weight:700;
+  border:2px solid #a68bff;
+}
+.visual-node.main{
+  grid-column:1/-1;background:#7042d8;color:white;
+  border-color:#a98bff;font-size:18px;
+}
+footer{text-align:center;color:#77709e;padding:30px}
+@media(max-width:850px){
+  #app{display:block;padding-bottom:75px}
+  .sidebar{
+    position:fixed;top:auto;bottom:0;height:68px;width:100%;
+    padding:5px;z-index:5;border-right:0;
     border-top:1px solid var(--border);
   }
-  .brand {display:none}
-  .nav {
-    display:grid;
-    grid-template-columns:repeat(7,1fr);
-    gap:2px;
-  }
-  .nav button {
-    text-align:center;
-    padding:8px 2px;
-    font-size:10px;
-  }
-  .workspace {padding:20px 13px}
-  .stats {grid-template-columns:repeat(2,1fr)}
-  .grid2,.lesson-grid {grid-template-columns:1fr}
+  .brand{display:none}
+  .nav{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+  .nav button{text-align:center;padding:8px 2px;font-size:11px}
+  .workspace{padding:20px 13px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid2,.lesson-grid{grid-template-columns:1fr}
 }
-@media(max-width:500px) {
-  .types {grid-template-columns:1fr 1fr}
-  .time {font-size:60px}
+@media(max-width:500px){
+  .types{grid-template-columns:1fr 1fr}
+  .time{font-size:60px}
+  .visual-map{grid-template-columns:1fr}
 }
-@media print {
-  .sidebar,.no-print,#start {display:none!important}
-  body {background:white;color:black}
-  #app {display:block}
-  .workspace {padding:0}
-  .card,.question {background:white;color:black;box-shadow:none}
-  .answer {background:#eee;color:black}
-  .page:not(#worksheets) {display:none!important}
+@media print{
+  .sidebar,.no-print,#start{display:none!important}
+  body{background:white;color:black}
+  #app{display:block}
+  .workspace{padding:0}
+  .card,.question{background:white;color:black;box-shadow:none}
+  .answer{background:#eee;color:black}
+  .page:not(#worksheets){display:none!important}
 }
 </style>
 </head>
@@ -301,19 +221,16 @@ footer {text-align:center;color:#77709e;padding:30px}
     Study Desk
   </div>
   <nav class="nav">
-    <button class="active" data-page="home">⌂ Home</button>
-    <button data-page="chat">✧ Study Friend</button>
+    <button class="active" data-page="space">▦ Study Space</button>
     <button data-page="worksheets">▤ Worksheets</button>
-    <button data-page="tutor">▣ AI Tutor</button>
-    <button data-page="planner">▦ Planner</button>
-    <button data-page="habits">♡ Habits</button>
+    <button data-page="tutor">✧ AI Tutor</button>
     <button data-page="settings">⚙ Settings</button>
   </nav>
 </aside>
 
 <main class="workspace">
 
-<section class="page active" id="home">
+<section class="page active" id="space">
   <h1 id="greeting">Good evening!</h1>
   <p class="subtitle" id="date"></p>
 
@@ -324,9 +241,16 @@ footer {text-align:center;color:#77709e;padding:30px}
     <div class="stat"><strong id="studytime">0m</strong>Study time</div>
   </div>
 
-  <div class="grid2">
+  <div class="row no-print" style="margin-bottom:18px">
+    <button class="primary space-tab" data-tab="focus">◷ Focus Timer</button>
+    <button class="space-tab" data-tab="friend">✧ Study Friend</button>
+    <button class="space-tab" data-tab="planner">▦ Planner</button>
+    <button class="space-tab" data-tab="habits">♡ Habits</button>
+  </div>
+
+  <section class="space-panel" id="focus-panel">
     <div class="card timer">
-      <h2>◷ Focus Timer</h2>
+      <h2>Focus Timer</h2>
       <div class="time" id="time">25:00</div>
       <div class="row" style="justify-content:center">
         <button class="primary" id="timer-toggle">▶ Start</button>
@@ -339,50 +263,63 @@ footer {text-align:center;color:#77709e;padding:30px}
       </div>
       <p id="timer-status" class="muted">Ready when you are.</p>
     </div>
+  </section>
 
+  <section class="space-panel" id="friend-panel" hidden>
     <div class="card">
-      <h2>Today's Tasks</h2>
-      <div id="home-tasks" class="muted">Your tasks will appear here.</div>
-      <button data-go="planner" style="margin-top:15px">Open planner →</button>
+      <h2>Study Friend</h2>
+      <p class="muted">Ask questions, revise concepts and get help with your studies.</p>
+      <div class="chat-messages" id="messages">
+        <div class="bubble bot">Hey! What are we studying today?</div>
+      </div>
+      <div class="composer">
+        <textarea id="chat-input" rows="2" placeholder="Ask me anything..."></textarea>
+        <button class="primary" id="chat-send">Send</button>
+      </div>
+      <p class="status" id="chat-status"></p>
     </div>
-  </div>
+  </section>
 
-  <div class="card">
-    <h2>Study Desk shortcuts</h2>
-    <div class="row">
-      <button data-go="chat">Ask Study Friend</button>
-      <button data-go="worksheets">Create worksheet</button>
-      <button data-go="tutor">Start AI lesson</button>
+  <section class="space-panel" id="planner-panel" hidden>
+    <div class="card">
+      <h2>Planner</h2>
+      <p class="muted">Add a task, set its duration and start its own countdown.</p>
+      <div class="form-row">
+        <label>Task<input id="task-name" placeholder="What do you need to do?"></label>
+        <label>Minutes<input id="task-minutes" type="number" min="1" value="30"></label>
+      </div>
+      <button class="primary" id="add-task">Add task</button>
+      <p class="status" id="task-status"></p>
+      <div class="tasks" id="task-list"></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="page" id="chat">
-  <h1>Study Friend</h1>
-  <p class="subtitle">Your personal AI study companion.</p>
-  <div class="card">
-    <div class="chat-messages" id="messages">
-      <div class="bubble bot">Hey! What are we studying today?</div>
+  <section class="space-panel" id="habits-panel" hidden>
+    <div class="card">
+      <h2>Habits</h2>
+      <p class="muted">Build consistency, one day at a time.</p>
+      <div class="form-row">
+        <label>New habit<input id="habit-name" placeholder="e.g. Revise for 20 minutes"></label>
+      </div>
+      <button class="primary" id="add-habit">Add habit</button>
+      <div class="habit-grid" style="margin-top:20px">
+        <table>
+          <thead id="habit-head"></thead>
+          <tbody id="habit-body"></tbody>
+        </table>
+      </div>
+      <p class="status" id="habit-status"></p>
     </div>
-    <div class="composer">
-      <textarea id="chat-input" rows="2" placeholder="Ask me anything..."></textarea>
-      <button class="primary" id="chat-send">Send</button>
-    </div>
-    <div class="row" style="margin-top:12px">
-      <button id="chat-mic">🎙 Voice input</button>
-      <label><input type="checkbox" id="chat-read"> Read replies aloud</label>
-    </div>
-    <p class="status" id="chat-status"></p>
-  </div>
+  </section>
 </section>
 
 <section class="page" id="worksheets">
-  <h1>Worksheets</h1>
-  <p class="subtitle">Turn your textbook chapters into practice papers.</p>
+  <h1>Worksheet Generator</h1>
+  <p class="subtitle">Create practice papers from your actual textbook content.</p>
   <div class="card">
     <div class="upload">
-      <h3>📄 Upload a textbook PDF</h3>
-      <p class="muted">Select the chapter PDF you want to practise.</p>
+      <h3>Upload a textbook PDF</h3>
+      <p class="muted">Choose the chapter you want to practise.</p>
       <input type="file" id="worksheet-pdf" accept="application/pdf">
       <p id="worksheet-file-status" class="status">No PDF selected.</p>
     </div>
@@ -420,92 +357,75 @@ footer {text-align:center;color:#77709e;padding:30px}
 
 <section class="page" id="tutor">
   <h1>AI Tutor</h1>
-  <p class="subtitle">Your own classroom-style AI teacher.</p>
+  <p class="subtitle">Search any topic and learn through explanations and visuals.</p>
+
   <div class="card">
-    <div class="upload">
-      <h3>🎓 Upload your chapter</h3>
-      <p class="muted">Your tutor will explain the chapter step by step.</p>
+    <h2>What do you want to learn?</h2>
+    <div class="composer">
+      <input id="tutor-search" style="flex:1;min-width:0" placeholder="Search a topic, e.g. Photosynthesis">
+      <button class="primary" id="tutor-search-button">Explore ✦</button>
+    </div>
+    <p class="muted">You can search any topic, or upload a textbook chapter below.</p>
+    <div class="upload" style="margin-top:18px">
+      <h3>Or upload your chapter PDF</h3>
       <input type="file" id="tutor-pdf" accept="application/pdf">
       <p id="tutor-file-status" class="status">No PDF selected.</p>
+      <div class="form-row">
+        <label>First page<input id="tutor-start" type="number" min="1" value="1"></label>
+        <label>Last page<input id="tutor-end" type="number" min="1" placeholder="Last page"></label>
+        <label>Teaching style
+          <select id="tutor-style">
+            <option>Friendly classroom teacher</option>
+            <option>Slow and detailed</option>
+            <option>Exam-focused revision</option>
+          </select>
+        </label>
+      </div>
+      <button class="primary" id="start-lesson">Teach me this chapter</button>
     </div>
-    <div class="form-row">
-      <label>First page<input id="tutor-start" type="number" min="1" value="1"></label>
-      <label>Last page<input id="tutor-end" type="number" min="1" placeholder="Last page"></label>
-      <label>Teaching style
-        <select id="tutor-style">
-          <option>Friendly classroom teacher</option>
-          <option>Slow and detailed</option>
-          <option>Exam-focused revision</option>
-        </select>
-      </label>
+    <p class="status" id="tutor-status"></p>
+  </div>
+
+  <div class="card" id="tutor-results" hidden>
+    <h2 id="tutor-heading">Your lesson</h2>
+    <div id="tutor-answer" class="lesson-text"></div>
+    <h3 style="margin-top:25px">Visual learning map</h3>
+    <p class="muted">Explore the key ideas from this explanation.</p>
+    <div class="visual-map" id="tutor-visual"></div>
+    <div class="row no-print" style="margin-top:18px">
+      <button id="tutor-followup">Ask a follow-up question</button>
+      <button id="tutor-clear">Clear lesson</button>
     </div>
-    <button class="primary" id="start-lesson">Start my lesson ✦</button>
-    <p id="tutor-status" class="status"></p>
-    <div id="lesson-area" hidden>
-      <div class="lesson-grid">
-        <div class="card">
-          <p id="lesson-counter" class="muted"></p>
-          <h2 id="lesson-heading"></h2>
-          <div id="lesson-explanation" class="lesson-text"></div>
-          <div class="answer" id="lesson-check"></div>
-          <div class="row" style="margin-top:15px">
-            <button id="lesson-prev">← Previous</button>
-            <button class="primary" id="lesson-next">Next →</button>
-          </div>
-        </div>
-        <div class="card">
-          <h2>Interactive Whiteboard</h2>
-          <div class="board">
-            <svg id="whiteboard" viewBox="0 0 600 420"></svg>
-          </div>
-          <div class="row no-print" style="margin-top:12px">
-            <button class="primary" id="speak-lesson">▶ Explain aloud</button>
-            <button id="pause-lesson">Pause</button>
-            <button id="stop-lesson">Stop</button>
-          </div>
-          <div class="form-row">
-            <label>Voice
-              <select id="voice-choice"><option value="">Default voice</option></select>
-            </label>
-            <label>Speed
-              <input id="voice-rate" type="range" min=".75" max="1.2" step=".05" value="1">
-            </label>
-          </div>
-        </div>
+    <div id="followup-area" hidden style="margin-top:15px">
+      <div class="composer">
+        <input id="followup-input" style="flex:1;min-width:0" placeholder="What would you like explained further?">
+        <button class="primary" id="followup-send">Ask</button>
       </div>
     </div>
   </div>
-</section>
 
-<section class="page" id="planner">
-  <h1>Planner</h1>
-  <p class="subtitle">Organise your work and keep track of your progress.</p>
-  <div class="card">
-    <div class="form-row">
-      <label>Task<input id="task-name" placeholder="What do you need to do?"></label>
-      <label>Minutes<input id="task-minutes" type="number" min="1" value="30"></label>
+  <div class="card" id="chapter-lessons" hidden>
+    <h2>Chapter lessons</h2>
+    <p class="muted">Move through your chapter one lesson at a time.</p>
+    <div class="lesson-list" id="lesson-buttons"></div>
+    <div class="lesson-grid">
+      <div>
+        <p class="muted" id="lesson-counter"></p>
+        <h2 id="lesson-heading"></h2>
+        <div id="lesson-explanation" class="lesson-text"></div>
+        <div class="answer" id="lesson-check"></div>
+        <div class="row" style="margin-top:15px">
+          <button id="lesson-prev">← Previous</button>
+          <button class="primary" id="lesson-next">Next →</button>
+        </div>
+      </div>
+      <div>
+        <h3>Interactive visual board</h3>
+        <div class="board">
+          <svg id="whiteboard" viewBox="0 0 600 420"></svg>
+        </div>
+      </div>
     </div>
-    <button class="primary" id="add-task">Add task</button>
-    <p class="status" id="task-status"></p>
-    <div class="tasks" id="task-list"></div>
-  </div>
-</section>
-
-<section class="page" id="habits">
-  <h1>Habits</h1>
-  <p class="subtitle">Build consistency, one day at a time.</p>
-  <div class="card">
-    <div class="form-row">
-      <label>New habit<input id="habit-name" placeholder="e.g. Revise for 20 minutes"></label>
-    </div>
-    <button class="primary" id="add-habit">Add habit</button>
-    <div class="table-wrap" style="margin-top:20px">
-      <table>
-        <thead id="habit-head"></thead>
-        <tbody id="habit-body"></tbody>
-      </table>
-    </div>
-    <p class="status" id="habit-status"></p>
   </div>
 </section>
 
@@ -518,7 +438,7 @@ footer {text-align:center;color:#77709e;padding:30px}
     <button id="change-curriculum">Change curriculum</button>
     <p class="muted" style="margin-top:20px">
       Your planner and habits are stored locally in your browser.
-      PDF text is extracted in your browser and sent to your Cloudflare Worker for Gemini processing.
+      PDFs are extracted in your browser and sent to your Cloudflare Worker for Gemini processing.
     </p>
   </div>
 </section>
@@ -534,10 +454,10 @@ const API='https://study-friend-api.adymenon11.workers.dev';
 const $=id=>document.getElementById(id);
 const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
 const load=(key,fallback)=>{
-  try {
+  try{
     const value=localStorage.getItem(key);
     return value===null?fallback:JSON.parse(value);
-  } catch {return fallback}
+  }catch{return fallback}
 };
 
 let curriculum=load('study-desk-profile',null)?.cur||null;
@@ -555,9 +475,11 @@ function enter(){
   $('start').hidden=true;
   $('app').hidden=false;
   $('curriculum-display').textContent='Current curriculum: '+curriculum;
-  showPage('home');
+  showPage('space');
+  showSpaceTab('focus');
   updateHome();
 }
+
 $('start-button').onclick=()=>{
   if(!selected){$('start-status').textContent='Choose your curriculum first.';return}
   curriculum=selected;
@@ -571,19 +493,25 @@ function showPage(id){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>showPage(b.dataset.go));
 
 $('change-curriculum').onclick=()=>{
   $('app').hidden=true;
   $('start').hidden=false;
 };
 
-/* HOME */
+function showSpaceTab(tab){
+  document.querySelectorAll('.space-panel').forEach(p=>p.hidden=true);
+  $(tab+'-panel').hidden=false;
+  document.querySelectorAll('.space-tab').forEach(b=>b.classList.toggle('primary',b.dataset.tab===tab));
+}
+document.querySelectorAll('.space-tab').forEach(b=>b.onclick=()=>showSpaceTab(b.dataset.tab));
+
+/* DATE */
 const now=new Date();
 $('greeting').textContent=now.getHours()<12?'Good morning!':now.getHours()<17?'Good afternoon!':'Good evening!';
 $('date').textContent=now.toDateString();
 
-/* TIMER */
+/* FOCUS TIMER */
 const modeLengths={focus:25,short:5,long:15};
 let mode='focus',seconds=1500,timerEnd=null,timerInterval=null;
 let sessions=load('study-desk-sessions',0);
@@ -595,26 +523,19 @@ function displayTimer(){
 }
 function setMode(value){
   clearInterval(timerInterval);
-  timerInterval=null;
-  timerEnd=null;
-  mode=value;
-  seconds=modeLengths[value]*60;
+  timerInterval=null;timerEnd=null;
+  mode=value;seconds=modeLengths[value]*60;
   displayTimer();
 }
 function tick(){
   seconds=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));
-  if(mode==='focus'){
-    studySeconds++;
-    save('study-desk-study-seconds',studySeconds);
-  }
   displayTimer();
   if(seconds===0){
-    clearInterval(timerInterval);
-    timerInterval=null;
-    timerEnd=null;
+    clearInterval(timerInterval);timerInterval=null;timerEnd=null;
     if(mode==='focus'){
-      sessions++;
-      save('study-desk-sessions',sessions);
+      sessions++;save('study-desk-sessions',sessions);
+      studySeconds+=modeLengths.focus*60;
+      save('study-desk-study-seconds',studySeconds);
       setMode(sessions%4===0?'long':'short');
     }else setMode('focus');
     $('timer-status').textContent='Session finished. Great work!';
@@ -623,13 +544,11 @@ function tick(){
 }
 $('timer-toggle').onclick=()=>{
   if(timerEnd){
-    clearInterval(timerInterval);
-    timerInterval=null;
-    timerEnd=null;
+    clearInterval(timerInterval);timerInterval=null;timerEnd=null;
     $('timer-status').textContent='Paused.';
   }else{
     timerEnd=Date.now()+seconds*1000;
-    timerInterval=setInterval(tick,1000);
+    timerInterval=setInterval(tick,250);
     $('timer-status').textContent='Stay focused!';
   }
   displayTimer();
@@ -640,6 +559,14 @@ displayTimer();
 
 /* STUDY FRIEND */
 let turns=[];
+function addMessage(type,text){
+  const div=document.createElement('div');
+  div.className='bubble '+type;
+  div.textContent=text;
+  $('messages').append(div);
+  $('messages').scrollTop=$('messages').scrollHeight;
+  return div;
+}
 async function sendChat(){
   const input=$('chat-input');
   const message=input.value.trim();
@@ -651,12 +578,10 @@ async function sendChat(){
   $('chat-send').disabled=true;
   try{
     const response=await fetch(API+'/api/chat',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
+      method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
-        messages:turns.slice(-10),
-        curriculum,
-        note:'Explain at school level.'
+        messages:turns.slice(-10),curriculum,
+        note:'Explain at Grade 9 school level. Use clear steps and examples.'
       })
     });
     const data=await response.json();
@@ -665,67 +590,15 @@ async function sendChat(){
     if(!reply)throw Error('No reply received.');
     bubble.textContent=reply;
     turns.push({role:'assistant',content:reply});
-    if($('chat-read').checked)speak(reply);
-  }catch(error){
-    bubble.textContent='Could not connect: '+error.message;
-  }finally{
-    $('chat-send').disabled=false;
-  }
-}
-function addMessage(type,text){
-  const div=document.createElement('div');
-  div.className='bubble '+type;
-  div.textContent=text;
-  $('messages').append(div);
-  $('messages').scrollTop=$('messages').scrollHeight;
-  return div;
+  }catch(error){bubble.textContent='Could not connect: '+error.message}
+  finally{$('chat-send').disabled=false}
 }
 $('chat-send').onclick=sendChat;
 $('chat-input').onkeydown=e=>{
   if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}
 };
-const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-$('chat-mic').onclick=()=>{
-  if(!Recognition){$('chat-status').textContent='Voice input is not supported in this browser.';return}
-  const rec=new Recognition();
-  rec.lang='en-IN';
-  rec.onresult=e=>$('chat-input').value=e.results[0][0].transcript;
-  rec.onerror=()=>$('chat-status').textContent='Microphone permission may be needed.';
-  rec.start();
-  $('chat-status').textContent='Listening...';
-};
 
-/* SPEECH */
-function speak(text){
-  if(!('speechSynthesis'in window))return;
-  speechSynthesis.cancel();
-  const utterance=new SpeechSynthesisUtterance(text);
-  utterance.lang='en-IN';
-  utterance.rate=Number($('voice-rate').value||1);
-  const voice=$('voice-choice').value;
-  const selectedVoice=speechSynthesis.getVoices().find(v=>v.name===voice);
-  if(selectedVoice)utterance.voice=selectedVoice;
-  speechSynthesis.speak(utterance);
-}
-function populateVoices(){
-  if(!('speechSynthesis'in window))return;
-  const select=$('voice-choice');
-  const previous=select.value;
-  select.innerHTML='<option value="">Default voice</option>';
-  speechSynthesis.getVoices().forEach(v=>{
-    const option=document.createElement('option');
-    option.value=v.name;
-    option.textContent=v.name+' ('+v.lang+')';
-    select.append(option);
-  });
-  select.value=previous;
-}
-if('speechSynthesis'in window){
-  populateVoices();
-  speechSynthesis.onvoiceschanged=populateVoices;
-}
-
-/* PDF EXTRACTION */
+/* PDF READER */
 if(window.pdfjsLib){
   pdfjsLib.GlobalWorkerOptions.workerSrc=
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -745,30 +618,16 @@ async function extractPdf(file,startId,endId,statusId){
     const content=await page.getTextContent();
     parts.push('[Page '+i+'] '+content.items.map(x=>x.str).join(' '));
   }
-  const text=parts.join('\n').slice(0,42000);
+  const text=parts.join('\n');
   if(text.trim().length<100)throw Error('No selectable text found. This may be a scanned PDF.');
+  if(text.length>42000)throw Error('This selection is too long. Choose fewer pages.');
   $(statusId).textContent='PDF ready. '+(end-start+1)+' pages extracted.';
   return text;
 }
 
-let worksheetText='',tutorText='';
-$('worksheet-pdf').onchange=async()=>{
-  worksheetText='';
-  try{
-    worksheetText=await extractPdf($('worksheet-pdf').files[0],'worksheet-start','worksheet-end','worksheet-file-status');
-  }catch(e){$('worksheet-file-status').textContent=e.message}
-};
-$('tutor-pdf').onchange=async()=>{
-  tutorText='';
-  try{
-    tutorText=await extractPdf($('tutor-pdf').files[0],'tutor-start','tutor-end','tutor-file-status');
-  }catch(e){$('tutor-file-status').textContent=e.message}
-};
-
 async function apiPost(path,data){
   const response=await fetch(API+path,{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
+    method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify(data)
   });
   const result=await response.json();
@@ -781,27 +640,40 @@ function parseData(value){
 }
 
 /* WORKSHEETS */
+let worksheetText='';
+$('worksheet-pdf').onchange=async()=>{
+  worksheetText='';
+  try{
+    worksheetText=await extractPdf($('worksheet-pdf').files[0],'worksheet-start','worksheet-end','worksheet-file-status');
+  }catch(e){$('worksheet-file-status').textContent=e.message}
+};
+
 $('generate-worksheet').onclick=async()=>{
   if(!worksheetText){$('worksheet-status').textContent='Upload a PDF first.';return}
   const types=[...document.querySelectorAll('#worksheets input[type=checkbox]:checked')].map(x=>x.value);
   if(!types.length){$('worksheet-status').textContent='Select at least one question type.';return}
   const button=$('generate-worksheet');
   button.disabled=true;
-  $('worksheet-status').textContent='Creating your worksheet...';
+  $('worksheet-status').textContent='Creating questions from your selected textbook pages...';
   $('worksheet-result').textContent='';
   try{
     const data=parseData(await apiPost('/api/worksheet',{
-      text:worksheetText,
-      curriculum,
-      types,
+      text:
+        'IMPORTANT SOURCE RULES: Use ONLY the textbook source text below. '+
+        'Every question and answer must be directly supported by this source. '+
+        'Do not use outside knowledge or invent facts. If the source does not contain enough information, '+
+        'make fewer questions rather than adding unrelated questions. Keep page references where possible. '+
+        'TEXTBOOK SOURCE BEGINS:\n'+worksheetText+'\nTEXTBOOK SOURCE ENDS.',
+      curriculum,types,
       count:Number($('worksheet-count').value),
       difficulty:$('worksheet-difficulty').value
     }));
     renderWorksheet(data);
-    $('worksheet-status').textContent='Your worksheet is ready!';
+    $('worksheet-status').textContent='Worksheet generated from the selected PDF text. Check the answers against your chapter.';
   }catch(e){$('worksheet-status').textContent=e.message}
   finally{button.disabled=false}
 };
+
 function renderWorksheet(data){
   const root=$('worksheet-result');
   root.textContent='';
@@ -816,27 +688,23 @@ function renderWorksheet(data){
       const box=document.createElement('div');
       box.className='question';
       const h=document.createElement('h4');
-      h.textContent=(index+1)+'. '+q.question;
+      h.textContent=(index+1)+'. '+(q.question||'');
       box.append(h);
       if(Array.isArray(q.options)){
         q.options.forEach(option=>{
           const label=document.createElement('label');
           const radio=document.createElement('input');
-          radio.type='radio';
-          radio.name='question-'+Math.random();
-          label.append(radio,document.createTextNode(option));
+          radio.type='radio';radio.name='question-'+Math.random();
+          label.append(radio,document.createTextNode(' '+option));
           box.append(label);
         });
       }else{
         const area=document.createElement('textarea');
-        area.rows=3;
-        area.placeholder='Write your answer...';
-        area.style.width='100%';
-        box.append(area);
+        area.rows=3;area.placeholder='Write your answer...';
+        area.style.width='100%';box.append(area);
       }
       const answer=document.createElement('div');
-      answer.className='answer';
-      answer.hidden=true;
+      answer.className='answer';answer.hidden=true;
       answer.textContent='Answer: '+(q.answer||'')+(q.explanation?' | '+q.explanation:'');
       const reveal=document.createElement('button');
       reveal.textContent='Reveal answer';
@@ -855,31 +723,103 @@ function renderWorksheet(data){
   root.prepend(print);
 }
 $('clear-worksheet').onclick=()=>{
-  worksheetText='';
-  $('worksheet-pdf').value='';
+  worksheetText='';$('worksheet-pdf').value='';
   $('worksheet-result').textContent='';
   $('worksheet-status').textContent='';
   $('worksheet-file-status').textContent='No PDF selected.';
 };
 
 /* AI TUTOR */
+let tutorText='';
 let lessons=[],lessonIndex=0;
+$('tutor-pdf').onchange=async()=>{
+  tutorText='';
+  $('chapter-lessons').hidden=true;
+  try{
+    tutorText=await extractPdf($('tutor-pdf').files[0],'tutor-start','tutor-end','tutor-file-status');
+  }catch(e){$('tutor-file-status').textContent=e.message}
+};
+
+function makeVisual(title,text){
+  const root=$('tutor-visual');
+  root.textContent='';
+  const clean=text.replace(/\s+/g,' ').trim();
+  const sentences=clean.split(/[.!?]\s+/).filter(s=>s.length>30);
+  const words=title.split(/\s+/).filter(Boolean);
+  const labels=[title,...sentences.slice(0,5).map(s=>s.slice(0,90))];
+  labels.forEach((label,index)=>{
+    const node=document.createElement('div');
+    node.className='visual-node'+(index===0?' main':'');
+    node.textContent=label;
+    root.append(node);
+  });
+  if(labels.length===1){
+    words.slice(0,5).forEach(word=>{
+      const node=document.createElement('div');
+      node.className='visual-node';
+      node.textContent=word;
+      root.append(node);
+    });
+  }
+}
+
+async function tutorAsk(question){
+  if(!question.trim())return;
+  $('tutor-status').textContent='Your tutor is preparing an explanation...';
+  $('tutor-search-button').disabled=true;
+  try{
+    const context=tutorText?
+      'The student uploaded this textbook chapter. Use it as the main source. Explain only what is supported by it. If the question is outside the chapter, say so clearly.\n'+tutorText:
+      'Teach the requested topic accurately at Grade 9 '+curriculum+' level. Explain concepts step by step with examples.';
+    const data=await apiPost('/api/chat',{
+      messages:[{role:'user',content:question}],
+      curriculum,
+      note:context
+    });
+    const reply=data.reply||data.text;
+    if(!reply)throw Error('No explanation received.');
+    $('tutor-heading').textContent=question;
+    $('tutor-answer').textContent=reply;
+    $('tutor-results').hidden=false;
+    makeVisual(question,reply);
+    $('tutor-status').textContent='Your explanation is ready.';
+  }catch(e){$('tutor-status').textContent=e.message}
+  finally{$('tutor-search-button').disabled=false}
+}
+$('tutor-search-button').onclick=()=>tutorAsk($('tutor-search').value);
+$('tutor-search').onkeydown=e=>{
+  if(e.key==='Enter'){e.preventDefault();tutorAsk($('tutor-search').value)}
+};
+$('tutor-followup').onclick=()=>{
+  $('followup-area').hidden=!$('followup-area').hidden;
+};
+$('followup-send').onclick=async()=>{
+  const q=$('followup-input').value.trim();
+  if(!q)return;
+  $('followup-input').value='';
+  await tutorAsk(q);
+};
+$('tutor-clear').onclick=()=>{
+  $('tutor-results').hidden=true;
+  $('tutor-search').value='';
+  $('tutor-status').textContent='';
+};
+
 $('start-lesson').onclick=async()=>{
-  if(!tutorText){$('tutor-status').textContent='Upload a PDF first.';return}
+  if(!tutorText){$('tutor-status').textContent='Upload a chapter PDF first.';return}
   const button=$('start-lesson');
   button.disabled=true;
-  $('tutor-status').textContent='Your tutor is preparing your lesson...';
+  $('tutor-status').textContent='Preparing your chapter lessons...';
   try{
     const data=parseData(await apiPost('/api/tutor',{
-      text:tutorText,
-      curriculum,
-      style:$('tutor-style').value
+      text:tutorText,curriculum,style:$('tutor-style').value
     }));
     lessons=data.lessons||[];
-    if(!lessons.length)throw Error('No lessons returned. Try fewer PDF pages.');
+    if(!lessons.length)throw Error('No lessons returned. Try selecting fewer pages.');
     lessonIndex=0;
-    $('lesson-area').hidden=false;
+    $('chapter-lessons').hidden=false;
     renderLesson();
+    $('tutor-status').textContent='Your chapter lesson is ready.';
   }catch(e){$('tutor-status').textContent=e.message}
   finally{button.disabled=false}
 };
@@ -893,21 +833,29 @@ function renderLesson(){
   $('lesson-prev').disabled=lessonIndex===0;
   $('lesson-next').textContent=lessonIndex===lessons.length-1?'Complete ✓':'Next →';
   drawBoard(lesson.board||{});
+  const buttons=$('lesson-buttons');
+  buttons.textContent='';
+  lessons.forEach((item,index)=>{
+    const b=document.createElement('button');
+    b.textContent=(index+1)+'. '+(item.heading||'Lesson '+(index+1));
+    b.classList.toggle('selected',index===lessonIndex);
+    b.onclick=()=>{lessonIndex=index;renderLesson()};
+    buttons.append(b);
+  });
 }
 $('lesson-prev').onclick=()=>{
   if(lessonIndex>0){lessonIndex--;renderLesson()}
 };
 $('lesson-next').onclick=()=>{
   if(lessonIndex<lessons.length-1){lessonIndex++;renderLesson()}
-  else $('tutor-status').textContent='Lesson complete! Revisit any section whenever you like.';
+  else $('tutor-status').textContent='Chapter complete! You can revisit any lesson.';
 };
+
 function drawBoard(board){
   const svg=$('whiteboard');
   svg.textContent='';
   const nodes=(board.nodes||[]).slice(0,7);
-  const positions=[
-    [300,65],[500,150],[465,335],[135,335],[100,150],[300,365],[300,205]
-  ];
+  const positions=[[300,65],[500,150],[465,335],[135,335],[100,150],[300,365],[300,205]];
   const ns='http://www.w3.org/2000/svg';
   const make=(tag,attrs)=>{
     const el=document.createElementNS(ns,tag);
@@ -920,8 +868,7 @@ function drawBoard(board){
     svg.append(make('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#8b80ad','stroke-width':3}));
   });
   nodes.forEach((node,index)=>{
-    const [x,y]=positions[index];
-    const center=index===0;
+    const [x,y]=positions[index],center=index===0;
     svg.append(make('rect',{
       x:x-(center?95:75),y:y-29,width:center?190:150,height:58,rx:13,
       fill:center?'#7042d8':'#e4e5ff',
@@ -936,53 +883,102 @@ function drawBoard(board){
     svg.append(text);
   });
 }
-$('speak-lesson').onclick=()=>{
-  const l=lessons[lessonIndex];
-  speak((l.heading||'')+'. '+(l.explanation||'')+'. '+(l.checkQuestion||''));
-};
-$('pause-lesson').onclick=()=>{
-  if(speechSynthesis.speaking)speechSynthesis.pause();
-  else speechSynthesis.resume();
-};
-$('stop-lesson').onclick=()=>speechSynthesis.cancel();
 
-/* PLANNER */
+/* PLANNER WITH INDEPENDENT TASK TIMERS */
 let tasks=load('study-desk-tasks',[]);
 if(!Array.isArray(tasks))tasks=[];
+let activeTaskId=null;
+let taskInterval=null;
+let taskRemaining={};
+
+function taskId(task,index){return task.id||('old-'+index)}
+function formatTime(total){
+  const s=Math.max(0,total);
+  return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+}
+function stopTaskTimer(){
+  if(taskInterval)clearInterval(taskInterval);
+  taskInterval=null;
+  activeTaskId=null;
+}
 function paintTasks(){
   const root=$('task-list');
   root.textContent='';
   tasks.forEach((task,index)=>{
+    const id=taskId(task,index);
+    if(taskRemaining[id]===undefined)taskRemaining[id]=(task.minutes||30)*60;
     const row=document.createElement('div');
     row.className='task'+(task.done?' done':'');
+    const top=document.createElement('div');
+    top.className='task-top';
     const checkbox=document.createElement('input');
-    checkbox.type='checkbox';
-    checkbox.checked=!!task.done;
+    checkbox.type='checkbox';checkbox.checked=!!task.done;
     checkbox.onchange=()=>{
       task.done=checkbox.checked;
-      save('study-desk-tasks',tasks);
-      paintTasks();
+      if(task.done&&activeTaskId===id)stopTaskTimer();
+      save('study-desk-tasks',tasks);paintTasks();
     };
     const name=document.createElement('span');
-    name.textContent=task.name;
-    const time=document.createElement('small');
-    time.textContent=(task.minutes||30)+' min';
+    name.className='task-name';name.textContent=task.name;
+    const duration=document.createElement('small');
+    duration.textContent=(task.minutes||30)+' min';
     const remove=document.createElement('button');
     remove.textContent='×';
     remove.onclick=()=>{
-      tasks.splice(index,1);
-      save('study-desk-tasks',tasks);
+      if(activeTaskId===id)stopTaskTimer();
+      delete taskRemaining[id];
+      tasks.splice(index,1);save('study-desk-tasks',tasks);paintTasks();
+    };
+    top.append(checkbox,name,duration,remove);
+    const controls=document.createElement('div');
+    controls.className='task-timer';
+    const clock=document.createElement('strong');
+    clock.className='task-clock';clock.textContent=formatTime(taskRemaining[id]);
+    const start=document.createElement('button');
+    start.textContent=activeTaskId===id?'Running':'▶ Start';
+    start.disabled=!!task.done||activeTaskId===id;
+    start.onclick=()=>startTaskTimer(id,index);
+    const pause=document.createElement('button');
+    pause.textContent='Ⅱ Pause';
+    pause.disabled=activeTaskId!==id;
+    pause.onclick=()=>{
+      clearInterval(taskInterval);taskInterval=null;activeTaskId=null;paintTasks();
+    };
+    const reset=document.createElement('button');
+    reset.textContent='↺ Stop / Reset';
+    reset.onclick=()=>{
+      if(activeTaskId===id)stopTaskTimer();
+      taskRemaining[id]=(task.minutes||30)*60;
       paintTasks();
     };
-    row.append(checkbox,name,time,remove);
+    controls.append(clock,start,pause,reset);
+    row.append(top,controls);
     root.append(row);
   });
   updateHome();
 }
+function startTaskTimer(id,index){
+  if(activeTaskId)stopTaskTimer();
+  activeTaskId=id;
+  taskInterval=setInterval(()=>{
+    taskRemaining[id]=Math.max(0,taskRemaining[id]-1);
+    if(taskRemaining[id]===0){
+      stopTaskTimer();
+      paintTasks();
+      alert('Your task timer has finished!');
+      return;
+    }
+    const row=[...$('task-list').children][index];
+    const clock=row?.querySelector('.task-clock');
+    if(clock)clock.textContent=formatTime(taskRemaining[id]);
+  },1000);
+  paintTasks();
+}
 $('add-task').onclick=()=>{
   const name=$('task-name').value.trim();
-  if(!name)return;
+  if(!name){$('task-status').textContent='Enter a task name first.';return}
   tasks.push({
+    id:'task-'+Date.now()+'-'+Math.random().toString(16).slice(2),
     name,
     minutes:Math.max(1,Number($('task-minutes').value)||30),
     done:false
@@ -990,6 +986,7 @@ $('add-task').onclick=()=>{
   $('task-name').value='';
   save('study-desk-tasks',tasks);
   paintTasks();
+  $('task-status').textContent='Task added!';
 };
 
 /* HABITS */
@@ -1001,14 +998,10 @@ function paintHabits(){
   const monday=new Date();
   monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
   const days=Array.from({length:7},(_,i)=>{
-    const d=new Date(monday);
-    d.setDate(d.getDate()+i);
-    return d;
+    const d=new Date(monday);d.setDate(d.getDate()+i);return d;
   });
   const head=document.createElement('tr');
-  const first=document.createElement('th');
-  first.textContent='Habit';
-  head.append(first);
+  const first=document.createElement('th');first.textContent='Habit';head.append(first);
   days.forEach(day=>{
     const th=document.createElement('th');
     th.textContent=day.toLocaleDateString(undefined,{weekday:'short'});
@@ -1018,31 +1011,23 @@ function paintHabits(){
   $('habit-body').textContent='';
   habits.forEach((habit,index)=>{
     const row=document.createElement('tr');
-    const name=document.createElement('td');
-    name.textContent=habit.name;
-    const remove=document.createElement('button');
-    remove.textContent='×';
+    const name=document.createElement('td');name.textContent=habit.name;
+    const remove=document.createElement('button');remove.textContent='×';
     remove.onclick=()=>{
-      habits.splice(index,1);
-      save('study-desk-habits-v1',habits);
-      paintHabits();
+      habits.splice(index,1);save('study-desk-habits-v1',habits);paintHabits();
     };
-    name.append(remove);
-    row.append(name);
+    name.append(remove);row.append(name);
     days.forEach(day=>{
       const td=document.createElement('td');
       const cb=document.createElement('input');
-      cb.type='checkbox';
-      cb.checked=!!habit.done?.[keyDate(day)];
+      cb.type='checkbox';cb.checked=!!habit.done?.[keyDate(day)];
       cb.onchange=()=>{
         habit.done=habit.done||{};
         if(cb.checked)habit.done[keyDate(day)]=true;
         else delete habit.done[keyDate(day)];
-        save('study-desk-habits-v1',habits);
-        paintHabits();
+        save('study-desk-habits-v1',habits);paintHabits();
       };
-      td.append(cb);
-      row.append(td);
+      td.append(cb);row.append(td);
     });
     $('habit-body').append(row);
   });
@@ -1053,13 +1038,11 @@ $('add-habit').onclick=()=>{
   const name=$('habit-name').value.trim();
   if(!name)return;
   if(habits.some(h=>h.name.toLowerCase()===name.toLowerCase())){
-    $('habit-status').textContent='That habit already exists.';
-    return;
+    $('habit-status').textContent='That habit already exists.';return;
   }
   habits.push({name,done:{}});
   save('study-desk-habits-v1',habits);
-  $('habit-name').value='';
-  paintHabits();
+  $('habit-name').value='';paintHabits();
 };
 
 /* HOME STATISTICS */
@@ -1068,18 +1051,14 @@ function updateHome(){
   $('completed').textContent=tasks.filter(t=>t.done).length;
   const today=keyDate(new Date());
   $('streak').textContent=habits.filter(h=>h.done?.[today]).length;
-  const total=studySeconds;
-  $('studytime').textContent=total>=3600?(total/3600).toFixed(1)+'h':Math.floor(total/60)+'m';
-  $('home-tasks').textContent=tasks.length?
-    tasks.slice(0,5).map(t=>(t.done?'✓ ':'○ ')+t.name).join(' · '):
-    'Your tasks will appear here.';
+  $('studytime').textContent=studySeconds>=3600?
+    (studySeconds/3600).toFixed(1)+'h':Math.floor(studySeconds/60)+'m';
 }
 
 paintTasks();
 paintHabits();
 updateHome();
 
-/* IMPORTANT: enter only after all variables and functions are ready */
 if(curriculum)enter();
 
 if('serviceWorker'in navigator){
