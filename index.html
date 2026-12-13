@@ -1,9 +1,9 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080817">
 <title>Study Desk</title>
 <link rel="manifest" href="manifest.json">
@@ -21,84 +21,53 @@
   --text:#f5f2ff;
   --muted:#aaa2d4;
   --border:#38266f;
+  --glow:rgba(146,60,255,.2);
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#7541c9 #100e29}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-track{background:#100e29;border-radius:20px}
+*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#923cff,#315bff);border:2px solid #100e29;border-radius:20px}
+*::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#b36aff,#5278ff)}
 body{
-  margin:0;
-  background:radial-gradient(ellipse at top,#24164c,var(--bg) 55%);
-  color:var(--text);
-  font-family:'Bricolage Grotesque',sans-serif;
+  margin:0;background:radial-gradient(ellipse at top,#24164c,var(--bg) 55%);
+  color:var(--text);font-family:'Bricolage Grotesque',sans-serif;min-height:100vh
 }
 button,input,textarea,select{font:inherit}
 button{
-  cursor:pointer;
-  color:white;
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:10px 15px;
-  background:var(--panel2);
+  cursor:pointer;color:white;border:1px solid var(--border);border-radius:12px;
+  padding:10px 15px;background:var(--panel2);transition:.2s
 }
+button:hover:not(:disabled){border-color:#9562ed;transform:translateY(-1px);box-shadow:0 5px 18px var(--glow)}
 button:disabled{opacity:.5;cursor:not-allowed}
 button.primary{
-  background:linear-gradient(120deg,#a12dff,#315bff);
-  border:0;
-  font-weight:700;
+  background:linear-gradient(120deg,#a12dff,#315bff);border:0;font-weight:700
 }
 input,textarea,select{
-  background:#0b0b20;
-  color:white;
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:11px;
-  max-width:100%;
+  background:#0b0b20;color:white;border:1px solid var(--border);
+  border-radius:10px;padding:11px;max-width:100%;outline:none
 }
+input:focus,textarea:focus,select:focus{border-color:#9b61ff;box-shadow:0 0 0 3px var(--glow)}
 textarea{resize:vertical}
 [hidden]{display:none!important}
-
 #start{
-  max-width:550px;
-  margin:10vh auto;
-  padding:30px;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:22px;
+  max-width:550px;margin:10vh auto;padding:30px;background:var(--panel);
+  border:1px solid var(--border);border-radius:22px;box-shadow:0 20px 80px #0008
 }
 #start h1{font-size:36px}
 .pick{display:flex;gap:8px;flex-wrap:wrap}
-.pick button.selected{background:#752bd0}
-
-#app{
-  display:grid;
-  grid-template-columns:235px 1fr;
-  min-height:100vh;
-}
+.pick button.selected{background:linear-gradient(120deg,#923cff,#315bff)}
+#app{display:grid;grid-template-columns:235px 1fr;min-height:100vh}
 .sidebar{
-  position:sticky;
-  top:0;
-  height:100vh;
-  padding:24px 15px;
-  background:#0d0c22;
-  border-right:1px solid var(--border);
+  position:sticky;top:0;height:100vh;padding:24px 15px;background:#0d0c22;
+  border-right:1px solid var(--border)
 }
-.brand{
-  text-align:center;
-  font-size:25px;
-  font-weight:800;
-  margin-bottom:30px;
-}
+.brand{text-align:center;font-size:25px;font-weight:800;margin-bottom:30px}
 .brand svg{width:85px;display:block;margin:auto}
 .nav{display:flex;flex-direction:column;gap:8px}
 .nav button{
-  text-align:left;
-  background:transparent;
-  border-color:transparent;
-  color:#c5bce8;
-  padding:13px;
+  text-align:left;background:transparent;border-color:transparent;color:#c5bce8;padding:13px
 }
-.nav button.active,.nav button:hover{
-  background:linear-gradient(100deg,#7824df,#174bd0);
-  color:white;
-}
+.nav button.active,.nav button:hover{background:linear-gradient(100deg,#7824df,#174bd0);color:white}
 .workspace{padding:30px;min-width:0}
 .page{display:none}
 .page.active{display:block}
@@ -108,166 +77,81 @@ h3{margin-bottom:10px}
 .subtitle{color:#a994ff;margin-top:7px}
 .card{
   background:linear-gradient(135deg,#191238,#10102d 70%,#111d50);
-  border:1px solid #5130a0;
-  border-radius:20px;
-  padding:22px;
-  margin-bottom:20px;
+  border:1px solid #5130a0;border-radius:20px;padding:22px;margin-bottom:20px;
+  box-shadow:0 8px 30px #0002
 }
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:13px;
-  margin:22px 0;
-}
-.stat{
-  background:linear-gradient(120deg,#171038,#101c50);
-  border:1px solid #49318d;
-  border-radius:17px;
-  padding:15px;
-}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:22px 0}
+.stat{background:linear-gradient(120deg,#171038,#101c50);border:1px solid #49318d;border-radius:17px;padding:15px}
 .stat strong{font-size:25px;display:block}
 .muted{color:var(--muted)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .timer{text-align:center;background:linear-gradient(130deg,#211044,#101044)}
 .time{font-size:75px;font-weight:800;margin:15px}
-.chat-messages{
-  height:260px;
-  overflow:auto;
-  display:flex;
-  flex-direction:column;
-  gap:9px;
-  margin:12px 0;
-}
-.bubble{
-  padding:11px;
-  border-radius:12px;
-  max-width:90%;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  line-height:1.6;
-}
+.chat-messages{height:260px;overflow:auto;display:flex;flex-direction:column;gap:9px;margin:12px 0}
+.bubble{padding:11px;border-radius:12px;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
 .me{align-self:flex-end;background:#5832b5}
 .bot{align-self:flex-start;background:#24204a}
-.composer{display:flex;gap:8px}
+.composer{display:flex;gap:8px;align-items:stretch}
 .composer textarea,.composer input{flex:1;min-width:0}
 .upload{
-  border:1px dashed #8054d7;
-  border-radius:15px;
-  padding:20px;
-  text-align:center;
+  border:1px dashed #8054d7;border-radius:15px;padding:22px;text-align:center;
+  background:linear-gradient(135deg,#171334,#11112c)
 }
-.upload input{width:100%;margin-top:12px}
-.form-row{
-  display:flex;
-  gap:12px;
-  flex-wrap:wrap;
-  margin:15px 0;
+.file-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.file-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  background:linear-gradient(120deg,#7824df,#315bff);border:1px solid #9d6aff;
+  border-radius:12px;padding:12px 18px;color:white;font-weight:700;cursor:pointer;
+  transition:.2s
 }
-.form-row label{
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-  flex:1;
-  min-width:130px;
-}
+.file-button:hover{filter:brightness(1.15);box-shadow:0 5px 20px var(--glow);transform:translateY(-1px)}
+.file-name{color:#c6a5ff;overflow-wrap:anywhere;margin:12px 0 0}
+.form-row{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}
+.form-row label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:130px}
 .form-row input,.form-row select{width:100%}
-.types{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
-}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .types label{
-  padding:12px;
-  background:#171536;
-  border:1px solid var(--border);
-  border-radius:10px;
-  display:flex;
-  align-items:center;
-  gap:8px;
+  padding:12px;background:#171536;border:1px solid var(--border);border-radius:10px;
+  display:flex;align-items:center;gap:8px
 }
+.types input{accent-color:#923cff}
 .status{color:#b9a8ff;margin:12px 0;min-height:20px}
-.question{
-  background:#11112b;
-  border:1px solid #49368e;
-  border-radius:13px;
-  padding:15px;
-  margin:12px 0;
-}
+.question{background:#11112b;border:1px solid #49368e;border-radius:13px;padding:15px;margin:12px 0}
 .question label{display:block;padding:5px}
 .answer{
-  background:#211744;
-  padding:10px;
-  margin-top:10px;
-  border-left:3px solid var(--purple);
-  border-radius:5px;
-  white-space:pre-wrap;
+  background:#211744;padding:12px;margin-top:10px;border-left:3px solid var(--purple);
+  border-radius:5px;white-space:pre-wrap;line-height:1.65
 }
-.lesson-text{line-height:1.8;white-space:pre-wrap}
-.board{
-  background:#f8f8ff;
-  border-radius:13px;
-  padding:10px;
-  overflow:hidden;
+.lesson-text{line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
+.board{background:#f8f8ff;border-radius:13px;padding:10px;overflow:auto}
+.board svg{width:100%;min-width:320px;min-height:300px;display:block}
+.formula-card{
+  background:linear-gradient(120deg,#211744,#171b46);
+  border:1px solid #8054d7;border-left:4px solid #a34cff;
+  border-radius:13px;padding:15px;margin:12px 0;line-height:1.7
 }
-.board svg{width:100%;min-height:300px}
+.formula-card .equation{font-size:clamp(18px,3vw,25px);font-weight:800;color:#d6c2ff;margin:8px 0}
+.formula-card .symbol{color:#c8c0e8}
 .tasks{display:flex;flex-direction:column;gap:12px}
-.task{
-  padding:15px;
-  background:#171536;
-  border:1px solid #392b70;
-  border-radius:13px;
-}
+.task{padding:15px;background:#171536;border:1px solid #392b70;border-radius:13px}
 .task-top{display:flex;align-items:center;gap:10px}
-.task-top span{flex:1}
-.task.done .task-name{
-  text-decoration:line-through;
-  color:var(--muted);
-}
-.task-timer{
-  margin-top:12px;
-  display:flex;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
-}
-.task-clock{
-  font-size:20px;
-  font-weight:800;
-  color:#c6a5ff;
-  min-width:65px;
-}
+.task-top span{flex:1;overflow-wrap:anywhere}
+.task.done .task-name{text-decoration:line-through;color:var(--muted)}
+.task-timer{margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.task-clock{font-size:20px;font-weight:800;color:#c6a5ff;min-width:65px}
 .habit-grid{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:500px}
-th,td{
-  padding:10px;
-  text-align:center;
-  border-bottom:1px solid var(--border);
-}
+th,td{padding:10px;text-align:center;border-bottom:1px solid var(--border)}
 th:first-child,td:first-child{text-align:left}
-.section-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-bottom:12px;
-}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.lesson-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.lesson-tabs button{max-width:220px}
+.lesson-tabs button.active{background:linear-gradient(120deg,#923cff,#315bff)}
 footer{text-align:center;color:#77709e;padding:30px}
-
 @media(max-width:850px){
   #app{display:block;padding-bottom:75px}
-  .sidebar{
-    position:fixed;
-    top:auto;
-    bottom:0;
-    height:68px;
-    width:100%;
-    padding:5px;
-    z-index:5;
-    border-right:0;
-    border-top:1px solid var(--border);
-  }
+  .sidebar{position:fixed;top:auto;bottom:0;height:68px;width:100%;padding:5px;z-index:5;border-right:0;border-top:1px solid var(--border)}
   .brand{display:none}
   .nav{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
   .nav button{text-align:center;padding:8px 2px;font-size:11px}
@@ -279,12 +163,12 @@ footer{text-align:center;color:#77709e;padding:30px}
   .types{grid-template-columns:1fr 1fr}
   .time{font-size:60px}
   .composer{flex-wrap:wrap}
+  .composer button{flex:1}
 }
 @media print{
   .sidebar,.no-print,#start{display:none!important}
   body{background:white;color:black}
-  #app{display:block}
-  .workspace{padding:0}
+  #app{display:block}.workspace{padding:0}
   .card,.question{background:white;color:black;box-shadow:none}
   .answer{background:#eee;color:black}
   .page:not(#worksheets){display:none!important}
@@ -293,7 +177,6 @@ footer{text-align:center;color:#77709e;padding:30px}
 </head>
 
 <body>
-
 <section id="start">
   <h1>Welcome to Study Desk.</h1>
   <p class="muted">Your personal space to focus, learn and achieve.</p>
@@ -312,7 +195,7 @@ footer{text-align:center;color:#77709e;padding:30px}
 <div id="app" hidden>
 <aside class="sidebar">
   <div class="brand">
-    <svg viewBox="0 0 120 100" fill="none">
+    <svg viewBox="0 0 120 100" fill="none" aria-hidden="true">
       <path d="M10 36L60 13L110 36L60 60L10 36Z" stroke="#a34cff" stroke-width="5"/>
       <path d="M29 46V66C29 77 43 86 60 86C77 86 91 77 91 66V46" stroke="#654bff" stroke-width="5"/>
       <path d="M109 37V68" stroke="#20c8ff" stroke-width="4"/>
@@ -328,12 +211,9 @@ footer{text-align:center;color:#77709e;padding:30px}
 </aside>
 
 <main class="workspace">
-
-<!-- STUDY SPACE: EVERYTHING IS ON ONE PAGE -->
 <section class="page active" id="space">
   <h1 id="greeting">Good afternoon!</h1>
   <p class="subtitle" id="date"></p>
-
   <div class="stats">
     <div class="stat"><strong id="sessions">0</strong>Sessions</div>
     <div class="stat"><strong id="completed">0</strong>Tasks done</div>
@@ -373,10 +253,7 @@ footer{text-align:center;color:#77709e;padding:30px}
 
   <div class="grid2">
     <div class="card">
-      <div class="section-heading">
-        <h2>Planner</h2>
-        <span class="muted">Your tasks</span>
-      </div>
+      <div class="section-heading"><h2>Planner</h2><span class="muted">Your tasks</span></div>
       <p class="muted">Add a task, set its duration and start its own countdown.</p>
       <div class="form-row">
         <label>Task<input id="task-name" placeholder="What do you need to do?"></label>
@@ -386,65 +263,38 @@ footer{text-align:center;color:#77709e;padding:30px}
       <p class="status" id="task-status"></p>
       <div class="tasks" id="task-list"></div>
     </div>
-
     <div class="card">
-      <div class="section-heading">
-        <h2>Habits</h2>
-        <span class="muted">Weekly tracker</span>
-      </div>
+      <div class="section-heading"><h2>Habits</h2><span class="muted">Weekly tracker</span></div>
       <p class="muted">Build consistency, one day at a time.</p>
-      <div class="form-row">
-        <label>New habit<input id="habit-name" placeholder="e.g. Revise for 20 minutes"></label>
-      </div>
+      <div class="form-row"><label>New habit<input id="habit-name" placeholder="e.g. Revise for 20 minutes"></label></div>
       <button class="primary" id="add-habit">Add habit</button>
       <div class="habit-grid" style="margin-top:20px">
-        <table>
-          <thead id="habit-head"></thead>
-          <tbody id="habit-body"></tbody>
-        </table>
+        <table><thead id="habit-head"></thead><tbody id="habit-body"></tbody></table>
       </div>
       <p class="status" id="habit-status"></p>
     </div>
   </div>
 </section>
 
-<!-- WORKSHEETS -->
 <section class="page" id="worksheets">
   <h1>Worksheet Generator</h1>
   <p class="subtitle">Create practice papers from your actual textbook content.</p>
-
   <div class="card">
     <div class="upload">
       <h3>Upload a textbook PDF</h3>
       <p class="muted">Choose the chapter you want to practise.</p>
-      <input type="file" id="worksheet-pdf" accept="application/pdf">
-      <p id="worksheet-file-status" class="status">No PDF selected.</p>
+      <input class="file-input" type="file" id="worksheet-pdf" accept="application/pdf">
+      <label class="file-button" for="worksheet-pdf">＋ Attach textbook PDF</label>
+      <p id="worksheet-file-status" class="file-name">No PDF selected.</p>
     </div>
-
     <div class="form-row">
       <label>First page<input id="worksheet-start" type="number" min="1" value="1"></label>
       <label>Last page<input id="worksheet-end" type="number" min="1" placeholder="Last page"></label>
-      <label>Questions
-        <select id="worksheet-count">
-          <option>10</option>
-          <option selected>15</option>
-          <option>20</option>
-          <option>25</option>
-        </select>
-      </label>
-      <label>Difficulty
-        <select id="worksheet-difficulty">
-          <option>Mixed</option>
-          <option>Easy</option>
-          <option>Medium</option>
-          <option>Challenging</option>
-        </select>
-      </label>
+      <label>Questions<select id="worksheet-count"><option>10</option><option selected>15</option><option>20</option><option>25</option></select></label>
+      <label>Difficulty<select id="worksheet-difficulty"><option>Mixed</option><option>Easy</option><option>Medium</option><option>Challenging</option></select></label>
     </div>
-
     <h3>Choose question types</h3>
-    <p class="muted">You can select one type or combine several types.</p>
-
+    <p class="muted">Select one type or combine several types.</p>
     <div class="types">
       <label><input type="checkbox" value="MCQ" checked> MCQs</label>
       <label><input type="checkbox" value="Assertion and Reason" checked> Assertion and Reason</label>
@@ -453,7 +303,6 @@ footer{text-align:center;color:#77709e;padding:30px}
       <label><input type="checkbox" value="Short answer" checked> Short answers</label>
       <label><input type="checkbox" value="Descriptive answer" checked> Descriptive answers</label>
     </div>
-
     <div class="row no-print" style="margin-top:18px">
       <button class="primary" id="generate-worksheet">Generate worksheet ✦</button>
       <button id="clear-worksheet">Clear</button>
@@ -463,7 +312,6 @@ footer{text-align:center;color:#77709e;padding:30px}
   </div>
 </section>
 
-<!-- AI TUTOR -->
 <section class="page" id="tutor">
   <h1>AI Tutor</h1>
   <p class="subtitle">Learn a topic or ask questions directly from your textbook.</p>
@@ -471,10 +319,10 @@ footer{text-align:center;color:#77709e;padding:30px}
   <div class="card">
     <h2>Explore a topic</h2>
     <div class="composer">
-      <input id="tutor-search" placeholder="Search a topic, e.g. Photosynthesis">
+      <input id="tutor-search" placeholder="Search a topic, e.g. Ohm's Law">
       <button class="primary" id="tutor-search-button">Explore ✦</button>
     </div>
-    <p class="muted">The explanation and visual learning board will stay focused on your selected topic.</p>
+    <p class="muted">Get a lesson with relevant formulas, worked examples and a visual learning board.</p>
   </div>
 
   <div class="card">
@@ -482,29 +330,25 @@ footer{text-align:center;color:#77709e;padding:30px}
     <div class="upload">
       <h3>Upload your chapter PDF</h3>
       <p class="muted">Select the pages you want to study.</p>
-      <input type="file" id="tutor-pdf" accept="application/pdf">
-      <p id="tutor-file-status" class="status">No PDF selected.</p>
+      <input class="file-input" type="file" id="tutor-pdf" accept="application/pdf">
+      <label class="file-button" for="tutor-pdf">＋ Attach chapter PDF</label>
+      <p id="tutor-file-status" class="file-name">No PDF selected.</p>
     </div>
-
     <div class="form-row">
       <label>First page<input id="tutor-start" type="number" min="1" value="1"></label>
       <label>Last page<input id="tutor-end" type="number" min="1" placeholder="Last page"></label>
-      <label>Teaching style
-        <select id="tutor-style">
-          <option>Friendly classroom teacher</option>
-          <option>Slow and detailed</option>
-          <option>Exam-focused revision</option>
-        </select>
-      </label>
+      <label>Teaching style<select id="tutor-style">
+        <option>Friendly classroom teacher</option>
+        <option>Slow and detailed</option>
+        <option>Exam-focused revision</option>
+      </select></label>
     </div>
-
     <button class="primary" id="start-lesson">Create chapter lesson</button>
     <p class="status" id="tutor-status"></p>
 
-    <!-- THIS QUESTION BOX APPEARS AFTER A PDF IS UPLOADED -->
     <div id="chapter-question-area" hidden style="margin-top:22px">
       <h3>Ask a question about your uploaded chapter</h3>
-      <p class="muted">Your tutor will use the PDF you uploaded to answer. It will stay within the selected chapter.</p>
+      <p class="muted">Answers will be based on the pages you selected.</p>
       <div class="composer">
         <textarea id="chapter-question" rows="3" placeholder="Ask anything about this chapter..."></textarea>
         <button class="primary" id="chapter-ask">Ask Tutor</button>
@@ -517,13 +361,9 @@ footer{text-align:center;color:#77709e;padding:30px}
   <div class="card" id="tutor-results" hidden>
     <h2 id="tutor-heading">Your lesson</h2>
     <div id="tutor-answer" class="lesson-text"></div>
-
     <h3 style="margin-top:25px">Visual learning board</h3>
-    <p class="muted">A topic-specific diagram using labels and connected ideas. No equations or formulas.</p>
-    <div class="board">
-      <svg id="whiteboard" viewBox="0 0 600 420" role="img" aria-label="Topic visual learning diagram"></svg>
-    </div>
-
+    <p class="muted">A topic-specific diagram showing connected ideas.</p>
+    <div class="board"><svg id="whiteboard" viewBox="0 0 700 440" role="img" aria-label="Topic visual learning diagram"></svg></div>
     <div class="row no-print" style="margin-top:18px">
       <button id="tutor-followup">Ask a follow-up question</button>
       <button id="tutor-clear">Clear lesson</button>
@@ -539,13 +379,14 @@ footer{text-align:center;color:#77709e;padding:30px}
   <div class="card" id="chapter-lessons" hidden>
     <h2>Chapter lessons</h2>
     <p class="muted">Move through your chapter one lesson at a time.</p>
-    <div class="row" id="lesson-buttons" style="margin:15px 0"></div>
+    <div class="lesson-tabs" id="lesson-buttons"></div>
     <p class="muted" id="lesson-counter"></p>
     <h2 id="lesson-heading"></h2>
     <div id="lesson-explanation" class="lesson-text"></div>
     <div class="answer" id="lesson-check"></div>
-    <div class="board" style="margin-top:20px">
-      <svg id="chapter-whiteboard" viewBox="0 0 600 420" role="img" aria-label="Chapter visual learning diagram"></svg>
+    <h3 style="margin-top:22px">Visual learning board</h3>
+    <div class="board" style="margin-top:12px">
+      <svg id="chapter-whiteboard" viewBox="0 0 700 440" role="img" aria-label="Chapter visual learning diagram"></svg>
     </div>
     <div class="row" style="margin-top:15px">
       <button id="lesson-prev">← Previous</button>
@@ -554,7 +395,6 @@ footer{text-align:center;color:#77709e;padding:30px}
   </div>
 </section>
 
-<!-- SETTINGS -->
 <section class="page" id="settings">
   <h1>Settings</h1>
   <p class="subtitle">Your Study Desk preferences.</p>
@@ -564,11 +404,10 @@ footer{text-align:center;color:#77709e;padding:30px}
     <button id="change-curriculum">Change curriculum</button>
     <p class="muted" style="margin-top:20px">
       Your planner and habits are stored locally in your browser.
-      PDFs are extracted in your browser and sent to your Cloudflare Worker for Gemini processing.
+      PDFs are extracted in your browser and sent to your Cloudflare Worker for processing.
     </p>
   </div>
 </section>
-
 <footer>Made for focused learning · Study Desk</footer>
 </main>
 </div>
@@ -578,13 +417,10 @@ footer{text-align:center;color:#77709e;padding:30px}
 
 const API='https://study-friend-api.adymenon11.workers.dev';
 const $=id=>document.getElementById(id);
-
 const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
 const load=(key,fallback)=>{
-  try{
-    const value=localStorage.getItem(key);
-    return value===null?fallback:JSON.parse(value);
-  }catch{return fallback}
+  try{const value=localStorage.getItem(key);return value===null?fallback:JSON.parse(value)}
+  catch{return fallback}
 };
 
 let curriculum=load('study-desk-profile',null)?.cur||null;
@@ -594,360 +430,168 @@ document.querySelectorAll('[data-cur]').forEach(button=>{
   if(button.dataset.cur===selected)button.classList.add('selected');
   button.onclick=()=>{
     selected=button.dataset.cur;
-    document.querySelectorAll('[data-cur]').forEach(b=>{
-      b.classList.toggle('selected',b===button);
-    });
+    document.querySelectorAll('[data-cur]').forEach(b=>b.classList.toggle('selected',b===button));
   };
 });
 
 function enter(){
-  $('start').hidden=true;
-  $('app').hidden=false;
+  $('start').hidden=true;$('app').hidden=false;
   $('curriculum-display').textContent='Current curriculum: '+curriculum;
-  showPage('space');
-  updateHome();
+  showPage('space');updateHome();
 }
-
 $('start-button').onclick=()=>{
-  if(!selected){
-    $('start-status').textContent='Choose your curriculum first.';
-    return;
-  }
-  curriculum=selected;
-  save('study-desk-profile',{cur:curriculum});
-  enter();
+  if(!selected){$('start-status').textContent='Choose your curriculum first.';return}
+  curriculum=selected;save('study-desk-profile',{cur:curriculum});enter();
 };
 
 function showPage(id){
-  document.querySelectorAll('.page').forEach(p=>{
-    p.classList.toggle('active',p.id===id);
-  });
-  document.querySelectorAll('.nav button').forEach(b=>{
-    b.classList.toggle('active',b.dataset.page===id);
-  });
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
   window.scrollTo({top:0,behavior:'smooth'});
 }
-document.querySelectorAll('[data-page]').forEach(b=>{
-  b.onclick=()=>showPage(b.dataset.page);
-});
-
-$('change-curriculum').onclick=()=>{
-  $('app').hidden=true;
-  $('start').hidden=false;
-};
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$('change-curriculum').onclick=()=>{$('app').hidden=true;$('start').hidden=false};
 
 /* DATE */
 const now=new Date();
-$('greeting').textContent=
-  now.getHours()<12?'Good morning!':
-  now.getHours()<17?'Good afternoon!':'Good evening!';
+$('greeting').textContent=now.getHours()<12?'Good morning!':now.getHours()<17?'Good afternoon!':'Good evening!';
 $('date').textContent=now.toDateString();
 
 /* FOCUS TIMER */
 const modeLengths={focus:25,short:5,long:15};
-let mode='focus';
-let seconds=1500;
-let timerEnd=null;
-let timerInterval=null;
+let mode='focus',seconds=1500,timerEnd=null,timerInterval=null;
 let sessions=load('study-desk-sessions',0);
 let studySeconds=load('study-desk-study-seconds',0);
 
 function displayTimer(){
-  $('time').textContent=
-    String(Math.floor(seconds/60)).padStart(2,'0')+':'+
-    String(seconds%60).padStart(2,'0');
+  $('time').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
   $('timer-toggle').textContent=timerEnd?'Ⅱ Pause':'▶ Start';
 }
-
 function setMode(value){
-  clearInterval(timerInterval);
-  timerInterval=null;
-  timerEnd=null;
-  mode=value;
-  seconds=modeLengths[value]*60;
-  displayTimer();
+  clearInterval(timerInterval);timerInterval=null;timerEnd=null;
+  mode=value;seconds=modeLengths[value]*60;displayTimer();
 }
-
 function tick(){
-  seconds=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));
-  displayTimer();
-
+  seconds=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));displayTimer();
   if(seconds===0){
-    clearInterval(timerInterval);
-    timerInterval=null;
-    timerEnd=null;
-
+    clearInterval(timerInterval);timerInterval=null;timerEnd=null;
     if(mode==='focus'){
-      sessions++;
-      save('study-desk-sessions',sessions);
-      studySeconds+=modeLengths.focus*60;
-      save('study-desk-study-seconds',studySeconds);
+      sessions++;save('study-desk-sessions',sessions);
+      studySeconds+=modeLengths.focus*60;save('study-desk-study-seconds',studySeconds);
       setMode(sessions%4===0?'long':'short');
-    }else{
-      setMode('focus');
-    }
-
-    $('timer-status').textContent='Session finished. Great work!';
-    updateHome();
+    }else setMode('focus');
+    $('timer-status').textContent='Session finished. Great work!';updateHome();
   }
 }
-
 $('timer-toggle').onclick=()=>{
   if(timerEnd){
-    clearInterval(timerInterval);
-    timerInterval=null;
-    timerEnd=null;
-    $('timer-status').textContent='Paused.';
+    clearInterval(timerInterval);timerInterval=null;timerEnd=null;$('timer-status').textContent='Paused.';
   }else{
-    timerEnd=Date.now()+seconds*1000;
-    timerInterval=setInterval(tick,250);
-    $('timer-status').textContent='Stay focused!';
+    timerEnd=Date.now()+seconds*1000;timerInterval=setInterval(tick,250);$('timer-status').textContent='Stay focused!';
   }
   displayTimer();
 };
-
 $('timer-reset').onclick=()=>setMode(mode);
-document.querySelectorAll('[data-mode]').forEach(b=>{
-  b.onclick=()=>setMode(b.dataset.mode);
-});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
 displayTimer();
 
 /* STUDY FRIEND */
 let turns=[];
-
 function addMessage(type,text){
-  const div=document.createElement('div');
-  div.className='bubble '+type;
-  div.textContent=text;
-  $('messages').append(div);
-  $('messages').scrollTop=$('messages').scrollHeight;
-  return div;
+  const div=document.createElement('div');div.className='bubble '+type;div.textContent=text;
+  $('messages').append(div);$('messages').scrollTop=$('messages').scrollHeight;return div;
 }
-
 async function sendChat(){
-  const input=$('chat-input');
-  const message=input.value.trim();
-  if(!message)return;
-
-  input.value='';
-  addMessage('me',message);
-  turns.push({role:'user',content:message});
-
-  const bubble=addMessage('bot','Thinking...');
-  $('chat-send').disabled=true;
-
+  const input=$('chat-input'),message=input.value.trim();if(!message)return;
+  input.value='';addMessage('me',message);turns.push({role:'user',content:message});
+  const bubble=addMessage('bot','Thinking...');$('chat-send').disabled=true;
   try{
     const response=await fetch(API+'/api/chat',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
+      method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({
-        messages:turns.slice(-10),
-        curriculum,
-        note:'Explain at Grade 9 school level. Use clear steps and examples.'
+        messages:turns.slice(-10),curriculum,
+        note:'Explain at Grade 9 school level. Use clear steps and examples. Include relevant formulas and explain their symbols when useful.'
       })
     });
-
-    const data=await response.json();
-    if(!response.ok)throw Error(data.error||'Request failed');
-
-    const reply=data.reply||data.text;
-    if(!reply)throw Error('No reply received.');
-
-    bubble.textContent=reply;
-    turns.push({role:'assistant',content:reply});
-  }catch(error){
-    bubble.textContent='Could not connect: '+error.message;
-  }finally{
-    $('chat-send').disabled=false;
-  }
+    const data=await response.json();if(!response.ok)throw Error(data.error||'Request failed');
+    if(!data.reply)throw Error('No reply received.');
+    bubble.textContent=data.reply;turns.push({role:'assistant',content:data.reply});
+  }catch(error){bubble.textContent='Could not connect: '+error.message}
+  finally{$('chat-send').disabled=false}
 }
-
 $('chat-send').onclick=sendChat;
-$('chat-input').onkeydown=e=>{
-  if(e.key==='Enter'&&!e.shiftKey){
-    e.preventDefault();
-    sendChat();
-  }
-};
+$('chat-input').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat()}};
 
 /* PDF READER */
 if(window.pdfjsLib){
-  pdfjsLib.GlobalWorkerOptions.workerSrc=
-    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 }
-
 async function extractPdf(file,startId,endId,statusId){
   if(!file)throw Error('Choose a PDF first.');
-  if(file.size>35*1024*1024){
-    throw Error('PDF is too large. Use a smaller file.');
-  }
-  if(!window.pdfjsLib){
-    throw Error('PDF reader did not load. Refresh the page.');
-  }
-
+  if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf'))throw Error('Please select a PDF file.');
+  if(file.size>35*1024*1024)throw Error('PDF is too large. Use a smaller file.');
+  if(!window.pdfjsLib)throw Error('PDF reader did not load. Refresh the page.');
   $(statusId).textContent='Reading PDF...';
-
-  const pdf=await pdfjsLib.getDocument({
-    data:await file.arrayBuffer()
-  }).promise;
-
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
   const start=Math.max(1,Number($(startId).value)||1);
   const requestedEnd=Number($(endId).value)||pdf.numPages;
   const end=Math.min(pdf.numPages,requestedEnd);
-
-  if(start>pdf.numPages){
-    throw Error('First page exceeds the PDF page count.');
-  }
-  if(end<start){
-    throw Error('Last page must be after the first page.');
-  }
-
+  if(start>pdf.numPages)throw Error('First page exceeds the PDF page count.');
+  if(end<start)throw Error('Last page must be after the first page.');
   const parts=[];
-
   for(let i=start;i<=end;i++){
-    const page=await pdf.getPage(i);
-    const content=await page.getTextContent();
-    parts.push(
-      '[Page '+i+'] '+content.items.map(x=>x.str).join(' ')
-    );
+    const page=await pdf.getPage(i),content=await page.getTextContent();
+    parts.push('[Page '+i+'] '+content.items.map(x=>x.str).join(' '));
   }
-
   const text=parts.join('\n');
-
-  if(text.trim().length<100){
-    throw Error('No selectable text found. This may be a scanned PDF.');
-  }
-  if(text.length>42000){
-    throw Error('This selection is too long. Choose fewer pages.');
-  }
-
-  $(statusId).textContent=
-    'PDF ready. '+(end-start+1)+' pages extracted.';
-
+  if(text.trim().length<100)throw Error('No selectable text found. This may be a scanned PDF.');
+  if(text.length>42000)throw Error('This selection is too long. Choose fewer pages.');
+  $(statusId).textContent='PDF ready. '+(end-start+1)+' pages extracted.';
   return text;
 }
-
 async function apiPost(path,data){
   const response=await fetch(API+path,{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify(data)
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)
   });
-
   const result=await response.json();
-
-  if(!response.ok){
-    throw Error(result.error||'Request failed.');
-  }
-
+  if(!response.ok)throw Error(result.error||'Request failed.');
   return result.result||result;
 }
-
 function parseData(value){
   if(typeof value!=='string')return value;
-  return JSON.parse(
-    value.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'')
-  );
+  const cleaned=value.trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
+  return JSON.parse(cleaned);
 }
 
 /* WORKSHEET GENERATOR */
 let worksheetText='';
-
 $('worksheet-pdf').onchange=async()=>{
-  worksheetText='';
-  $('worksheet-result').textContent='';
-
-  try{
-    worksheetText=await extractPdf(
-      $('worksheet-pdf').files[0],
-      'worksheet-start',
-      'worksheet-end',
-      'worksheet-file-status'
-    );
-  }catch(e){
-    $('worksheet-file-status').textContent=e.message;
-  }
+  worksheetText='';$('worksheet-result').textContent='';
+  try{worksheetText=await extractPdf($('worksheet-pdf').files[0],'worksheet-start','worksheet-end','worksheet-file-status')}
+  catch(e){$('worksheet-file-status').textContent=e.message}
 };
-
 $('generate-worksheet').onclick=async()=>{
-  if(!worksheetText){
-    $('worksheet-status').textContent='Upload a PDF first.';
-    return;
-  }
-
-  const types=[
-    ...document.querySelectorAll(
-      '#worksheets input[type=checkbox]:checked'
-    )
-  ].map(x=>x.value);
-
-  if(!types.length){
-    $('worksheet-status').textContent=
-      'Select at least one question type.';
-    return;
-  }
-
-  const button=$('generate-worksheet');
-  button.disabled=true;
-  $('worksheet-status').textContent=
-    'Creating questions from your selected textbook pages...';
+  if(!worksheetText){$('worksheet-status').textContent='Upload a PDF first.';return}
+  const types=[...document.querySelectorAll('#worksheets input[type=checkbox]:checked')].map(x=>x.value);
+  if(!types.length){$('worksheet-status').textContent='Select at least one question type.';return}
+  const button=$('generate-worksheet');button.disabled=true;
+  $('worksheet-status').textContent='Creating questions from your selected textbook pages...';
   $('worksheet-result').textContent='';
-
-  const typeInstructions={
-    'MCQ':'Create multiple-choice questions with four options and one correct answer.',
-    'Assertion and Reason':'Create assertion-reason questions. Include both statements and the correct option.',
-    'Fill in the blanks':'Create sentences with one important missing word or phrase.',
-    'True or False':'Create clear statements that can be marked true or false.',
-    'Short answer':'Create SHORT ANSWER questions. Each answer should normally be 2 to 4 sentences. Do not replace these with MCQs or one-word questions.',
-    'Descriptive answer':'Create LONGER DESCRIPTIVE questions. Each answer should be a developed paragraph with relevant points and explanation. Do not replace these with short answers or MCQs.'
-  };
-
-  const instructions=types.map(type=>
-    type+': '+typeInstructions[type]
-  ).join('\n');
-
-  const sourcePrompt=
-    'STRICT TEXTBOOK SOURCE RULES:\n'+
-    'Use ONLY the textbook source text below. Every question and answer must be supported by it. '+
-    'Do not use outside knowledge or invent facts. Keep the selected question types separate. '+
-    'You MUST create questions for EVERY selected type listed below. '+
-    'Do not silently skip Short answer or Descriptive answer. '+
-    'For short answers, give answers of about 2 to 4 sentences. '+
-    'For descriptive answers, give developed paragraph answers with all relevant textbook points. '+
-    'If there is not enough source information for a type, explain that rather than inventing content.\n\n'+
-    'SELECTED TYPES:\n'+instructions+
-    '\n\nTEXTBOOK SOURCE BEGINS:\n'+worksheetText+
-    '\nTEXTBOOK SOURCE ENDS.';
-
   try{
     const data=parseData(await apiPost('/api/worksheet',{
-      text:sourcePrompt,
-      curriculum,
-      types,
-      count:Number($('worksheet-count').value),
-      difficulty:$('worksheet-difficulty').value
+      text:worksheetText,curriculum,types,
+      count:Number($('worksheet-count').value),difficulty:$('worksheet-difficulty').value
     }));
-
     renderWorksheet(data,types);
-    $('worksheet-status').textContent=
-      'Worksheet generated. Check that every selected question type is included.';
-  }catch(e){
-    $('worksheet-status').textContent=e.message;
-  }finally{
-    button.disabled=false;
-  }
+    $('worksheet-status').textContent='Worksheet generated from your selected textbook pages.';
+  }catch(e){$('worksheet-status').textContent=e.message}
+  finally{button.disabled=false}
 };
 
 function renderWorksheet(data,selectedTypes){
-  const root=$('worksheet-result');
-  root.textContent='';
-
-  const heading=document.createElement('h2');
-  heading.textContent=data.title||'Practice Worksheet';
-  root.append(heading);
-
+  const root=$('worksheet-result');root.textContent='';
+  const heading=document.createElement('h2');heading.textContent=data.title||'Practice Worksheet';root.append(heading);
   const sections=Array.isArray(data.sections)?data.sections:[];
-
   const aliases={
     'MCQ':['mcq','multiple choice','multiple-choice'],
     'Assertion and Reason':['assertion and reason','assertion-reason'],
@@ -956,664 +600,344 @@ function renderWorksheet(data,selectedTypes){
     'Short answer':['short answer','short answers'],
     'Descriptive answer':['descriptive answer','descriptive answers','long answer','long answers']
   };
-
   selectedTypes.forEach(type=>{
     const matching=sections.filter(section=>{
       const sectionType=String(section.type||'').toLowerCase().trim();
       return aliases[type].some(alias=>sectionType.includes(alias));
     });
-
-    const sectionTitle=document.createElement('h3');
-    sectionTitle.textContent=type;
-    root.append(sectionTitle);
-
+    const title=document.createElement('h3');title.textContent=type;root.append(title);
     if(!matching.length){
-      const warning=document.createElement('p');
-      warning.className='muted';
-      warning.textContent=
-        'The generator did not return this question type. Try generating again.';
-      root.append(warning);
-      return;
+      const warning=document.createElement('p');warning.className='muted';
+      warning.textContent='This type was not returned. Try generating again.';root.append(warning);return;
     }
-
     matching.forEach(section=>{
       (section.questions||[]).forEach((q,index)=>{
-        const box=document.createElement('div');
-        box.className='question';
-
-        const h=document.createElement('h4');
-        h.textContent=(index+1)+'. '+(q.question||'');
-        box.append(h);
-
+        const box=document.createElement('div');box.className='question';
+        const h=document.createElement('h4');h.textContent=(index+1)+'. '+(q.question||'');box.append(h);
         if(Array.isArray(q.options)&&q.options.length){
           q.options.forEach(option=>{
-            const label=document.createElement('label');
-            const radio=document.createElement('input');
-            radio.type='radio';
-            radio.name='q-'+type+'-'+index+'-'+Math.random();
-            label.append(radio,document.createTextNode(' '+option));
-            box.append(label);
+            const label=document.createElement('label'),radio=document.createElement('input');
+            radio.type='radio';radio.name='q-'+type+'-'+index+'-'+Math.random();
+            label.append(radio,document.createTextNode(' '+option));box.append(label);
           });
         }else{
-          const area=document.createElement('textarea');
-          area.rows=type==='Descriptive answer'?6:3;
-          area.style.width='100%';
-          area.placeholder=type==='Descriptive answer'
-            ?'Write your detailed answer here...'
-            :'Write your answer here...';
+          const area=document.createElement('textarea');area.rows=type==='Descriptive answer'?6:3;
+          area.style.width='100%';area.placeholder=type==='Descriptive answer'?'Write your detailed answer here...':'Write your answer here...';
           box.append(area);
         }
-
-        const answer=document.createElement('div');
-        answer.className='answer';
-        answer.hidden=true;
-        answer.textContent=
-          'Answer: '+(q.answer||'Not provided')+
-          (q.explanation?'\nExplanation: '+q.explanation:'');
-
-        const reveal=document.createElement('button');
-        reveal.textContent='Reveal answer';
-        reveal.onclick=()=>{
-          answer.hidden=!answer.hidden;
-          reveal.textContent=
-            answer.hidden?'Reveal answer':'Hide answer';
-        };
-
-        box.append(reveal,answer);
-        root.append(box);
+        const answer=document.createElement('div');answer.className='answer';answer.hidden=true;
+        answer.textContent='Answer: '+(q.answer||'Not provided')+(q.explanation?'\nExplanation: '+q.explanation:'');
+        const reveal=document.createElement('button');reveal.textContent='Reveal answer';
+        reveal.onclick=()=>{answer.hidden=!answer.hidden;reveal.textContent=answer.hidden?'Reveal answer':'Hide answer'};
+        box.append(reveal,answer);root.append(box);
       });
     });
   });
-
-  const print=document.createElement('button');
-  print.className='primary no-print';
-  print.textContent='Print / Save as PDF';
-  print.style.marginTop='15px';
-  print.onclick=()=>window.print();
-  root.prepend(print);
+  const print=document.createElement('button');print.className='primary no-print';
+  print.textContent='Print / Save as PDF';print.style.marginTop='15px';print.onclick=()=>window.print();root.prepend(print);
 }
-
 $('clear-worksheet').onclick=()=>{
-  worksheetText='';
-  $('worksheet-pdf').value='';
-  $('worksheet-result').textContent='';
-  $('worksheet-status').textContent='';
-  $('worksheet-file-status').textContent='No PDF selected.';
+  worksheetText='';$('worksheet-pdf').value='';$('worksheet-result').textContent='';
+  $('worksheet-status').textContent='';$('worksheet-file-status').textContent='No PDF selected.';
 };
 
 /* AI TUTOR */
-let tutorText='';
-let lessons=[];
-let lessonIndex=0;
-
+let tutorText='',lessons=[],lessonIndex=0,lastTopic='';
 $('tutor-pdf').onchange=async()=>{
-  tutorText='';
-  lessons=[];
-  $('chapter-lessons').hidden=true;
-  $('chapter-question-area').hidden=true;
-  $('chapter-answer').hidden=true;
-
+  tutorText='';lessons=[];$('chapter-lessons').hidden=true;$('chapter-question-area').hidden=true;
+  $('chapter-answer').hidden=true;$('tutor-results').hidden=true;
   try{
-    tutorText=await extractPdf(
-      $('tutor-pdf').files[0],
-      'tutor-start',
-      'tutor-end',
-      'tutor-file-status'
-    );
-
+    tutorText=await extractPdf($('tutor-pdf').files[0],'tutor-start','tutor-end','tutor-file-status');
     $('chapter-question-area').hidden=false;
-    $('chapter-answer-status').textContent=
-      'Your chapter is ready. Ask a question below.';
-  }catch(e){
-    $('tutor-file-status').textContent=e.message;
-  }
+    $('chapter-answer-status').textContent='Your chapter is ready. Ask a question below.';
+  }catch(e){$('tutor-file-status').textContent=e.message}
 };
 
+/* FORMULA DISPLAY */
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function formatLessonText(text){
+  let safe=escapeHTML(text||'');
+  // Highlight common inline mathematical expressions without changing their text.
+  safe=safe.replace(/(^|\n)([^.\n]{0,70}(?:=|²|√|π|Δ)[^.\n]{0,100})(?=$|\n)/g,
+    '$1<div class="formula-card"><div class="equation">$2</div></div>');
+  return safe.replace(/\n/g,'<br>');
+}
+function showTutorResult(title,reply,board){
+  $('tutor-heading').textContent=title;
+  $('tutor-answer').innerHTML=formatLessonText(reply);
+  $('tutor-results').hidden=false;
+  drawBoard('whiteboard',board||{},title);
+}
+
+/* VISUAL DIAGRAM */
 function drawBoard(svgId,board,title){
-  const svg=$(svgId);
-  svg.textContent='';
-
+  const svg=$(svgId);svg.textContent='';
   const ns='http://www.w3.org/2000/svg';
-
   const make=(tag,attrs)=>{
     const el=document.createElementNS(ns,tag);
-    Object.entries(attrs).forEach(([key,value])=>{
-      el.setAttribute(key,value);
-    });
+    Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
     return el;
   };
-
-  const nodes=Array.isArray(board.nodes)?board.nodes.slice(0,7):[];
-  const positions=[
-    [300,65],[500,150],[465,335],
-    [135,335],[100,150],[300,365],[300,205]
+  let nodes=Array.isArray(board.nodes)?board.nodes.slice(0,6):[];
+  if(nodes.length<2)nodes=[
+    {label:title||'Main topic'},
+    {label:'Key idea'},
+    {label:'Important details'}
   ];
-
-  const safeNodes=nodes.length?nodes:[{label:title}];
-
-  (Array.isArray(board.edges)?board.edges:[]).forEach(edge=>{
-    const from=Math.min(6,Math.max(0,Number(edge.from)||0));
-    const to=Math.min(6,Math.max(0,Number(edge.to)||0));
-    const a=positions[from];
-    const b=positions[to];
-
+  const positions=[[350,65],[570,170],[490,365],[210,365],[130,170],[350,220]];
+  const edges=Array.isArray(board.edges)?board.edges:[];
+  edges.forEach(edge=>{
+    const from=Number(edge.from),to=Number(edge.to);
+    if(!Number.isInteger(from)||!Number.isInteger(to)||!positions[from]||!positions[to]||from===to)return;
+    const a=positions[from],b=positions[to];
     svg.append(make('line',{
       x1:a[0],y1:a[1],x2:b[0],y2:b[1],
-      stroke:'#8b80ad','stroke-width':3
+      stroke:'#8178aa','stroke-width':3
     }));
   });
-
-  safeNodes.forEach((node,index)=>{
-    const [x,y]=positions[index];
-    const center=index===0;
+  nodes.forEach((node,index)=>{
+    const [x,y]=positions[index],center=index===0;
     const label=typeof node==='string'?node:(node.label||'');
+    const width=center?210:170,height=64;
     const rect=make('rect',{
-      x:x-(center?100:78),
-      y:y-30,
-      width:center?200:156,
-      height:60,
-      rx:13,
+      x:x-width/2,y:y-height/2,width,height,rx:14,
       fill:center?'#7042d8':'#e4e5ff',
-      stroke:center?'#45218f':'#8a8fc0',
-      'stroke-width':2
+      stroke:center?'#45218f':'#8a8fc0','stroke-width':2
     });
-
     svg.append(rect);
-
-    const text=make('text',{
-      x,
-      y:y+5,
-      'text-anchor':'middle',
-      fill:center?'white':'#28234b',
-      'font-size':center?17:14,
-      'font-weight':700
+    const words=String(label).slice(0,60).split(/\s+/);
+    const lines=[];let line='';
+    words.forEach(word=>{
+      if((line+' '+word).trim().length>19&&line){lines.push(line);line=word}
+      else line=(line+' '+word).trim();
     });
-
-    text.textContent=String(label).slice(0,42);
+    if(line)lines.push(line);
+    const text=make('text',{
+      x,y:y-((Math.min(lines.length,3)-1)*9)+5,
+      'text-anchor':'middle',fill:center?'white':'#28234b',
+      'font-size':center?17:14,'font-weight':700
+    });
+    lines.slice(0,3).forEach((lineText,i)=>{
+      const t=make('tspan',{x,dy:i===0?0:18});t.textContent=lineText;text.append(t);
+    });
     svg.append(text);
   });
 }
 
-function showTutorResult(title,reply,board){
-  $('tutor-heading').textContent=title;
-  $('tutor-answer').textContent=reply;
-  $('tutor-results').hidden=false;
-
-  drawBoard('whiteboard',board||{},title);
-}
-
 async function tutorAsk(question){
   if(!question.trim())return;
-
-  const button=$('tutor-search-button');
-  button.disabled=true;
-  $('tutor-status').textContent='Your tutor is preparing an explanation...';
-
+  const button=$('tutor-search-button');button.disabled=true;
+  $('tutor-status').textContent='Your tutor is preparing an explanation and diagram...';
   try{
-    const context=tutorText
-      ?'The student uploaded this textbook chapter. Use ONLY the uploaded chapter as the source. Stay strictly within the selected topic and chapter. If the question is outside the chapter, say so. Do not introduce unrelated topics. Do not write equations or formulas. Use simple Grade 9 '+curriculum+' language.\n\nTEXTBOOK:\n'+tutorText
-      :'Teach the requested topic accurately at Grade 9 '+curriculum+' level. Stay strictly on the requested topic. Do not introduce unrelated concepts. Do not write equations or formulas. Use short explanations and relevant examples.';
-
-    const data=await apiPost('/api/chat',{
-      messages:[{role:'user',content:question}],
-      curriculum,
-      note:context
+    const data=await apiPost('/api/topic',{
+      topic:question,curriculum,sourceText:tutorText||''
     });
-
-    const reply=data.reply||data.text;
-    if(!reply)throw Error('No explanation received.');
-
-    showTutorResult(question,reply,{nodes:[]});
-    $('tutor-status').textContent='Your explanation is ready.';
-  }catch(e){
-    $('tutor-status').textContent=e.message;
-  }finally{
-    button.disabled=false;
-  }
+    const lesson=data;
+    if(!lesson.explanation)throw Error('No explanation received.');
+    lastTopic=question;
+    showTutorResult(lesson.heading||question,lesson.explanation,lesson.board||{});
+    $('tutor-status').textContent='Your lesson and visual diagram are ready.';
+  }catch(e){$('tutor-status').textContent=e.message}
+  finally{button.disabled=false}
 }
+$('tutor-search-button').onclick=()=>tutorAsk($('tutor-search').value);
+$('tutor-search').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();tutorAsk($('tutor-search').value)}};
 
-$('tutor-search-button').onclick=()=>{
-  tutorAsk($('tutor-search').value);
-};
-
-$('tutor-search').onkeydown=e=>{
-  if(e.key==='Enter'){
-    e.preventDefault();
-    tutorAsk($('tutor-search').value);
-  }
-};
-
-/* ASK QUESTIONS ABOUT THE UPLOADED PDF */
+/* QUESTIONS ABOUT THE UPLOADED PDF */
 $('chapter-ask').onclick=async()=>{
   const question=$('chapter-question').value.trim();
-
-  if(!tutorText){
-    $('chapter-answer-status').textContent='Upload a PDF first.';
-    return;
-  }
-  if(!question){
-    $('chapter-answer-status').textContent='Type your question first.';
-    return;
-  }
-
-  const button=$('chapter-ask');
-  button.disabled=true;
-  $('chapter-answer').hidden=true;
+  if(!tutorText){$('chapter-answer-status').textContent='Upload a PDF first.';return}
+  if(!question){$('chapter-answer-status').textContent='Type your question first.';return}
+  const button=$('chapter-ask');button.disabled=true;$('chapter-answer').hidden=true;
   $('chapter-answer-status').textContent='Reading your chapter and preparing an answer...';
-
   try{
     const data=await apiPost('/api/chat',{
-      messages:[{role:'user',content:question}],
-      curriculum,
+      messages:[{role:'user',content:question}],curriculum,
       note:
-        'You are answering a student question using the uploaded textbook chapter. '+
-        'Use ONLY information supported by the uploaded chapter. '+
-        'Answer the exact question asked. Stay strictly within the chapter. '+
-        'Do not introduce unrelated topics or outside facts. '+
-        'If the answer is not in the chapter, clearly say that it is not covered in the uploaded pages. '+
-        'Do not write equations or formulas. Explain at Grade 9 '+curriculum+' level.\n\n'+
-        'UPLOADED TEXTBOOK CHAPTER:\n'+tutorText
+        'Answer using ONLY the uploaded textbook chapter below. Stay within the selected pages. '+
+        'If the answer is not in the chapter, say it is not covered. Do not invent facts. '+
+        'Include relevant formulas and equations if the chapter uses them. Explain each symbol and show steps where useful. '+
+        'Use Grade 9 '+curriculum+' language.\n\nTEXTBOOK:\n'+tutorText
     });
-
-    const reply=data.reply||data.text;
-    if(!reply)throw Error('No answer received.');
-
-    $('chapter-answer').textContent=reply;
-    $('chapter-answer').hidden=false;
-    $('chapter-answer-status').textContent='Answer ready.';
-  }catch(e){
-    $('chapter-answer-status').textContent=e.message;
-  }finally{
-    button.disabled=false;
-  }
+    const reply=data.reply||data.text;if(!reply)throw Error('No answer received.');
+    $('chapter-answer').innerHTML=formatLessonText(reply);
+    $('chapter-answer').hidden=false;$('chapter-answer-status').textContent='Answer ready.';
+  }catch(e){$('chapter-answer-status').textContent=e.message}
+  finally{button.disabled=false}
 };
 
 /* CHAPTER LESSON GENERATOR */
 $('start-lesson').onclick=async()=>{
-  if(!tutorText){
-    $('tutor-status').textContent='Upload a chapter PDF first.';
-    return;
-  }
-
-  const button=$('start-lesson');
-  button.disabled=true;
+  if(!tutorText){$('tutor-status').textContent='Upload a chapter PDF first.';return}
+  const button=$('start-lesson');button.disabled=true;
   $('tutor-status').textContent='Preparing your chapter lessons...';
-
   try{
-    const tutorInstructions=
-      'IMPORTANT TEACHING RULES:\n'+
-      'Use ONLY the uploaded textbook content. Stay strictly within this chapter. '+
-      'Do not introduce unrelated topics, facts or examples. '+
-      'Do not write equations or formulas anywhere in the lesson or visual board. '+
-      'The visual board must be a clear, topic-specific educational diagram. '+
-      'Use short labels that describe the actual parts, stages or ideas in this chapter. '+
-      'Do not create generic mind maps or unrelated visuals. '+
-      'Explain at Grade 9 '+curriculum+' level.\n\n'+
-      'TEXTBOOK CONTENT:\n'+tutorText;
-
     const data=parseData(await apiPost('/api/tutor',{
-      text:tutorInstructions,
-      curriculum,
-      style:$('tutor-style').value
+      text:tutorText,curriculum,style:$('tutor-style').value
     }));
-
     lessons=data.lessons||[];
-
-    if(!lessons.length){
-      throw Error('No lessons returned. Try selecting fewer pages.');
-    }
-
-    lessonIndex=0;
-    $('chapter-lessons').hidden=false;
-    renderLesson();
-    $('tutor-status').textContent='Your chapter lesson is ready.';
-  }catch(e){
-    $('tutor-status').textContent=e.message;
-  }finally{
-    button.disabled=false;
-  }
+    if(!lessons.length)throw Error('No lessons returned. Try selecting fewer pages.');
+    lessonIndex=0;$('chapter-lessons').hidden=false;renderLesson();
+    $('tutor-status').textContent='Your chapter lessons are ready.';
+  }catch(e){$('tutor-status').textContent=e.message}
+  finally{button.disabled=false}
 };
 
 function renderLesson(){
   const lesson=lessons[lessonIndex];
-
-  $('lesson-counter').textContent=
-    'LESSON '+(lessonIndex+1)+' OF '+lessons.length;
+  $('lesson-counter').textContent='LESSON '+(lessonIndex+1)+' OF '+lessons.length;
   $('lesson-heading').textContent=lesson.heading||'Lesson';
-  $('lesson-explanation').textContent=lesson.explanation||'';
-  $('lesson-check').textContent=
-    lesson.checkQuestion?'Quick check: '+lesson.checkQuestion:'';
-
+  $('lesson-explanation').innerHTML=formatLessonText(lesson.explanation||'');
+  $('lesson-check').textContent=lesson.checkQuestion?'Quick check: '+lesson.checkQuestion:'';
   $('lesson-prev').disabled=lessonIndex===0;
-  $('lesson-next').textContent=
-    lessonIndex===lessons.length-1?'Complete ✓':'Next →';
-
-  drawBoard(
-    'chapter-whiteboard',
-    lesson.board||{},
-    lesson.heading||'Chapter topic'
-  );
-
-  const buttons=$('lesson-buttons');
-  buttons.textContent='';
-
+  $('lesson-next').textContent=lessonIndex===lessons.length-1?'Complete ✓':'Next →';
+  drawBoard('chapter-whiteboard',lesson.board||{},lesson.heading||'Chapter topic');
+  const buttons=$('lesson-buttons');buttons.textContent='';
   lessons.forEach((item,index)=>{
     const b=document.createElement('button');
     b.textContent=(index+1)+'. '+(item.heading||'Lesson '+(index+1));
-    b.classList.toggle('primary',index===lessonIndex);
-    b.onclick=()=>{
-      lessonIndex=index;
-      renderLesson();
-    };
+    b.classList.toggle('active',index===lessonIndex);
+    b.onclick=()=>{lessonIndex=index;renderLesson()};
     buttons.append(b);
   });
 }
-
-$('lesson-prev').onclick=()=>{
-  if(lessonIndex>0){
-    lessonIndex--;
-    renderLesson();
-  }
-};
-
+$('lesson-prev').onclick=()=>{if(lessonIndex>0){lessonIndex--;renderLesson()}};
 $('lesson-next').onclick=()=>{
-  if(lessonIndex<lessons.length-1){
-    lessonIndex++;
-    renderLesson();
-  }else{
-    $('tutor-status').textContent=
-      'Chapter complete! You can revisit any lesson.';
-  }
+  if(lessonIndex<lessons.length-1){lessonIndex++;renderLesson()}
+  else $('tutor-status').textContent='Chapter complete! You can revisit any lesson.';
 };
-
-/* FOLLOW-UP QUESTIONS */
-$('tutor-followup').onclick=()=>{
-  $('followup-area').hidden=!$('followup-area').hidden;
-};
-
+$('tutor-followup').onclick=()=>{$('followup-area').hidden=!$('followup-area').hidden};
 $('followup-send').onclick=async()=>{
-  const question=$('followup-input').value.trim();
-  if(!question)return;
-
+  const question=$('followup-input').value.trim();if(!question)return;
   $('followup-input').value='';
-  await tutorAsk(question);
+  const context=lastTopic?lastTopic+'. Follow-up question: '+question:question;
+  await tutorAsk(context);
 };
-
 $('tutor-clear').onclick=()=>{
-  $('tutor-results').hidden=true;
-  $('tutor-search').value='';
-  $('tutor-status').textContent='';
+  $('tutor-results').hidden=true;$('tutor-search').value='';$('tutor-status').textContent='';
 };
 
-/* PLANNER WITH INDEPENDENT TASK TIMERS */
+/* PLANNER */
 let tasks=load('study-desk-tasks',[]);
 if(!Array.isArray(tasks))tasks=[];
-
-let activeTaskId=null;
-let taskInterval=null;
-let taskRemaining={};
-
-function taskId(task,index){
-  return task.id||('old-'+index);
-}
-
+let activeTaskId=null,taskInterval=null,taskRemaining={};
+function taskId(task,index){return task.id||('old-'+index)}
 function formatTime(total){
   const s=Math.max(0,total);
-  return String(Math.floor(s/60)).padStart(2,'0')+':'+
-    String(s%60).padStart(2,'0');
+  return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 }
-
 function stopTaskTimer(){
   if(taskInterval)clearInterval(taskInterval);
-  taskInterval=null;
-  activeTaskId=null;
+  taskInterval=null;activeTaskId=null;
 }
-
 function paintTasks(){
-  const root=$('task-list');
-  root.textContent='';
-
+  const root=$('task-list');root.textContent='';
   tasks.forEach((task,index)=>{
     const id=taskId(task,index);
-
-    if(taskRemaining[id]===undefined){
-      taskRemaining[id]=(task.minutes||30)*60;
-    }
-
-    const row=document.createElement('div');
-    row.className='task'+(task.done?' done':'');
-
-    const top=document.createElement('div');
-    top.className='task-top';
-
-    const checkbox=document.createElement('input');
-    checkbox.type='checkbox';
-    checkbox.checked=!!task.done;
+    if(taskRemaining[id]===undefined)taskRemaining[id]=(task.minutes||30)*60;
+    const row=document.createElement('div');row.className='task'+(task.done?' done':'');
+    const top=document.createElement('div');top.className='task-top';
+    const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=!!task.done;
     checkbox.onchange=()=>{
-      task.done=checkbox.checked;
-      if(task.done&&activeTaskId===id)stopTaskTimer();
-      save('study-desk-tasks',tasks);
-      paintTasks();
+      task.done=checkbox.checked;if(task.done&&activeTaskId===id)stopTaskTimer();
+      save('study-desk-tasks',tasks);paintTasks();
     };
-
-    const name=document.createElement('span');
-    name.className='task-name';
-    name.textContent=task.name;
-
-    const duration=document.createElement('small');
-    duration.textContent=(task.minutes||30)+' min';
-
-    const remove=document.createElement('button');
-    remove.textContent='×';
+    const name=document.createElement('span');name.className='task-name';name.textContent=task.name;
+    const duration=document.createElement('small');duration.textContent=(task.minutes||30)+' min';
+    const remove=document.createElement('button');remove.textContent='×';
     remove.onclick=()=>{
-      if(activeTaskId===id)stopTaskTimer();
-      delete taskRemaining[id];
-      tasks.splice(index,1);
-      save('study-desk-tasks',tasks);
-      paintTasks();
+      if(activeTaskId===id)stopTaskTimer();delete taskRemaining[id];
+      tasks.splice(index,1);save('study-desk-tasks',tasks);paintTasks();
     };
-
     top.append(checkbox,name,duration,remove);
-
-    const controls=document.createElement('div');
-    controls.className='task-timer';
-
-    const clock=document.createElement('strong');
-    clock.className='task-clock';
-    clock.textContent=formatTime(taskRemaining[id]);
-
-    const start=document.createElement('button');
-    start.textContent=activeTaskId===id?'Running':'▶ Start';
-    start.disabled=!!task.done||activeTaskId===id;
-    start.onclick=()=>startTaskTimer(id,index);
-
-    const pause=document.createElement('button');
-    pause.textContent='Ⅱ Pause';
-    pause.disabled=activeTaskId!==id;
-    pause.onclick=()=>{
-      clearInterval(taskInterval);
-      taskInterval=null;
-      activeTaskId=null;
-      paintTasks();
-    };
-
-    const reset=document.createElement('button');
-    reset.textContent='↺ Stop / Reset';
+    const controls=document.createElement('div');controls.className='task-timer';
+    const clock=document.createElement('strong');clock.className='task-clock';clock.textContent=formatTime(taskRemaining[id]);
+    const start=document.createElement('button');start.textContent=activeTaskId===id?'Running':'▶ Start';
+    start.disabled=!!task.done||activeTaskId===id;start.onclick=()=>startTaskTimer(id,index);
+    const pause=document.createElement('button');pause.textContent='Ⅱ Pause';pause.disabled=activeTaskId!==id;
+    pause.onclick=()=>{clearInterval(taskInterval);taskInterval=null;activeTaskId=null;paintTasks()};
+    const reset=document.createElement('button');reset.textContent='↺ Stop / Reset';
     reset.onclick=()=>{
-      if(activeTaskId===id)stopTaskTimer();
-      taskRemaining[id]=(task.minutes||30)*60;
-      paintTasks();
+      if(activeTaskId===id)stopTaskTimer();taskRemaining[id]=(task.minutes||30)*60;paintTasks();
     };
-
-    controls.append(clock,start,pause,reset);
-    row.append(top,controls);
-    root.append(row);
+    controls.append(clock,start,pause,reset);row.append(top,controls);root.append(row);
   });
-
   updateHome();
 }
-
 function startTaskTimer(id,index){
-  if(activeTaskId)stopTaskTimer();
-
-  activeTaskId=id;
-
+  if(activeTaskId)stopTaskTimer();activeTaskId=id;
   taskInterval=setInterval(()=>{
     taskRemaining[id]=Math.max(0,taskRemaining[id]-1);
-
     if(taskRemaining[id]===0){
-      stopTaskTimer();
-      paintTasks();
-      alert('Your task timer has finished!');
-      return;
+      stopTaskTimer();paintTasks();alert('Your task timer has finished!');return;
     }
-
     const row=[...$('task-list').children][index];
-    const clock=row?.querySelector('.task-clock');
-    if(clock)clock.textContent=formatTime(taskRemaining[id]);
+    const clock=row?.querySelector('.task-clock');if(clock)clock.textContent=formatTime(taskRemaining[id]);
   },1000);
-
   paintTasks();
 }
-
 $('add-task').onclick=()=>{
   const name=$('task-name').value.trim();
-
-  if(!name){
-    $('task-status').textContent='Enter a task name first.';
-    return;
-  }
-
+  if(!name){$('task-status').textContent='Enter a task name first.';return}
   tasks.push({
     id:'task-'+Date.now()+'-'+Math.random().toString(16).slice(2),
-    name,
-    minutes:Math.max(1,Number($('task-minutes').value)||30),
-    done:false
+    name,minutes:Math.max(1,Number($('task-minutes').value)||30),done:false
   });
-
-  $('task-name').value='';
-  save('study-desk-tasks',tasks);
-  paintTasks();
-  $('task-status').textContent='Task added!';
+  $('task-name').value='';save('study-desk-tasks',tasks);paintTasks();$('task-status').textContent='Task added!';
 };
 
 /* HABITS */
 let habits=load('study-desk-habits-v1',[]);
 if(!Array.isArray(habits))habits=[];
-
-const keyDate=d=>
-  d.getFullYear()+'-'+
-  String(d.getMonth()+1).padStart(2,'0')+'-'+
-  String(d.getDate()).padStart(2,'0');
-
+const keyDate=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function paintHabits(){
-  const monday=new Date();
-  monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
-
-  const days=Array.from({length:7},(_,i)=>{
-    const d=new Date(monday);
-    d.setDate(d.getDate()+i);
-    return d;
-  });
-
-  const head=document.createElement('tr');
-  const first=document.createElement('th');
-  first.textContent='Habit';
-  head.append(first);
-
-  days.forEach(day=>{
-    const th=document.createElement('th');
-    th.textContent=day.toLocaleDateString(undefined,{weekday:'short'});
-    head.append(th);
-  });
-
-  $('habit-head').replaceChildren(head);
-  $('habit-body').textContent='';
-
+  const monday=new Date();monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
+  const days=Array.from({length:7},(_,i)=>{const d=new Date(monday);d.setDate(d.getDate()+i);return d});
+  const head=document.createElement('tr'),first=document.createElement('th');first.textContent='Habit';head.append(first);
+  days.forEach(day=>{const th=document.createElement('th');th.textContent=day.toLocaleDateString(undefined,{weekday:'short'});head.append(th)});
+  $('habit-head').replaceChildren(head);$('habit-body').textContent='';
   habits.forEach((habit,index)=>{
-    const row=document.createElement('tr');
-
-    const name=document.createElement('td');
-    name.textContent=habit.name;
-
-    const remove=document.createElement('button');
-    remove.textContent='×';
-    remove.onclick=()=>{
-      habits.splice(index,1);
-      save('study-desk-habits-v1',habits);
-      paintHabits();
-    };
-
-    name.append(remove);
-    row.append(name);
-
+    const row=document.createElement('tr'),name=document.createElement('td');name.textContent=habit.name;
+    const remove=document.createElement('button');remove.textContent='×';
+    remove.onclick=()=>{habits.splice(index,1);save('study-desk-habits-v1',habits);paintHabits()};
+    name.append(remove);row.append(name);
     days.forEach(day=>{
-      const td=document.createElement('td');
-      const cb=document.createElement('input');
-
-      cb.type='checkbox';
-      cb.checked=!!habit.done?.[keyDate(day)];
-
+      const td=document.createElement('td'),cb=document.createElement('input');
+      cb.type='checkbox';cb.checked=!!habit.done?.[keyDate(day)];
       cb.onchange=()=>{
         habit.done=habit.done||{};
-
-        if(cb.checked){
-          habit.done[keyDate(day)]=true;
-        }else{
-          delete habit.done[keyDate(day)];
-        }
-
-        save('study-desk-habits-v1',habits);
-        paintHabits();
+        if(cb.checked)habit.done[keyDate(day)]=true;else delete habit.done[keyDate(day)];
+        save('study-desk-habits-v1',habits);paintHabits();
       };
-
-      td.append(cb);
-      row.append(td);
+      td.append(cb);row.append(td);
     });
-
     $('habit-body').append(row);
   });
-
-  $('habit-status').textContent=habits.length+' habits tracked.';
-  updateHome();
+  $('habit-status').textContent=habits.length+' habits tracked.';updateHome();
 }
-
 $('add-habit').onclick=()=>{
-  const name=$('habit-name').value.trim();
-  if(!name)return;
-
+  const name=$('habit-name').value.trim();if(!name)return;
   if(habits.some(h=>h.name.toLowerCase()===name.toLowerCase())){
-    $('habit-status').textContent='That habit already exists.';
-    return;
+    $('habit-status').textContent='That habit already exists.';return;
   }
-
-  habits.push({name,done:{}});
-  save('study-desk-habits-v1',habits);
-  $('habit-name').value='';
-  paintHabits();
+  habits.push({name,done:{}});save('study-desk-habits-v1',habits);
+  $('habit-name').value='';paintHabits();
 };
 
 /* HOME STATISTICS */
 function updateHome(){
   $('sessions').textContent=sessions;
   $('completed').textContent=tasks.filter(t=>t.done).length;
-
   const today=keyDate(new Date());
-  $('streak').textContent=
-    habits.filter(h=>h.done?.[today]).length;
-
-  $('studytime').textContent=studySeconds>=3600
-    ?(studySeconds/3600).toFixed(1)+'h'
-    :Math.floor(studySeconds/60)+'m';
+  $('streak').textContent=habits.filter(h=>h.done?.[today]).length;
+  $('studytime').textContent=studySeconds>=3600?(studySeconds/3600).toFixed(1)+'h':Math.floor(studySeconds/60)+'m';
 }
 
 /* INITIALISE */
-paintTasks();
-paintHabits();
-updateHome();
-
+paintTasks();paintHabits();updateHome();
 if(curriculum)enter();
-
 if('serviceWorker'in navigator){
   window.addEventListener('load',()=>{
     navigator.serviceWorker.register('./sw.js').catch(console.warn);
