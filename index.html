@@ -10,6 +10,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
+<!-- Mathematical formula renderer -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']]
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
 <style>
 :root{
   --bg:#080817;
@@ -39,9 +53,7 @@ button{
 }
 button:hover:not(:disabled){border-color:#9562ed;transform:translateY(-1px);box-shadow:0 5px 18px var(--glow)}
 button:disabled{opacity:.5;cursor:not-allowed}
-button.primary{
-  background:linear-gradient(120deg,#a12dff,#315bff);border:0;font-weight:700
-}
+button.primary{background:linear-gradient(120deg,#a12dff,#315bff);border:0;font-weight:700}
 input,textarea,select{
   background:#0b0b20;color:white;border:1px solid var(--border);
   border-radius:10px;padding:11px;max-width:100%;outline:none
@@ -64,9 +76,7 @@ textarea{resize:vertical}
 .brand{text-align:center;font-size:25px;font-weight:800;margin-bottom:30px}
 .brand svg{width:85px;display:block;margin:auto}
 .nav{display:flex;flex-direction:column;gap:8px}
-.nav button{
-  text-align:left;background:transparent;border-color:transparent;color:#c5bce8;padding:13px
-}
+.nav button{text-align:left;background:transparent;border-color:transparent;color:#c5bce8;padding:13px}
 .nav button.active,.nav button:hover{background:linear-gradient(100deg,#7824df,#174bd0);color:white}
 .workspace{padding:30px;min-width:0}
 .page{display:none}
@@ -124,6 +134,7 @@ h3{margin-bottom:10px}
   border-radius:5px;white-space:pre-wrap;line-height:1.65
 }
 .lesson-text{line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
+.lesson-text mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
 .board{background:#f8f8ff;border-radius:13px;padding:10px;overflow:auto}
 .board svg{width:100%;min-width:320px;min-height:300px;display:block}
 .formula-card{
@@ -655,19 +666,25 @@ $('tutor-pdf').onchange=async()=>{
 
 /* FORMULA DISPLAY */
 function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  return String(value).replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
 }
 function formatLessonText(text){
   let safe=escapeHTML(text||'');
-  // Highlight common inline mathematical expressions without changing their text.
-  safe=safe.replace(/(^|\n)([^.\n]{0,70}(?:=|²|√|π|Δ)[^.\n]{0,100})(?=$|\n)/g,
-    '$1<div class="formula-card"><div class="equation">$2</div></div>');
+  safe=safe.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
   return safe.replace(/\n/g,'<br>');
+}
+function typesetMath(element){
+  if(window.MathJax && window.MathJax.typesetPromise){
+    window.MathJax.typesetPromise([element]).catch(console.warn);
+  }
 }
 function showTutorResult(title,reply,board){
   $('tutor-heading').textContent=title;
   $('tutor-answer').innerHTML=formatLessonText(reply);
   $('tutor-results').hidden=false;
+  typesetMath($('tutor-answer'));
   drawBoard('whiteboard',board||{},title);
 }
 
@@ -763,7 +780,9 @@ $('chapter-ask').onclick=async()=>{
     });
     const reply=data.reply||data.text;if(!reply)throw Error('No answer received.');
     $('chapter-answer').innerHTML=formatLessonText(reply);
-    $('chapter-answer').hidden=false;$('chapter-answer-status').textContent='Answer ready.';
+    $('chapter-answer').hidden=false;
+    typesetMath($('chapter-answer'));
+    $('chapter-answer-status').textContent='Answer ready.';
   }catch(e){$('chapter-answer-status').textContent=e.message}
   finally{button.disabled=false}
 };
@@ -790,6 +809,7 @@ function renderLesson(){
   $('lesson-counter').textContent='LESSON '+(lessonIndex+1)+' OF '+lessons.length;
   $('lesson-heading').textContent=lesson.heading||'Lesson';
   $('lesson-explanation').innerHTML=formatLessonText(lesson.explanation||'');
+  typesetMath($('lesson-explanation'));
   $('lesson-check').textContent=lesson.checkQuestion?'Quick check: '+lesson.checkQuestion:'';
   $('lesson-prev').disabled=lessonIndex===0;
   $('lesson-next').textContent=lessonIndex===lessons.length-1?'Complete ✓':'Next →';
